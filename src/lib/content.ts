@@ -19,7 +19,7 @@ export const getProjects = async (): Promise<ProjectEntry[]> =>
   sortByPubDateDesc(await getCollection('projects'));
 
 export async function getProjectsSorted(): Promise<ProjectEntry[]> {
-  const projects = await getCollection('projects');
+  const projects = await getProjects();
   return [...projects].sort((a, b) => {
     if (a.data.featured !== b.data.featured) return a.data.featured ? -1 : 1;
     return b.data.pubDate.valueOf() - a.data.pubDate.valueOf();

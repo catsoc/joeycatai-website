@@ -2,14 +2,14 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import BlogCard from '@/components/BlogCard.astro';
 import { getPublishedPosts } from '@/lib/content';
-import { toTagSlug } from '@/lib/tags';
+import { toTagSlug, buildTagMap } from '@/lib/tags';
 
 const sorted = await getPublishedPosts();
 
-// Collect all tags: [slug, display]
-const allTags = [...new Map(
-  sorted.flatMap((post) => post.data.tags.map((t) => [toTagSlug(t), t] as const)),
-).entries()].sort((a, b) => a[0].localeCompare(b[0]));
+const tagMap = buildTagMap(sorted);
+const allTags = [...tagMap.entries()]
+  .map(([slug, { display }]) => [slug, display] as const)
+  .sort((a, b) => a[0].localeCompare(b[0]));
 ---
 
 <BaseLayout title="文章" description="技術筆記、開發心得與隨筆紀錄。">

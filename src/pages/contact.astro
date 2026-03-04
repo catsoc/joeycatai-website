@@ -1,16 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/site.config';
-import IconMail from '@/components/icons/IconMail.astro';
-import IconGitHub from '@/components/icons/IconGitHub.astro';
-import IconTwitter from '@/components/icons/IconTwitter.astro';
-import IconLinkedIn from '@/components/icons/IconLinkedIn.astro';
-
-const iconById = {
-  github: IconGitHub,
-  twitter: IconTwitter,
-  linkedin: IconLinkedIn,
-} as const;
+import { IconMail, IconChevronRight, socialIconById } from '@/components/icons';
 
 const contacts = [
   {
@@ -23,7 +14,7 @@ const contacts = [
     label: social.label,
     value: social.handle,
     href: social.href,
-    Icon: iconById[social.id],
+    Icon: socialIconById[social.id],
   })),
 ];
 ---
@@ -51,9 +42,7 @@ const contacts = [
             <p class="text-xs text-slate-400 dark:text-slate-500 mb-0.5">{label}</p>
             <p class="font-medium text-slate-900 dark:text-slate-100">{value}</p>
           </div>
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-400 ml-auto" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-          </svg>
+          <IconChevronRight class="w-4 h-4 text-slate-400 ml-auto" />
         </a>
       ))}
     </div>

@@ -1,21 +1,12 @@
 ---
 import { SITE } from '@/site.config';
-import IconGitHub from './icons/IconGitHub.astro';
-import IconTwitter from './icons/IconTwitter.astro';
-import IconLinkedIn from './icons/IconLinkedIn.astro';
-import IconRSS from './icons/IconRSS.astro';
+import { IconRSS, socialIconById } from './icons';
 
 const year = new Date().getFullYear();
 
-const iconById = {
-  github: IconGitHub,
-  twitter: IconTwitter,
-  linkedin: IconLinkedIn,
-} as const;
-
 const socials = SITE.socials.map((social) => ({
   ...social,
-  Icon: iconById[social.id],
+  Icon: socialIconById[social.id],
 }));
 ---
 
