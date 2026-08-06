@@ -1,13 +1,11 @@
 export const SITE = {
-  name: 'joeycatai',
+  name: '文科橘貓',
   url: 'https://joeycatai.com',
-  description: '軟體工程師 · 開源愛好者 · 分享技術、專案與思考',
-  author: 'joeycatai',
-  twitterHandle: '@joeycatai',
+  description: '一人公司型知識工作室，協助專業者把知識、內容與 AI 工作流整理成可交付的產品服務。',
+  author: '李肇原',
+  twitterHandle: '@cat__soc',
   socials: [
-    { id: 'github' as const, label: 'GitHub', href: 'https://github.com/joeycatai', handle: '@joeycatai' },
-    { id: 'twitter' as const, label: 'Twitter / X', href: 'https://twitter.com/joeycatai', handle: '@joeycatai' },
-    { id: 'linkedin' as const, label: 'LinkedIn', href: 'https://linkedin.com/in/joeycatai', handle: '/in/joeycatai' },
+    { id: 'twitter' as const, label: 'Threads', href: 'https://www.threads.net/@cat__soc', handle: '@cat__soc' },
   ],
   contact: {
     email: 'hello@joeycatai.com',

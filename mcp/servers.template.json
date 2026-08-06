@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "servers": {
+    "openaiDeveloperDocs": {
+      "type": "http",
+      "url": "https://developers.openai.com/mcp",
+      "enabled": true
+    }
+  }
+}

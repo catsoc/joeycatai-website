@@ -12,11 +12,11 @@ const allTags = [...tagMap.entries()]
   .sort((a, b) => a[0].localeCompare(b[0]));
 ---
 
-<BaseLayout title="文章" description="技術筆記、開發心得與隨筆紀錄。">
+<BaseLayout title="資源" description="文科橘貓的免費資源、文章、研究筆記與觀點整理。">
   <div class="container-base py-12">
-    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">文章</h1>
+    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">資源文章</h1>
     <p class="text-slate-600 dark:text-slate-400 mb-8">
-      技術筆記、開發心得與隨筆紀錄。共 {sorted.length} 篇。
+      免費資源、文章、研究筆記與觀點整理。共 {sorted.length} 篇。
     </p>
 
     <!-- Tags filter -->
@@ -44,7 +44,7 @@ const allTags = [...tagMap.entries()]
     <!-- Posts grid -->
     {sorted.length === 0 ? (
       <div class="text-center py-20 text-slate-500 dark:text-slate-400">
-        <p class="text-lg">尚無文章，敬請期待。</p>
+        <p class="text-lg">資源正在整理中。</p>
       </div>
     ) : (
       <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6" id="posts-grid">

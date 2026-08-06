@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "test:mcp-sync": "node tests/mcp-sync.test.mjs",
     "typecheck": "tsc --noEmit",
     "verify": "npm run check && npm run build",
     "build": "astro build",

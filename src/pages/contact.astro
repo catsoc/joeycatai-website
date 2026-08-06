@@ -17,16 +17,22 @@ const contacts = [
     Icon: socialIconById[social.id],
   })),
 ];
+
+const contactReasons = [
+  '想把專業能力整理成一人公司服務頁',
+  '想把內容、逐字稿、筆記整理成可發佈資源',
+  '想建立 AI 研究、寫作、知識整理工作流',
+  '想討論知識產品、模板、課程或共同企劃',
+];
 ---
 
-<BaseLayout title="聯繫" description="歡迎透過任何方式與我聯繫。">
+<BaseLayout title="合作洽詢" description="文科橘貓的一人公司服務與合作洽詢入口。">
   <div class="container-base py-12 max-w-2xl">
-    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">聯繫我</h1>
+    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">合作洽詢</h1>
     <p class="text-slate-600 dark:text-slate-400 mb-10">
-      有任何問題、合作邀請或只是想打個招呼，都歡迎透過以下方式聯繫我。
+      如果你手上有專業、內容、資料或想打包的服務，可以先用簡短訊息描述現況與想做出的成果。
     </p>
 
-    <!-- Contact links -->
     <div class="space-y-4 mb-12">
       {contacts.map(({ label, value, href, Icon }) => (
         <a
@@ -47,12 +53,11 @@ const contacts = [
       ))}
     </div>
 
-    <!-- Note -->
     <div class="card bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700">
-      <p class="text-sm text-slate-600 dark:text-slate-400">
-        💡 對於技術問題，透過 GitHub Issues 或 Discussion 提問通常會更快得到回應。
-        Email 適合較私密或複雜的合作討論。
-      </p>
+      <h2 class="font-semibold text-slate-900 dark:text-slate-100 mb-3">適合洽詢的方向</h2>
+      <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+        {contactReasons.map((reason) => <li>{reason}</li>)}
+      </ul>
     </div>
   </div>
 </BaseLayout>

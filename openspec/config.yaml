@@ -1,0 +1,53 @@
+schema: spec-driven
+
+context: |
+  這是一個用 Astro 建立的個人官方網站。
+
+  目前網站的主要用途：
+  - 放自我介紹
+  - 放技術文章
+  - 放專案作品
+  - 提供聯絡方式
+
+  目前技術：
+  - Astro 5
+  - Tailwind CSS
+  - MDX
+  - Cloudflare Pages
+
+  內容來源：
+  - 文章：`src/content/blog/`
+  - 專案：`src/content/projects/`
+  - 網站基本資料：`src/site.config.ts`
+
+  重要頁面：
+  - `/`
+  - `/about`
+  - `/services`
+  - `/blog`
+  - `/blog/<slug>`
+  - `/projects`
+  - `/projects/<slug>`
+  - `/tags`
+  - `/contact`
+  - `/rss.xml`
+  - `/llms.txt`
+
+  驗收指令：
+  - `npm run verify`
+
+  工作原則：
+  - 內容以繁體中文為主
+  - 文章 draft 不上線
+  - 專案列表採精選優先
+  - 大多數頁面共用同一套 layout 與 SEO
+
+rules:
+  proposal:
+    - 用繁體中文
+    - 先講為什麼要改，再講改什麼
+    - 儘量短，不要寫成長篇文件
+  tasks:
+    - 用繁體中文
+    - 拆成好懂的待辦清單
+    - 優先寫可以驗收的步驟

@@ -1,106 +1,88 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 
-const skills = {
-  '程式語言': ['TypeScript', 'Python', 'Go', 'Rust'],
-  '前端': ['Astro', 'React', 'Vue', 'Tailwind CSS'],
-  '後端': ['Node.js', 'FastAPI', 'PostgreSQL', 'Redis'],
-  '工具 & 平台': ['Git', 'Docker', 'Linux', 'Cloudflare'],
-};
-
-const timeline = [
-  { year: '2024', event: '建立個人網站，持續分享技術文章與開源專案' },
-  { year: '2023', event: '深入探索 AI / LLM 應用開發' },
-  { year: '2022', event: '參與多個開源專案，累積社群貢獻' },
-  { year: '2020', event: '開始軟體工程師職涯' },
+const positioning = [
+  {
+    title: '文科視角',
+    description: '從法律、社會學與公共議題出發，關心制度、敘事、權力關係與人的處境。',
+  },
+  {
+    title: 'AI 工具使用者',
+    description: '把 AI 視為整理、研究、寫作與決策的工具，而不是只追逐技術名詞。',
+  },
+  {
+    title: '內容與產品實驗',
+    description: '用公開寫作、工作流與小型產品，測試知識如何真的變成可使用的東西。',
+  },
 ];
+
+const siteMap = [
+  ['文章', '放長文、研究筆記、觀點整理與可被引用的內容。'],
+  ['服務', '放可合作的方向、流程、形式與未來報價基礎。'],
+  ['專案', '放網站、工具、內容產品或其他正在形成的作品。'],
+];
+
+const principles = ['結論先行', '資料支撐', '辯證思考', '工具為人服務', '摸魚才能快樂'];
 ---
 
-<BaseLayout title="關於我" description="了解更多關於 joeycatai 的背景、技能與經歷。">
+<BaseLayout title="關於文科橘貓" description="文科橘貓的品牌定位、內容方向與網站用途。">
   <div class="container-base py-12">
-    <!-- Intro -->
     <section class="mb-16">
-      <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-6">關於我</h1>
-      <div class="flex flex-col md:flex-row gap-10">
+      <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-6">關於文科橘貓</h1>
+      <div class="grid md:grid-cols-[1fr_12rem] gap-10">
         <div class="flex-1 space-y-4 text-slate-600 dark:text-slate-400 leading-relaxed">
           <p>
-            嗨！我是 <strong class="text-slate-900 dark:text-slate-100">joeycatai</strong>，
-            一位對技術充滿熱情的軟體工程師。我喜歡透過寫作分享所學，
-            並透過開源專案回饋社群。
+            <strong class="text-slate-900 dark:text-slate-100">文科橘貓</strong>
+            是李肇原經營的一人公司型知識工作室，用來整理公共議題、AI 工具、知識工作與內容產品。
           </p>
           <p>
-            平時專注在 Web 開發、系統設計與 AI 應用，對工具鏈最佳化和開發者體驗有特別的興趣。
-            喜歡研究新技術，也享受從頭實作來深入理解底層原理的過程。
+            這個網站不是傳統履歷頁，而是一個可以慢慢長大的內容與服務基地。現在先建立架構，
+            之後再把文章、服務案例、產品實驗與合作方式逐步補齊。
           </p>
           <p>
-            這個網站是我的數位花園——記錄技術筆記、專案進展與不定期的隨筆。
+            核心方向很簡單：把複雜問題講清楚，把混亂資料整理好，把好用的 AI 工作流變成一般人也能接住的形式。
           </p>
           <div class="flex flex-wrap gap-3 pt-2">
-            <a href="/contact" class="btn-primary">聯繫我</a>
-            <a href="/blog" class="btn-secondary">閱讀文章</a>
+            <a href="/services" class="btn-primary">看服務方向</a>
+            <a href="/contact" class="btn-secondary">聯繫合作</a>
           </div>
         </div>
-        <!-- Avatar placeholder -->
         <div class="md:w-48 flex-shrink-0">
-          <div class="w-40 h-40 md:w-48 md:h-48 rounded-2xl bg-gradient-to-br from-accent-400 to-accent-600 flex items-center justify-center text-white text-5xl font-bold shadow-lg">
-            J
+          <div class="w-40 h-40 md:w-48 md:h-48 rounded-2xl bg-accent-100 dark:bg-accent-900/40 border border-accent-200 dark:border-accent-800 flex items-center justify-center text-accent-700 dark:text-accent-300 text-5xl font-bold shadow-sm">
+            貓
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
     <section class="mb-16">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">技術棧</h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {Object.entries(skills).map(([category, items]) => (
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">定位</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        {positioning.map((item) => (
           <div class="card">
-            <h3 class="text-sm font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-3">
-              {category}
-            </h3>
-            <ul class="flex flex-wrap gap-2">
-              {items.map((skill) => (
-                <li class="tag">{skill}</li>
-              ))}
-            </ul>
+            <h3 class="font-semibold text-slate-900 dark:text-slate-100 mb-2">{item.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{item.description}</p>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- Timeline -->
     <section class="mb-16">
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">經歷時間軸</h2>
-      <div class="relative pl-6 border-l-2 border-slate-200 dark:border-slate-700 space-y-8">
-        {timeline.map(({ year, event }) => (
-          <div class="relative">
-            <div class="absolute -left-[25px] w-3 h-3 rounded-full bg-accent-500 border-2 border-white dark:border-slate-900" />
-            <p class="text-sm font-mono text-accent-600 dark:text-accent-400 mb-1">{year}</p>
-            <p class="text-slate-700 dark:text-slate-300">{event}</p>
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">這個網站會長成什麼樣子</h2>
+      <div class="space-y-4">
+        {siteMap.map(([title, description]) => (
+          <div class="flex gap-4 rounded-lg border border-slate-200 dark:border-slate-700 p-5">
+            <div class="w-20 flex-shrink-0 font-semibold text-accent-600 dark:text-accent-400">{title}</div>
+            <p class="text-slate-600 dark:text-slate-400 leading-relaxed">{description}</p>
           </div>
         ))}
       </div>
     </section>
 
-    <!-- Currently -->
     <section>
-      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">目前在做</h2>
-      <div class="grid sm:grid-cols-3 gap-6">
-        <div class="card">
-          <div class="text-2xl mb-3">📖</div>
-          <h3 class="font-semibold text-slate-900 dark:text-slate-100 mb-1">正在學習</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400">Rust 系統程式設計、LLM 應用架構</p>
-        </div>
-        <div class="card">
-          <div class="text-2xl mb-3">🛠</div>
-          <h3 class="font-semibold text-slate-900 dark:text-slate-100 mb-1">正在開發</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400">個人工具鏈與開源小工具</p>
-        </div>
-        <div class="card">
-          <div class="text-2xl mb-3">✍️</div>
-          <h3 class="font-semibold text-slate-900 dark:text-slate-100 mb-1">正在寫</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400">技術文章與踩坑紀錄</p>
-        </div>
+      <h2 class="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-6">工作原則</h2>
+      <div class="flex flex-wrap gap-2">
+        {principles.map((principle) => <span class="tag">{principle}</span>)}
       </div>
     </section>
   </div>

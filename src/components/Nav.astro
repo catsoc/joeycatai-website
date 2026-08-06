@@ -1,10 +1,13 @@
 ---
+import { SITE } from '@/site.config';
+
 const navLinks = [
   { href: '/', label: '首頁' },
-  { href: '/about', label: '關於我' },
-  { href: '/projects', label: '專案' },
-  { href: '/blog', label: '文章' },
-  { href: '/contact', label: '聯繫' },
+  { href: '/services', label: '服務方案' },
+  { href: '/projects', label: '案例' },
+  { href: '/blog', label: '資源' },
+  { href: '/about', label: '關於' },
+  { href: '/contact', label: '合作洽詢' },
 ];
 
 const currentPath = Astro.url.pathname;
@@ -25,7 +28,7 @@ const linkClass = (href: string, extra = '') =>
       href="/"
       class="font-semibold text-lg text-slate-900 dark:text-slate-100 hover:text-accent-600 dark:hover:text-accent-400 transition-colors"
     >
-      joeycatai
+      {SITE.name}
     </a>
 
     <!-- Desktop links -->
