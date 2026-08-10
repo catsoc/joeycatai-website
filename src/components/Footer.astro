@@ -1,58 +1,115 @@
 ---
 import { SITE } from '@/site.config';
-import IconGitHub from './icons/IconGitHub.astro';
-import IconTwitter from './icons/IconTwitter.astro';
-import IconLinkedIn from './icons/IconLinkedIn.astro';
-import IconRSS from './icons/IconRSS.astro';
 
 const year = new Date().getFullYear();
-
-const iconById = {
-  github: IconGitHub,
-  twitter: IconTwitter,
-  linkedin: IconLinkedIn,
-} as const;
-
-const socials = SITE.socials.map((social) => ({
-  ...social,
-  Icon: iconById[social.id],
-}));
+const threads = SITE.socials[0];
 ---
 
-<footer class="border-t border-slate-200 dark:border-slate-800 mt-auto">
-  <div class="container-base py-8">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-      <p class="text-sm text-slate-500 dark:text-slate-500">
-        &copy; {year} joeycatai · Built with
-        <a
-          href="https://astro.build"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-accent-600 dark:text-accent-400 hover:underline"
-        >Astro</a>
-        &amp; Cloudflare Pages
-      </p>
+<footer class="site-footer">
+  <div class="container-base footer-grid">
+    <div class="footer-intro">
+      <p class="mono-label">{SITE.name} / Joey Cat AI</p>
+      <p>把一人公司的方向、服務與工作方式，做成你能接得走的系統。</p>
+    </div>
 
-      <div class="flex items-center gap-3">
-        {socials.map(({ label, href, Icon }) => (
-          <a
-            href={href}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={label}
-            class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
-          >
-            <Icon />
-          </a>
-        ))}
-        <a
-          href="/rss.xml"
-          aria-label="RSS Feed"
-          class="text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors"
-        >
-          <IconRSS />
-        </a>
-      </div>
+    <nav aria-label="頁尾導覽">
+      <p class="footer-heading">網站</p>
+      <ul role="list">
+        <li><a href="/services">服務</a></li>
+        <li><a href="/about">關於</a></li>
+        <li><a href="/apply">申請合作</a></li>
+        <li><a href="/privacy">隱私權</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="footer-heading">聯絡</p>
+      <ul role="list">
+        <li><a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a></li>
+        <li><a href={threads.href} target="_blank" rel="noopener noreferrer">Threads {threads.handle}</a></li>
+      </ul>
     </div>
   </div>
+
+  <div class="container-base footer-bottom">
+    <p>&copy; {year} {SITE.legalName}</p>
+    <p class="mono-label">direction / evidence / handoff</p>
+  </div>
 </footer>
+
+<style>
+  .site-footer {
+    margin-top: auto;
+    border-top: 2px solid var(--ink);
+    background: var(--paper-raised);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: 3rem;
+  }
+
+  .footer-intro p:last-child {
+    max-width: 31rem;
+    margin: 0.7rem 0 0;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .footer-heading {
+    margin: 0 0 0.65rem;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-top: 0.4rem;
+  }
+
+  a {
+    color: var(--ink);
+    font-size: 0.92rem;
+    font-weight: 650;
+    text-underline-offset: 0.22em;
+  }
+
+  a:hover {
+    color: var(--orange-strong);
+    text-decoration-thickness: 2px;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding-block: 1.15rem;
+    color: var(--ink-faint);
+    font-size: 0.78rem;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .footer-grid {
+      grid-template-columns: minmax(0, 1.7fr) minmax(9rem, 0.55fr) minmax(14rem, 0.75fr);
+    }
+  }
+</style>

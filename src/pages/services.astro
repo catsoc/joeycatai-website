@@ -1,0 +1,573 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/site.config';
+
+const flagship = SITE.services.flagship;
+
+const flagshipOutcomes = [
+  ['決定一件事', '收斂成一個方向或商業決策，連同「現在不做什麼」一起寫清楚。'],
+  ['驗證一件事', '把假設帶到真實世界，取得足以支持、修正或推翻它的回應。'],
+  ['接走一套流程', '把這次有效的方法整理成你可以獨立重跑的 AI 輔助工作方式。'],
+];
+
+const deliverables = [
+  ['一頁決策地圖', '決策題目、選項、判準、限制與目前結論。'],
+  ['證據／反證／驗證紀錄', '材料來源、未知、測試設計、真實回應與判讀。'],
+  ['工作流、模板與 SOP', '只保留這次真的會用、也通過重跑測試的部分。'],
+  ['維護邊界與下一步決策', '你能自行調整的範圍、失效訊號與何時重新檢查。'],
+];
+
+const sixWeekPath = [
+  ['第 1 週', '框定決策', '盤點現有材料，從很多可能中選出一個可驗證的商業決策。'],
+  ['第 2–3 週', '穿透假設', '整理證據、反例與限制，設計最小但有效的真實驗證。'],
+  ['第 3–5 週', '驗證與共建', '執行測試，同時把用得上的 AI 輔助流程做成可操作版本。'],
+  ['第 6 週', '重跑與移交', '由你獨立跑過一次，修正文件、責任與維護邊界。'],
+];
+
+const fit = [
+  '你是一人公司、獨立專業者，或正準備把既有專業變成一人公司',
+  '你手上已有服務經驗、內容、對話、筆記或其他可供判斷的材料',
+  '目前確實有一個方向、服務或工作方式需要決定，而不是只想泛聊',
+  '你願意在合作期間做一次真實對外驗證，並親自接手最後的流程',
+];
+
+const boundaries = [
+  '不代替你做人生決定，也不把沒有購買訊號的想法包裝成已驗證商機',
+  '不承諾營收、流量、成交數或六週內完成整間公司的轉型',
+  '不無限閱讀資料；會先框定與決策直接相關的材料範圍',
+  '不建立只有顧問能維護的大型自動化，也不把所有工作都塞進 AI',
+];
+
+const alternatives = [
+  {
+    id: 'decision',
+    code: 'ONE DECISION',
+    title: SITE.services.decision.title,
+    summary: '適合問題已經很窄，只差一次集中判讀與決定。',
+    rows: [
+      ['投入', '會前提供與該決策直接相關的材料'],
+      ['合作', `${SITE.services.decision.meetingMinutes}線上會談`],
+      ['交付', '一頁決策紀錄：選項、依據、反證、結論與下一步'],
+      ['追蹤', '一次短篇書面追蹤，確認執行後是否需要修正'],
+    ],
+    boundary: '只處理一個決策；不含六週驗證、流程建置或持續陪跑。',
+  },
+  {
+    id: 'workflow',
+    code: 'ONE WORKFLOW',
+    title: SITE.services.workflow.title,
+    summary: '適合方向已確定，只缺一項能穩定重跑的 AI 輔助流程。',
+    rows: [
+      ['任務', '一項會重複發生、輸入與完成標準可說清楚的工作'],
+      ['範圍', '一位主要操作者與固定資料來源'],
+      ['交付', '工作流原型、測試紀錄、模板／提示與 SOP'],
+      ['移交', '由實際操作者重跑，修正到能獨立使用'],
+    ],
+    boundary: '不是全公司 AI 轉型，也不一次自動化所有知識工作。',
+  },
+];
+
+const faqs = [
+  ['為什麼網站沒有公開價格？', '第一梯次先固定合作邊界，不用模糊的起價吸引所有需求。申請通過後會先收到同一範圍的一次報價，確認後才預約。'],
+  ['一定要已經成立公司嗎？', '不用。只要你已有可被驗證的專業與材料，正準備把它變成能持續運作的一人公司，也在服務範圍內。'],
+  ['會幫我做完整官網或社群內容嗎？', '不以代工為主。合作可能產出服務文案或驗證頁面，但目的在支援這次決策與測試，不是承包整套內容營運。'],
+  ['可以只談 AI 工具嗎？', '可以在「AI 工作流建置與移交」處理一個明確任務；如果只是想看工具清單或學通用 Prompt，並不適合這三項服務。'],
+  ['如果我是公司團隊呢？', '團隊流程需要另外框定使用者、權限與移交責任，不會混進一人公司旗艦方案。可先用電子郵件描述需求，再判斷是否另案處理。'],
+];
+
+const serviceSchemas = [
+  {
+    '@type': 'Service',
+    '@id': `${SITE.url}/services#flagship-service`,
+    name: flagship.title,
+    serviceType: '一人公司方向、驗證與 AI 工作系統共建',
+    description: '六週內完成一個商業決策、一次真實驗證，以及一套可由使用者獨立重跑的 AI 輔助工作流程。',
+    url: `${SITE.url}/services#flagship`,
+    provider: { '@id': `${SITE.url}/#organization` },
+    audience: {
+      '@type': 'Audience',
+      audienceType: '一人公司與正準備把專業變成一人公司的人',
+    },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE.url}/services#decision-service`,
+    name: SITE.services.decision.title,
+    description: '以會前材料、一次集中會談、一頁決策紀錄與一次短追蹤，校準一個商業決策。',
+    url: `${SITE.url}/services#decision`,
+    provider: { '@id': `${SITE.url}/#organization` },
+  },
+  {
+    '@type': 'Service',
+    '@id': `${SITE.url}/services#workflow-service`,
+    name: SITE.services.workflow.title,
+    description: '為一項重複任務建立原型、測試、SOP，並移交給實際操作者。',
+    url: `${SITE.url}/services#workflow`,
+    provider: { '@id': `${SITE.url}/#organization` },
+  },
+];
+---
+
+<BaseLayout
+  title="服務｜從方向到工作系統"
+  description="文科橘貓提供六週旗艦共建、一人公司決策校準，以及單一 AI 工作流建置與移交。"
+  structuredData={serviceSchemas}
+  imageAlt="文科橘貓的一人公司方向、驗證與 AI 工作系統服務"
+>
+  <header class="service-hero">
+    <div class="container-base service-hero-grid">
+      <div>
+        <p class="eyebrow">Services / 有邊界的共建</p>
+        <h1 class="display-title">先把一個決定做實，再把有效方法留在你手上。</h1>
+      </div>
+      <div>
+        <p class="lede">
+          三項服務分別處理三種範圍：方向到系統、一個決策，或一項工作流。問題越窄，合作就越小；不把每個需求都塞進旗艦方案。
+        </p>
+        <div class="button-row">
+          <a href="#flagship" class="btn btn-primary">先看旗艦方案</a>
+          <a href="/apply" class="btn btn-secondary">查看申請條件</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="flagship" class="page-section container-base scroll-anchor">
+      <div class="flagship-title-grid">
+        <div>
+          <p class="eyebrow">旗艦方案 / 第一梯次最多 {flagship.firstCohortCapacity} 案</p>
+          <h2 class="section-title">{flagship.title}</h2>
+        </div>
+        <div>
+          <p class="lede">給有專業、有材料，但方向、對外驗證與日常工作方式還沒有接成一條線的一人公司。</p>
+          <p class="price-note">網站不公開價格。申請合適者會先收到固定範圍與一次報價，再決定是否預約。</p>
+        </div>
+      </div>
+
+      <div class="metric-strip service-metrics">
+        <div class="metric-item"><strong>{flagship.duration}</strong><span>固定合作期</span></div>
+        <div class="metric-item"><strong>{flagship.meetingCount} 次</strong><span>每次 {flagship.meetingMinutes} 分鐘</span></div>
+        <div class="metric-item"><strong>最多 {flagship.asyncCheckLimit} 次</strong><span>書面非同步檢查</span></div>
+        <div class="metric-item"><strong>1 + 1 + 1</strong><span>決策、驗證、工作流</span></div>
+      </div>
+
+      <div class="outcomes-grid">
+        {flagshipOutcomes.map(([title, description], index) => (
+          <article>
+            <span class="step-number">O{index + 1}</span>
+            <h3>{title}</h3>
+            <p>{description}</p>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="page-section muted-section">
+      <div class="container-base two-column">
+        <div>
+          <p class="eyebrow">交付物</p>
+          <h2 class="section-title">帶走的是判斷紀錄與能重跑的做法。</h2>
+          <p class="lede deliverable-lede">文件只服務於執行與維護，不為了看起來完整而堆頁數。</p>
+        </div>
+        <div class="deliverables">
+          {deliverables.map(([title, description], index) => (
+            <article>
+              <span class="step-number">D{index + 1}</span>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section container-base">
+      <div class="two-column timeline-grid">
+        <div>
+          <p class="eyebrow">六週怎麼走</p>
+          <h2 class="section-title">每一段都要留下可檢查的變化。</h2>
+        </div>
+        <ol class="timeline">
+          {sixWeekPath.map(([period, title, description]) => (
+            <li>
+              <p class="mono-label">{period}</p>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="page-section boundary-section">
+      <div class="container-base boundary-grid">
+        <div>
+          <p class="eyebrow">比較適合</p>
+          <h2 class="section-title">你帶著真實材料與行動進來。</h2>
+          <ul class="check-list boundary-list">{fit.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <p class="eyebrow">不包含</p>
+          <h2 class="section-title">先把不能承諾的說明白。</h2>
+          <ul class="cross-list boundary-list">{boundaries.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section container-base alternatives-section">
+      <div class="alternatives-heading">
+        <p class="eyebrow">兩個較小的入口</p>
+        <h2 class="section-title">範圍已經清楚，就不用買六週。</h2>
+      </div>
+
+      <div class="alternatives">
+        {alternatives.map((service, index) => (
+          <article id={service.id} class="alternative scroll-anchor">
+            <div class="alternative-index">
+              <span class="step-number">0{index + 1}</span>
+              <p class="mono-label">{service.code}</p>
+            </div>
+            <div>
+              <h3>{service.title}</h3>
+              <p class="alternative-summary">{service.summary}</p>
+              <dl>
+                {service.rows.map(([term, detail]) => (
+                  <div><dt>{term}</dt><dd>{detail}</dd></div>
+                ))}
+              </dl>
+              <p class="annotation-note alternative-boundary">{service.boundary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="page-section faq-section">
+      <div class="container-base faq-grid">
+        <div>
+          <p class="eyebrow">FAQ</p>
+          <h2 class="section-title">申請前，先把常見誤會拆掉。</h2>
+        </div>
+        <div>
+          {faqs.map(([question, answer]) => (
+            <details><summary>{question}</summary><p>{answer}</p></details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section container-base">
+      <div class="apply-panel">
+        <div>
+          <p class="mono-label">APPLICATION / {SITE.application.completionTime}</p>
+          <h2 class="section-title">先讓我看你的問題與材料，再決定哪個範圍合理。</h2>
+          <p>我會在 {SITE.application.reviewTime}回覆。適合者先收到固定範圍與一次報價，不會直接進公開行事曆搶時段。</p>
+        </div>
+        <a href="/apply" class="btn btn-primary">閱讀條件並申請</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .scroll-anchor {
+    scroll-margin-top: 6rem;
+  }
+
+  .service-hero {
+    padding-block: clamp(4.5rem, 10vw, 8rem);
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper-raised);
+  }
+
+  .service-hero-grid,
+  .flagship-title-grid,
+  .two-column,
+  .boundary-grid,
+  .faq-grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .service-hero .display-title {
+    max-width: 14ch;
+  }
+
+  .price-note {
+    margin: 1.25rem 0 0;
+    border-left: 3px solid var(--orange);
+    padding-left: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .service-metrics {
+    margin-top: 3rem;
+  }
+
+  .outcomes-grid {
+    display: grid;
+    margin-top: 3rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .outcomes-grid article {
+    border-bottom: 1px solid var(--line);
+    padding: 1.5rem 0;
+  }
+
+  .outcomes-grid h3,
+  .outcomes-grid p {
+    margin: 0;
+  }
+
+  .outcomes-grid h3 {
+    margin-top: 0.45rem;
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+  }
+
+  .outcomes-grid p {
+    margin-top: 0.35rem;
+    color: var(--ink-soft);
+  }
+
+  .muted-section {
+    background: var(--green-soft);
+  }
+
+  .deliverable-lede {
+    margin-top: 1.4rem;
+  }
+
+  .deliverables {
+    border-top: 2px solid var(--ink);
+  }
+
+  .deliverables article {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 0.8rem;
+    border-bottom: 1px solid var(--line-strong);
+    padding-block: 1.2rem;
+  }
+
+  .deliverables h3,
+  .deliverables p {
+    margin: 0;
+  }
+
+  .deliverables h3 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+  }
+
+  .deliverables p {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+  }
+
+  .timeline {
+    position: relative;
+    margin: 0;
+    padding: 0 0 0 2rem;
+    list-style: none;
+  }
+
+  .timeline::before {
+    position: absolute;
+    top: 0.75rem;
+    bottom: 0.75rem;
+    left: 0.35rem;
+    width: 2px;
+    background: var(--line-strong);
+    content: "";
+  }
+
+  .timeline li {
+    position: relative;
+    padding: 0 0 2rem;
+  }
+
+  .timeline li:last-child {
+    padding-bottom: 0;
+  }
+
+  .timeline li::before {
+    position: absolute;
+    top: 0.45rem;
+    left: -2.05rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border: 2px solid var(--ink);
+    background: var(--orange);
+    content: "";
+  }
+
+  .timeline h3,
+  .timeline p {
+    margin: 0;
+  }
+
+  .timeline h3 {
+    margin-top: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+
+  .timeline p:last-child {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+  }
+
+  .boundary-section {
+    background: var(--paper-raised);
+  }
+
+  .boundary-grid > div {
+    min-width: 0;
+  }
+
+  .boundary-list {
+    margin-top: 2rem;
+  }
+
+  .alternatives-heading {
+    max-width: 48rem;
+  }
+
+  .alternatives {
+    margin-top: 3rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .alternative {
+    display: grid;
+    gap: 1.5rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 2.5rem;
+  }
+
+  .alternative-index p {
+    margin-top: 0.5rem;
+    color: var(--ink-faint);
+  }
+
+  .alternative h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    line-height: 1.2;
+  }
+
+  .alternative-summary {
+    margin: 0.75rem 0 1.5rem;
+    color: var(--ink-soft);
+    font-size: 1.05rem;
+  }
+
+  dl {
+    margin: 0;
+    border-top: 1px solid var(--line);
+  }
+
+  dl > div {
+    display: grid;
+    grid-template-columns: 4rem 1fr;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.8rem;
+  }
+
+  dt {
+    color: var(--orange-strong);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .alternative-boundary {
+    margin-top: 1.6rem;
+  }
+
+  .faq-section {
+    background: var(--orange-soft);
+  }
+
+  .apply-panel {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    border: 2px solid var(--ink);
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    box-shadow: 8px 8px 0 var(--orange);
+  }
+
+  .apply-panel h2 {
+    margin-top: 0.7rem;
+  }
+
+  .apply-panel p:last-child {
+    max-width: 43rem;
+    color: var(--ink-soft);
+  }
+
+  .apply-panel .btn {
+    justify-self: start;
+  }
+
+  @media (min-width: 48rem) {
+    .outcomes-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .outcomes-grid article {
+      padding: 1.5rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .outcomes-grid article:first-child {
+      padding-left: 0;
+    }
+
+    .outcomes-grid article:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .alternative {
+      grid-template-columns: 10rem minmax(0, 1fr);
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .service-hero-grid,
+    .flagship-title-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
+      align-items: end;
+      gap: 5rem;
+    }
+
+    .two-column,
+    .boundary-grid,
+    .faq-grid {
+      grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.25fr);
+      gap: 6rem;
+    }
+
+    .boundary-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4rem;
+    }
+
+    .apply-panel {
+      grid-template-columns: 1fr auto;
+    }
+  }
+</style>

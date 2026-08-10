@@ -31,3 +31,5 @@ pnpm-debug.log*
 # claude code
 reports/
 .claude/
+.spectra/
+openspec/.vector-search.db*

@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
+    "test:mcp-sync": "node tests/mcp-sync.test.mjs",
     "typecheck": "tsc --noEmit",
     "verify": "npm run check && npm run build",
     "build": "astro build",
@@ -12,11 +13,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^4.3.13",
-    "@astrojs/rss": "^4.0.15",
     "@astrojs/sitemap": "^3.7.0",
     "@astrojs/tailwind": "^6.0.2",
-    "@tailwindcss/typography": "^0.5.19",
     "astro": "^5.17.3",
     "tailwindcss": "^3.4.0"
   },

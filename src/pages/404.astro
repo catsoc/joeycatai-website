@@ -2,13 +2,69 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="404 · 找不到頁面" description="頁面不存在" robots="noindex,nofollow">
-  <div class="container-base py-32 text-center">
-    <p class="font-mono text-accent-600 dark:text-accent-400 text-sm mb-4">404</p>
-    <h1 class="text-4xl font-bold text-slate-900 dark:text-slate-100 mb-4">找不到頁面</h1>
-    <p class="text-slate-600 dark:text-slate-400 mb-8">
-      這個頁面不存在，或者已被移動到其他位置。
-    </p>
-    <a href="/" class="btn-primary">回首頁</a>
-  </div>
+<BaseLayout title="404｜找不到頁面" description="這個頁面不存在或已經移動。" robots="noindex,nofollow">
+  <section class="not-found">
+    <div class="container-base not-found-grid">
+      <div class="error-mark" aria-hidden="true">
+        <span>4</span><span class="cat-zero">貓</span><span>4</span>
+      </div>
+      <div>
+        <p class="eyebrow">路徑沒有通過驗證</p>
+        <h1 class="section-title">這頁不存在，或已從正式網站收起。</h1>
+        <p class="lede">
+          舊的文章、案例與標籤佔位頁已下線。現在可以回到首頁，或直接查看服務與申請條件。
+        </p>
+        <div class="button-row">
+          <a href="/" class="btn btn-primary">回首頁</a>
+          <a href="/services" class="btn btn-secondary">看服務</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(5rem, 14vw, 10rem);
+  }
+
+  .not-found-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .error-mark {
+    display: flex;
+    align-items: center;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(5rem, 18vw, 11rem);
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .cat-zero {
+    display: grid;
+    width: 0.88em;
+    height: 0.88em;
+    place-items: center;
+    border: 3px solid var(--ink);
+    background: var(--orange);
+    color: #17110e;
+    font-size: 0.55em;
+    box-shadow: 7px 7px 0 var(--ink);
+    transform: rotate(-2deg);
+  }
+
+  .not-found .lede {
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 64rem) {
+    .not-found-grid {
+      grid-template-columns: minmax(22rem, 0.9fr) minmax(0, 1.1fr);
+      gap: 6rem;
+    }
+  }
+</style>
