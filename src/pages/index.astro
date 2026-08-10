@@ -1,296 +1,596 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import BlogCard from '@/components/BlogCard.astro';
-import ProjectCard from '@/components/ProjectCard.astro';
-import { getFeaturedProjects, getRecentPosts } from '@/lib/content';
+import { SITE } from '@/site.config';
 
-const [featuredProjects, recentPosts] = await Promise.all([
-  getFeaturedProjects(3),
-  getRecentPosts(3),
-]);
+const flagship = SITE.services.flagship;
 
-const heroStats = [
-  ['服務定位', '知識工作室'],
-  ['核心交付', '內容、服務頁、AI 工作流'],
-  ['合作方式', '診斷、打包、陪跑'],
+const decisionTrace = [
+  ['01', '方向', '先選一個現在真的需要決定的商業問題。'],
+  ['02', '反證', '把直覺拆成證據、反例與尚未知道的地方。'],
+  ['03', '驗證', '用一個真實行動測試，不在腦中繼續繞。'],
+  ['04', '系統', '把有效做法整理成你自己能重跑的工作方式。'],
 ];
 
-const offers = [
-  {
-    title: '知識定位與服務頁打包',
-    description: '把你會的、做過的、想賣的東西，整理成能被陌生人看懂的服務主張與網站頁面。',
-    href: '/services#positioning',
-  },
-  {
-    title: '內容資產盤點與研究整理',
-    description: '把文章、逐字稿、筆記、社群貼文與資料來源，整理成可發佈、可引用、可再利用的內容資產。',
-    href: '/services#content',
-  },
-  {
-    title: 'AI 工作流與知識系統',
-    description: '把重複性的研究、寫作、整理、決策流程，設計成可持續使用的 AI 輔助工作流。',
-    href: '/services#workflow',
-  },
-  {
-    title: '一人公司產品化陪跑',
-    description: '協助把專業能力、內容主題與服務流程，逐步包裝成能測試市場的小型產品。',
-    href: '/services#product',
-  },
+const stuckSignals = [
+  ['方向很多', '顧問、內容、產品、AI 都能做，但沒有一個判準能決定現在先做什麼。'],
+  ['服務說不清', '知道自己有能力，卻只能列經歷與工具，陌生人仍看不出要為什麼付費。'],
+  ['流程接不走', 'AI 做出不少東西，但每次靠臨場提示，離開對話後就無法穩定重現。'],
 ];
 
-const audiences = [
-  '有專業能力，但還不知道怎麼對外說明的人',
-  '已經有內容或社群累積，但缺少產品化架構的人',
-  '想用 AI 提高研究、寫作、整理效率的小團隊',
-  '正在做個人品牌、顧問服務或知識產品的創作者',
+const outcomes = [
+  '一個方向或商業決策，不再同時推進所有可能',
+  '一次真的對外驗證，留下回應、反證與下一步',
+  '一套你能獨立重跑的 AI 輔助工作流程',
+];
+
+const deliverables = [
+  ['決策地圖', '一頁看懂現在要決定什麼、依據是什麼、哪些先不做。'],
+  ['驗證紀錄', '證據、反證、測試設計與真實回應留在同一條線上。'],
+  ['工作系統', '流程、模板與必要操作文件，不把成果鎖在顧問手上。'],
+  ['維護邊界', '哪些你能自己改、何時需要重看決策、下一步怎麼判斷。'],
+];
+
+const evidence = [
+  ['從散亂材料收斂決策', '把逐字稿、筆記、商業正本與外部資料分層，留下可 review 的判斷與交付。'],
+  ['讓非工程者接得走', '把 AI 流程翻成一般人看得懂、能操作、能驗收的教材、模板與步驟。'],
+  ['把狀態與邊界說清楚', '區分已完成、進行中與只是提案；同時留下正本、維護責任與回退方式。'],
+];
+
+const goodFit = [
+  '你已經有專業或服務經驗，現在要把它收斂成一人公司的下一步',
+  '你願意帶著真實材料，接受反證，並在六週內做一次對外測試',
+  '你要的是能自己維護的判斷與流程，不是把整件事永久外包',
+];
+
+const poorFit = [
+  '你期待有人直接替你決定人生方向，或保證六週後營收成長',
+  '你只想蒐集更多工具、Prompt 或漂亮文件，不準備採取驗證行動',
+  '你的需求是大型企業導入、完整網站代工，或無邊界的長期陪伴',
 ];
 
 const process = [
-  ['01', '釐清定位', '先確定你要幫誰、解決什麼問題，以及什麼成果值得被購買。'],
-  ['02', '整理資產', '盤點既有內容、資料、經驗、案例與工具，把散亂素材變成可用材料。'],
-  ['03', '打包交付', '做出服務頁、內容地圖、工作流、簡報或產品雛形，讓它能被理解與交付。'],
-  ['04', '上線迭代', '先用小版本測試，再根據回饋調整文案、服務範圍與後續產品。'],
-];
-
-const trustBlocks = [
-  ['內容脈絡', '法律、社會學、公共議題與 AI 工具使用經驗。'],
-  ['工作方式', '重視資料來源、反例、脈絡與可操作的交付成果。'],
-  ['成果留位', '後續可放合作回饋、社群成果、案例截圖與媒體露出。'],
-];
-
-const freeResources = [
-  ['一人公司官網檢核表', '從首頁、服務、案例、FAQ 到 CTA，檢查網站是否真的能承接合作。'],
-  ['AI 知識工作流清單', '整理研究、寫作、會議、逐字稿與資料庫時，可以優先建立的工作流。'],
-  ['服務頁文案骨架', '把「我會什麼」翻成「客戶為什麼要找我」的頁面結構。'],
-];
-
-const faqs = [
-  ['現在內容還沒想好，可以先做網站嗎？', '可以。先做一個能承接未來內容的商業骨架，比等所有文章都想好更有效。'],
-  ['這是顧問、代工，還是課程？', '目前先保留成一人公司工作室：可以做診斷、整理、打包，也能之後發展成模板、課程或產品。'],
-  ['一定要有很強的個人品牌才能開始嗎？', '不一定。真正先要有的是明確的服務對象、問題、交付物與可測試的小方案。'],
-  ['網站文章和案例要先放滿嗎？', '不用。先讓首頁、服務頁、聯絡頁完整，文章與案例可以逐步補上。'],
+  ['01', '框定', '從現有材料選出一個值得處理、也能在六週內驗證的決策。'],
+  ['02', '穿透', '找證據、反例與限制，修掉過度寬泛或只靠感覺的假設。'],
+  ['03', '共建', '一起做出最小版本，讓方法貼合你的工作，而不是套通用模板。'],
+  ['04', '移交', '由你重跑一次，確認流程、文件與維護邊界真的能被接手。'],
 ];
 ---
 
 <BaseLayout
-  title="文科橘貓 · 一人公司知識工作室"
-  description="文科橘貓是一人公司型知識工作室，協助專業者把知識、內容與 AI 工作流整理成可交付的產品服務。"
+  title="一人公司的方向、驗證與工作系統"
+  description={SITE.description}
+  imageAlt="文科橘貓：把方向、服務與工作方式做成能驗證、能執行、能自己維護的系統"
 >
-  <section class="container-base pt-16 pb-12">
-    <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-12 items-center">
+  <section class="hero-section">
+    <div class="container-base hero-grid">
       <div>
-        <p class="text-accent-600 dark:text-accent-400 font-medium text-sm mb-4">一人公司知識工作室</p>
-        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-950 dark:text-slate-100 mb-6 leading-tight">
-          把你的知識、內容與 AI 工作流，整理成可被理解、可被購買、可被交付的服務。
+        <p class="eyebrow">給一人公司，以及正準備把專業變成一人公司的人</p>
+        <h1 class="display-title">
+          把方向、服務與工作方式，做成<span class="highlight">能驗證、能執行、能自己維護</span>的系統。
         </h1>
-        <p class="text-lg sm:text-xl text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
-          文科橘貓協助專業者、創作者與小團隊，把散亂經驗變成官方網站、服務頁、內容資產與產品雛形。
+        <p class="lede hero-lede">
+          我不先替你堆工具。我們會選一個真正要決定的問題、找反證、做真實驗證，再把有效做法整理成你接得走的 AI 輔助工作系統。
         </p>
-        <div class="flex flex-wrap gap-3">
-          <a href="/services" class="btn-primary">看服務方案</a>
-          <a href="/contact" class="btn-secondary">討論合作</a>
+        <div class="button-row">
+          <a href="/services#flagship" class="btn btn-primary">看旗艦合作</a>
+          <a href="/apply" class="btn btn-secondary">查看申請方式</a>
         </div>
       </div>
 
-      <div class="relative">
-        <div class="absolute -inset-4 bg-accent-100/70 dark:bg-accent-900/20 blur-2xl" aria-hidden="true"></div>
-        <div class="relative rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 p-6 shadow-sm">
-          <div class="flex items-center gap-4 mb-8">
-            <img src="/favicon.svg" alt="文科橘貓識別" class="w-16 h-16 rounded-lg" />
-            <div>
-              <p class="text-sm text-slate-500 dark:text-slate-400">official studio</p>
-              <p class="text-2xl font-bold text-slate-950 dark:text-slate-100">文科橘貓</p>
-            </div>
-          </div>
-          <div class="space-y-3">
-            {heroStats.map(([label, value]) => (
-              <div class="flex items-center justify-between gap-4 border-t border-slate-100 dark:border-slate-800 pt-3">
-                <span class="text-sm text-slate-500 dark:text-slate-400">{label}</span>
-                <span class="font-semibold text-slate-900 dark:text-slate-100 text-right">{value}</span>
-              </div>
-            ))}
-          </div>
+      <aside class="panel panel-strong hero-desk" aria-label="合作的決策路徑">
+        <div class="desk-heading">
+          <p class="mono-label">DECISION TRACE / 01</p>
+          <p>不是一次想完，是跑完一輪。</p>
         </div>
-      </div>
+        <ol class="decision-rail">
+          {decisionTrace.map(([number, title, description]) => (
+            <li class="decision-step">
+              <span class="step-number">{number}</span>
+              <div><strong>{title}</strong><p>{description}</p></div>
+            </li>
+          ))}
+        </ol>
+        <p class="desk-note">輸出不是一疊建議，而是下一次你能自己重跑的判斷方式。</p>
+      </aside>
     </div>
   </section>
 
-  <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-    <div class="max-w-3xl mb-8">
-      <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-2">I can help you</p>
-      <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100 mb-3">不是展示履歷，是幫你的專業長出可成交的入口</h2>
-      <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-        一人公司網站的核心不是放很多東西，而是讓訪客快速知道你解決什麼問題、怎麼合作、下一步要去哪裡。
+  <section class="page-section container-base">
+    <div class="section-heading-grid">
+      <div>
+        <p class="eyebrow">問題不是工具太少</p>
+        <h2 class="section-title">多數卡點，其實是三件事沒有接起來。</h2>
+      </div>
+      <p class="lede">
+        方向沒有經過驗證，服務就很難說清楚；服務沒有進入日常流程，再多 AI 工具也只會變成零散實驗。
       </p>
     </div>
-    <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-      {offers.map((offer) => (
-        <a href={offer.href} class="card group block hover:border-accent-300 dark:hover:border-accent-700">
-          <h3 class="font-semibold text-slate-950 dark:text-slate-100 mb-3 group-hover:text-accent-600 dark:group-hover:text-accent-400">
-            {offer.title}
-          </h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{offer.description}</p>
-        </a>
+
+    <div class="friction-list">
+      {stuckSignals.map(([title, description], index) => (
+        <article class="friction-row">
+          <span class="step-number">0{index + 1}</span>
+          <h3>{title}</h3>
+          <p>{description}</p>
+        </article>
       ))}
     </div>
   </section>
 
-  <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-    <div class="grid lg:grid-cols-[0.8fr_1.2fr] gap-10">
-      <div>
-        <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-2">Who it is for</p>
-        <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100 mb-4">適合正在從專業能力走向產品服務的人</h2>
-        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-          如果你已經有經驗、內容、方法或工具，但還不知道怎麼包裝成清楚的服務，這個網站就是為這種轉換建立的。
-        </p>
-      </div>
-      <div class="grid sm:grid-cols-2 gap-4">
-        {audiences.map((audience) => (
-          <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
-            <p class="text-slate-700 dark:text-slate-300 leading-relaxed">{audience}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-    <div class="max-w-3xl mb-8">
-      <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-2">How it works</p>
-      <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100">從散亂素材到可交付服務</h2>
-    </div>
-    <div class="grid md:grid-cols-4 gap-5">
-      {process.map(([step, title, description]) => (
-        <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
-          <p class="font-mono text-sm text-accent-600 dark:text-accent-400 mb-4">{step}</p>
-          <h3 class="font-semibold text-slate-950 dark:text-slate-100 mb-2">{title}</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{description}</p>
-        </div>
-      ))}
-    </div>
-  </section>
-
-  <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-    <div class="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
-      <div>
-        <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-2">Trust</p>
-        <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100 mb-4">信任感先留正確位置，之後再填真實成果</h2>
-        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-          一人公司官網需要成果區，但不能為了看起來厲害而亂填數字。這裡先放能被驗證的脈絡，之後再補案例與回饋。
-        </p>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-4">
-        {trustBlocks.map(([title, description]) => (
-          <div class="card">
-            <h3 class="font-semibold text-slate-950 dark:text-slate-100 mb-2">{title}</h3>
-            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{description}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  {featuredProjects.length > 0 && (
-    <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-      <div class="flex items-center justify-between gap-6 mb-8">
+  <section id="flagship" class="page-section flagship-section">
+    <div class="container-base">
+      <div class="flagship-head">
         <div>
-          <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-2">Cases</p>
-          <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100">案例與打樣</h2>
+          <p class="eyebrow">旗艦共建 / 第一梯次</p>
+          <h2 class="section-title">{flagship.title}</h2>
         </div>
-        <a href="/projects" class="text-sm text-accent-600 dark:text-accent-400 hover:underline">
-          所有案例 →
-        </a>
+        <div class="annotation-note">
+          適合已經有材料、有問題，也願意在合作期間採取一個真實行動的人。
+        </div>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {featuredProjects.map((project) => (
-          <ProjectCard
-            title={project.data.title}
-            description={project.data.description}
-            slug={project.id}
-            tags={project.data.tags}
-            heroImage={project.data.heroImage}
-            github={project.data.github}
-            demo={project.data.demo}
-            status={project.data.status}
-            featured={project.data.featured}
-          />
-        ))}
-      </div>
-    </section>
-  )}
 
-  <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-    <div class="flex items-center justify-between gap-6 mb-8">
+      <div class="metric-strip flagship-metrics" aria-label="旗艦合作規格">
+        <div class="metric-item"><strong>{flagship.duration}</strong><span>固定合作期</span></div>
+        <div class="metric-item"><strong>{flagship.meetingCount} × {flagship.meetingMinutes}</strong><span>分鐘線上會談</span></div>
+        <div class="metric-item"><strong>最多 {flagship.asyncCheckLimit} 次</strong><span>書面非同步檢查</span></div>
+        <div class="metric-item"><strong>最多 {flagship.firstCohortCapacity} 案</strong><span>第一梯次容量</span></div>
+      </div>
+
+      <div class="flagship-body">
+        <div class="rule-block">
+          <p class="mono-label">六週要完成</p>
+          <ul class="check-list outcome-list">
+            {outcomes.map((outcome) => <li>{outcome}</li>)}
+          </ul>
+        </div>
+
+        <div class="deliverable-grid">
+          {deliverables.map(([title, description], index) => (
+            <article class="deliverable">
+              <span class="step-number">D{index + 1}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="flagship-cta">
+        <p>
+          不公開掛價格。申請通過後，你會先收到固定範圍與一次報價；確認後才提供私人預約連結。
+        </p>
+        <a href="/apply" class="btn btn-primary">閱讀申請條件</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section container-base">
+    <div class="section-heading-grid">
       <div>
-        <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-2">Free resources</p>
-        <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100">免費資源入口</h2>
+        <p class="eyebrow">不一定要做六週</p>
+        <h2 class="section-title">問題夠窄，就用更小的合作。</h2>
       </div>
-      <a href="/blog" class="hidden sm:inline-flex text-sm text-accent-600 dark:text-accent-400 hover:underline">
-        查看資源文章 →
-      </a>
+      <p class="lede">旗艦方案負責把方向、驗證與工作方式接起來；下面兩項只處理一個清楚邊界。</p>
     </div>
-    <div class="grid md:grid-cols-3 gap-5">
-      {freeResources.map(([title, description]) => (
-        <div class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
-          <h3 class="font-semibold text-slate-950 dark:text-slate-100 mb-2">{title}</h3>
-          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{description}</p>
-        </div>
-      ))}
+
+    <div class="alternative-grid">
+      <article class="service-line">
+        <p class="mono-label">01 / ONE DECISION</p>
+        <h3>{SITE.services.decision.title}</h3>
+        <p>帶著既有材料，集中校準一個卡住的商業決策。會前閱讀、{SITE.services.decision.meetingMinutes}會談、一頁決策紀錄與一次短追蹤。</p>
+        <a href="/services#decision" class="text-link">看清楚範圍 →</a>
+      </article>
+
+      <article class="service-line">
+        <p class="mono-label">02 / ONE WORKFLOW</p>
+        <h3>{SITE.services.workflow.title}</h3>
+        <p>選一項會重複發生的工作，固定操作者與資料來源，完成原型、測試、SOP 與實際移交。</p>
+        <a href="/services#workflow" class="text-link">看清楚範圍 →</a>
+      </article>
     </div>
   </section>
 
-  {recentPosts.length > 0 && (
-    <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-      <div class="flex items-center justify-between mb-8">
-        <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100">最新資源</h2>
-        <a href="/blog" class="text-sm text-accent-600 dark:text-accent-400 hover:underline">
-          所有資源 →
-        </a>
+  <section class="page-section fit-section">
+    <div class="container-base fit-grid">
+      <div>
+        <p class="eyebrow">先看適不適合</p>
+        <h2 class="section-title">這不是所有人的商業陪跑。</h2>
+        <p class="lede fit-lede">邊界先講清楚，才不會把六週用在彼此期待不同的事情上。</p>
       </div>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {recentPosts.map((post) => (
-          <BlogCard
-            title={post.data.title}
-            description={post.data.description}
-            pubDate={post.data.pubDate}
-            slug={post.id}
-            tags={post.data.tags}
-            heroImage={post.data.heroImage}
-          />
-        ))}
-      </div>
-    </section>
-  )}
-
-  <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-    <div class="max-w-3xl mb-8">
-      <p class="text-sm font-medium text-accent-600 dark:text-accent-400 mb-2">FAQ</p>
-      <h2 class="text-3xl font-bold text-slate-950 dark:text-slate-100">常見問題</h2>
-    </div>
-    <div class="space-y-3">
-      {faqs.map(([question, answer]) => (
-        <details class="rounded-lg border border-slate-200 dark:border-slate-700 p-5">
-          <summary class="cursor-pointer font-semibold text-slate-950 dark:text-slate-100">{question}</summary>
-          <p class="text-slate-600 dark:text-slate-400 leading-relaxed mt-3">{answer}</p>
-        </details>
-      ))}
-    </div>
-  </section>
-
-  <section class="container-base py-14 border-t border-slate-100 dark:border-slate-800">
-    <div class="rounded-lg bg-slate-950 dark:bg-slate-100 p-8 sm:p-10">
-      <div class="grid lg:grid-cols-[1fr_auto] gap-6 items-center">
+      <div class="fit-columns">
         <div>
-          <p class="text-accent-300 dark:text-accent-700 text-sm font-medium mb-3">Next step</p>
-          <h2 class="text-3xl font-bold text-white dark:text-slate-950 mb-3">先不用想完整商業模式，先把第一個可交付方案整理出來。</h2>
-          <p class="text-slate-300 dark:text-slate-600 leading-relaxed">
-            如果你手上已經有內容、專業、資料或想做的服務，可以從一次診斷或小型打包開始。
-          </p>
+          <p class="mono-label fit-label">比較適合</p>
+          <ul class="check-list">{goodFit.map((item) => <li>{item}</li>)}</ul>
         </div>
-        <a href="/contact" class="btn bg-white text-slate-950 hover:bg-accent-100 focus-visible:ring-accent-500">
-          合作洽詢
-        </a>
+        <div>
+          <p class="mono-label fit-label">目前不適合</p>
+          <ul class="cross-list">{poorFit.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section container-base">
+    <div class="evidence-head">
+      <div>
+        <p class="eyebrow">Evidence, not testimonials</p>
+        <h2 class="section-title">現在能誠實證明的，是這套工作方式。</h2>
+      </div>
+      <p class="annotation-note">
+        以下是已反覆使用的工作模式，不是客戶推薦、營收保證或虛構的成功案例。
+      </p>
+    </div>
+
+    <div class="evidence-list">
+      {evidence.map(([title, description], index) => (
+        <article>
+          <span class="step-number">E{index + 1}</span>
+          <div><h3>{title}</h3><p>{description}</p></div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="page-section process-section">
+    <div class="container-base process-grid">
+      <div class="process-copy">
+        <p class="eyebrow">合作方法</p>
+        <h2 class="section-title">穿透、共建、驗證，再移交。</h2>
+        <p class="lede">不是替你蓋一套只有顧問懂的系統，而是一起做到你能獨立操作為止。</p>
+      </div>
+      <ol class="decision-rail process-rail">
+        {process.map(([number, title, description]) => (
+          <li class="decision-step">
+            <span class="step-number">{number}</span>
+            <div><strong>{title}</strong><p>{description}</p></div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="page-section container-base">
+    <div class="closing-panel">
+      <p class="mono-label">NEXT DECISION</p>
+      <h2 class="section-title">你不用先想完整間公司。先選一個值得驗證的決定。</h2>
+      <p>申請表約 5–8 分鐘。我會先看材料與問題是否適合，再決定要不要進入一次固定範圍的合作。</p>
+      <div class="button-row">
+        <a href="/apply" class="btn btn-primary">查看申請方式</a>
+        <a href="/services" class="btn btn-secondary">完整服務說明</a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<style>
+  .hero-section {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(4.5rem, 10vw, 8.5rem);
+    border-bottom: 2px solid var(--ink);
+  }
+
+  .hero-section::after {
+    position: absolute;
+    inset: 0 0 0 52%;
+    z-index: -1;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    opacity: 0.32;
+    content: "";
+    mask-image: linear-gradient(to right, transparent, #000 35%);
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+    align-items: center;
+  }
+
+  .highlight {
+    background: linear-gradient(transparent 62%, var(--orange-soft) 62%);
+    color: inherit;
+  }
+
+  .hero-lede {
+    margin-top: 2rem;
+  }
+
+  .hero-desk {
+    transform: rotate(0.6deg);
+  }
+
+  .desk-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .desk-heading p {
+    margin: 0;
+  }
+
+  .desk-heading p:last-child {
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+  }
+
+  .desk-note {
+    margin: 1.2rem 0 0;
+    border: 1px dashed var(--line-strong);
+    padding: 0.8rem;
+    color: var(--ink-soft);
+    font-size: 0.86rem;
+  }
+
+  .section-heading-grid,
+  .flagship-head,
+  .evidence-head,
+  .process-grid,
+  .fit-grid {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .friction-list {
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+    border-top: 2px solid var(--ink);
+  }
+
+  .friction-row {
+    display: grid;
+    gap: 0.75rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 1.35rem;
+  }
+
+  .friction-row h3,
+  .friction-row p {
+    margin: 0;
+  }
+
+  .friction-row h3 {
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+  }
+
+  .friction-row p {
+    color: var(--ink-soft);
+  }
+
+  .flagship-section {
+    background: var(--green-soft);
+  }
+
+  .flagship-head .annotation-note,
+  .evidence-head .annotation-note {
+    align-self: end;
+    margin: 0;
+  }
+
+  .flagship-metrics {
+    margin-top: 3rem;
+  }
+
+  .flagship-body {
+    display: grid;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+
+  .outcome-list {
+    margin-top: 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+  }
+
+  .deliverable-grid {
+    display: grid;
+    border-top: 2px solid var(--ink);
+  }
+
+  .deliverable {
+    display: grid;
+    grid-template-columns: 2.5rem 1fr;
+    column-gap: 0.75rem;
+    border-bottom: 1px solid var(--line-strong);
+    padding-block: 1rem;
+  }
+
+  .deliverable h3,
+  .deliverable p {
+    grid-column: 2;
+    margin: 0;
+  }
+
+  .deliverable h3 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+  }
+
+  .deliverable p {
+    margin-top: 0.2rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+
+  .flagship-cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 3rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 1.5rem;
+  }
+
+  .flagship-cta p {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
+  .alternative-grid {
+    display: grid;
+    margin-top: 3rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .service-line {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .service-line h3 {
+    margin: 0.6rem 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4vw, 2.35rem);
+  }
+
+  .service-line > p:not(.mono-label) {
+    max-width: 34rem;
+    margin: 0 0 1.2rem;
+    color: var(--ink-soft);
+  }
+
+  .fit-section {
+    background: var(--paper-raised);
+  }
+
+  .fit-lede {
+    margin-top: 1.5rem;
+  }
+
+  .fit-columns {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .fit-label {
+    margin-bottom: 0.65rem;
+    color: var(--orange-strong);
+  }
+
+  .evidence-list {
+    margin-top: 3rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .evidence-list article {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 1.5rem;
+  }
+
+  .evidence-list h3,
+  .evidence-list p {
+    margin: 0;
+  }
+
+  .evidence-list h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+  }
+
+  .evidence-list p {
+    margin-top: 0.35rem;
+    color: var(--ink-soft);
+  }
+
+  .process-section {
+    background: var(--orange-soft);
+  }
+
+  .process-copy .lede {
+    margin-top: 1.5rem;
+  }
+
+  .process-rail {
+    align-self: start;
+  }
+
+  .closing-panel {
+    border: 2px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper-raised);
+    padding: clamp(1.5rem, 5vw, 4.5rem);
+    box-shadow: 9px 9px 0 var(--orange);
+  }
+
+  .closing-panel .mono-label {
+    color: var(--orange);
+  }
+
+  .closing-panel h2 {
+    max-width: 18ch;
+    margin-top: 1rem;
+    color: var(--paper-raised);
+  }
+
+  .closing-panel > p:not(.mono-label) {
+    max-width: 42rem;
+    color: var(--line);
+  }
+
+  .closing-panel .btn-secondary {
+    border-color: var(--paper-raised);
+    background: transparent;
+    color: var(--paper-raised);
+  }
+
+  @media (min-width: 48rem) {
+    .friction-row {
+      grid-template-columns: 3rem minmax(10rem, 0.55fr) minmax(0, 1.45fr);
+      align-items: baseline;
+    }
+
+    .alternative-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .service-line:first-child {
+      border-right: 1px solid var(--line);
+      padding-right: 2rem;
+    }
+
+    .service-line:last-child {
+      padding-left: 2rem;
+    }
+
+    .fit-columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 0.75fr);
+    }
+
+    .section-heading-grid,
+    .flagship-head,
+    .evidence-head {
+      grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
+      align-items: end;
+    }
+
+    .flagship-body {
+      grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.25fr);
+    }
+
+    .fit-grid {
+      grid-template-columns: minmax(18rem, 0.65fr) minmax(0, 1.35fr);
+      gap: 5rem;
+    }
+
+    .process-grid {
+      grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.15fr);
+      gap: 6rem;
+    }
+  }
+</style>

@@ -1,5 +1,3 @@
-import typography from '@tailwindcss/typography';
-
 /** @type {import('tailwindcss').Config} */
 export default {
   content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
@@ -7,33 +5,35 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'Fira Code', 'monospace'],
+        sans: [
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'PingFang TC',
+          'Noto Sans TC',
+          'Microsoft JhengHei',
+          'sans-serif',
+        ],
+        display: ['ui-serif', 'Songti TC', 'Noto Serif TC', 'PMingLiU', 'serif'],
+        mono: ['ui-monospace', 'SFMono-Regular', 'Consolas', 'Liberation Mono', 'monospace'],
       },
       colors: {
         accent: {
-          50:  '#fff7ed',
-          100: '#ffedd5',
-          200: '#fed7aa',
-          300: '#fdba74',
-          400: '#fb923c',
-          500: '#f97316',
-          600: '#ea580c',
-          700: '#c2410c',
-          800: '#9a3412',
-          900: '#7c2d12',
-          950: '#431407',
+          50: '#fff6ef',
+          100: '#ffe8d7',
+          200: '#ffd0ae',
+          300: '#ffad78',
+          400: '#fa7f3d',
+          500: '#e56220',
+          600: '#cc4b13',
+          700: '#a93710',
+          800: '#872f13',
+          900: '#6e2913',
+          950: '#3b1207',
         },
       },
-      typography: ({ theme }) => ({
-        DEFAULT: {
-          css: {
-            '--tw-prose-links': theme('colors.accent.600'),
-            '--tw-prose-invert-links': theme('colors.accent.400'),
-          },
-        },
-      }),
     },
   },
-  plugins: [typography],
+  plugins: [],
 };

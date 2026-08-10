@@ -1,0 +1,137 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/site.config';
+---
+
+<BaseLayout
+  title="隱私權說明"
+  description="文科橘貓網站、服務申請、Cloudflare 分析、Google Forms 與 Zoho Mail 的資料處理說明。"
+  imageAlt="文科橘貓網站隱私權說明"
+>
+  <header class="privacy-hero">
+    <div class="content-narrow">
+      <p class="eyebrow">Privacy / 最少必要資料</p>
+      <h1 class="display-title">隱私權說明</h1>
+      <p class="lede privacy-lede">
+        這個網站只收維持網站、判斷服務申請與回覆聯絡所需的資料。沒有會員系統，也不以申請資料做廣告投放。
+      </p>
+      <p class="updated">最後更新：2026 年 8 月 11 日</p>
+    </div>
+  </header>
+
+  <main class="page-section">
+    <article class="content-narrow reading-prose">
+      <div class="summary-box">
+        <p class="mono-label">白話摘要</p>
+        <ul>
+          <li>流量與搜尋分別看 Cloudflare Web Analytics 和 Google Search Console。</li>
+          <li>正式申請透過外部 Google Forms；Email 由 Zoho Mail 收發。</li>
+          <li>未成交的申請資料最長保留 12 個月。</li>
+          <li>請勿送出健康、諮商、家庭、證件或金融帳戶等敏感資料。</li>
+        </ul>
+      </div>
+
+      <h2>1. 誰負責這些資料</h2>
+      <p>
+        本網站由{SITE.legalName}（品牌：{SITE.name}）負責。對資料處理、查詢、更正或刪除有疑問，可以寄信到
+        <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>。
+      </p>
+
+      <h2>2. 網站會接觸哪些資料</h2>
+      <h3>瀏覽網站</h3>
+      <p>
+        網站部署在 Cloudflare Pages，並預計使用 Cloudflare Web Analytics 查看彙總流量與網站效能。Cloudflare 在提供連線、安全與分析服務時，可能依其政策處理 IP 位址、瀏覽器、裝置、請求時間與頁面等技術資料。
+      </p>
+
+      <h3>搜尋表現</h3>
+      <p>
+        Google Search Console 用來查看搜尋引擎如何索引本站，以及查詢、曝光與點擊等彙總資料。本站不會因此取得你個人的 Google 帳號內容。
+      </p>
+
+      <h3>服務申請</h3>
+      <p>
+        申請表使用外部 Google Forms，內容包括姓名、Email、目前狀態、公開工作連結、想處理的一個問題、已有材料、期望結果、限制、服務選項與隱私同意。這些資料只用於判斷適配、回覆與安排後續合作。
+      </p>
+
+      <h3>Email</h3>
+      <p>
+        寄到本站公開信箱的郵件由 Zoho Mail 處理。郵件內容與寄件資訊用於回覆、安排合作及保留必要的商務往來紀錄。
+      </p>
+
+      <h2>3. 請不要提供的資料</h2>
+      <p>
+        申請階段不需要健康／醫療、心理諮商、家庭私密內容、身分證件、銀行帳號、信用卡、密碼或其他高敏感資料。若材料包含客戶、同事或家人的資訊，請先去識別化，只保留判斷合作必要的部分。
+      </p>
+
+      <h2>4. 資料保留多久</h2>
+      <ul>
+        <li><strong>未進入付費合作的申請：</strong>最長保留 12 個月，之後刪除或去識別化。</li>
+        <li><strong>進入付費合作：</strong>依合作契約、交付與法定帳務需要保留；不再需要時刪除或去識別化。</li>
+        <li><strong>Email：</strong>依處理目的與商務紀錄需要保留，可來信請求檢視或刪除不再必要的內容。</li>
+      </ul>
+
+      <h2>5. Cookie 與本機儲存</h2>
+      <p>
+        本站用瀏覽器的 localStorage 記住淺色／深色主題選擇。目前不載入 Google Analytics 4、廣告像素或行銷自動化，也不主動設置行銷 Cookie，因此目前沒有額外的行銷 Cookie 同意橫幅。
+      </p>
+      <p>如果未來加入會改變這件事的工具，會先更新本頁與必要的同意機制，再啟用該工具。</p>
+
+      <h2>6. 會使用的外部服務</h2>
+      <ul>
+        <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare 隱私政策</a>：網站託管、安全、傳輸與彙總分析。</li>
+        <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私政策</a>：Google Forms 與 Search Console。</li>
+        <li><a href="https://www.zoho.com/privacy.html" target="_blank" rel="noopener noreferrer">Zoho 隱私政策</a>：電子郵件。</li>
+      </ul>
+      <p>點擊外部服務後，資料也會依該服務自己的政策處理。</p>
+
+      <h2>7. 你可以提出什麼要求</h2>
+      <p>
+        你可以來信詢問本站持有哪些與你有關的申請或聯絡資料，要求更正、取得副本或刪除不再必要的資料。為避免把資料交給錯的人，處理前可能需要確認提出要求者就是本人。
+      </p>
+
+      <h2>8. 本說明如何更新</h2>
+      <p>
+        若申請流程、分析工具、資料用途或保留方式有實質改變，本頁會更新日期與內容。重大變更不會只靠本頁舊文字推定已取得同意。
+      </p>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .privacy-hero {
+    padding-block: clamp(4.5rem, 10vw, 7rem);
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper-raised);
+  }
+
+  .privacy-hero .display-title {
+    max-width: none;
+  }
+
+  .privacy-lede {
+    margin-top: 1.5rem;
+  }
+
+  .updated {
+    margin: 1.2rem 0 0;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .summary-box {
+    border: 2px solid var(--ink);
+    background: var(--orange-soft);
+    padding: clamp(1.2rem, 4vw, 2rem);
+    color: var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .summary-box ul {
+    margin-bottom: 0;
+  }
+
+  strong {
+    color: var(--ink);
+  }
+</style>

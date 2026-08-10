@@ -5,6 +5,8 @@ import Footer from '@/components/Footer.astro';
 import SEO from '@/components/SEO.astro';
 import { SITE } from '@/site.config';
 
+type StructuredData = Record<string, unknown>;
+
 export interface Props {
   title: string;
   description?: string;
@@ -12,6 +14,7 @@ export interface Props {
   imageWidth?: number;
   imageHeight?: number;
   imageType?: string;
+  imageAlt?: string;
   article?: boolean;
   pubDate?: Date;
   updatedDate?: Date;
@@ -19,6 +22,7 @@ export interface Props {
   author?: string;
   lang?: 'zh-TW' | 'en';
   robots?: string;
+  structuredData?: StructuredData | StructuredData[];
 }
 
 const {
@@ -28,6 +32,7 @@ const {
   imageWidth,
   imageHeight,
   imageType,
+  imageAlt,
   article = false,
   pubDate,
   updatedDate,
@@ -35,36 +40,57 @@ const {
   author,
   lang = 'zh-TW',
   robots,
+  structuredData = [],
 } = Astro.props;
 
-const websiteSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'WebSite',
-  name: SITE.name,
-  url: SITE.url,
-  description: SITE.description,
-};
+const socialUrls = SITE.socials.map((social) => social.href);
+const extraSchemas = Array.isArray(structuredData) ? structuredData : [structuredData];
 
-const personSchema = {
+const schemaGraph = [
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    name: SITE.name,
+    url: SITE.url,
+    description: SITE.description,
+    inLanguage: 'zh-TW',
+    publisher: { '@id': `${SITE.url}/#organization` },
+  },
+  {
+    '@type': 'Person',
+    '@id': `${SITE.url}/#person`,
+    name: SITE.author,
+    alternateName: SITE.name,
+    url: `${SITE.url}/about`,
+    sameAs: socialUrls,
+    jobTitle: '一人公司與 AI 工作系統顧問',
+  },
+  {
+    '@type': 'Organization',
+    '@id': `${SITE.url}/#organization`,
+    name: SITE.name,
+    url: SITE.url,
+    email: SITE.contact.email,
+    founder: { '@id': `${SITE.url}/#person` },
+    sameAs: socialUrls,
+  },
+  ...extraSchemas,
+];
+
+const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE.author,
-  url: SITE.url,
+  '@graph': schemaGraph,
 };
 ---
 
 <!doctype html>
-<html lang={lang} class="scroll-smooth">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
     <SEO
       title={title}
       description={description}
@@ -72,6 +98,7 @@ const personSchema = {
       imageWidth={imageWidth}
       imageHeight={imageHeight}
       imageType={imageType}
+      imageAlt={imageAlt}
       article={article}
       pubDate={pubDate}
       updatedDate={updatedDate}
@@ -80,18 +107,28 @@ const personSchema = {
       robots={robots}
       lang={lang}
     />
-    <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
-    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <slot name="head" />
-    <!-- Dark mode: prevent flash -->
     <script is:inline>
-      const t = localStorage.getItem('theme') ?? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-      document.documentElement.classList.toggle('dark', t === 'dark');
+      try {
+        const storedTheme = localStorage.getItem('theme');
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle(
+          'dark',
+          storedTheme ? storedTheme === 'dark' : prefersDark,
+        );
+      } catch {
+        document.documentElement.classList.toggle(
+          'dark',
+          window.matchMedia('(prefers-color-scheme: dark)').matches,
+        );
+      }
     </script>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">跳到主要內容</a>
     <Nav />
-    <main class="flex-1">
+    <main id="main-content" class="flex-1">
       <slot />
     </main>
     <Footer />
