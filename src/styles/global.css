@@ -94,6 +94,11 @@ summary:focus-visible {
   transform: translateY(0);
 }
 
+.main-content:focus {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
+}
+
 .container-base {
   width: min(100% - 2rem, 72rem);
   margin-inline: auto;

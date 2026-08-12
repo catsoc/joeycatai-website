@@ -2,85 +2,58 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/site.config';
 
-const flagship = SITE.services.flagship;
+const routes = [SITE.services.decision, SITE.services.workflow];
 
 const decisionTrace = [
-  ['01', '方向', '先選一個現在真的需要決定的商業問題。'],
-  ['02', '反證', '把直覺拆成證據、反例與尚未知道的地方。'],
-  ['03', '驗證', '用一個真實行動測試，不在腦中繼續繞。'],
-  ['04', '系統', '把有效做法整理成你自己能重跑的工作方式。'],
+  ['01', '框定', '先說清楚真正卡住的是一個決定，還是一項反覆發生的工作。'],
+  ['02', '穿透', '把材料中的事實、假設、反例、限制與未知分開。'],
+  ['03', '推進', '依問題選擇共決或共建，留下下一步與可檢查的完成條件。'],
 ];
 
 const stuckSignals = [
-  ['方向很多', '顧問、內容、產品、AI 都能做，但沒有一個判準能決定現在先做什麼。'],
-  ['服務說不清', '知道自己有能力，卻只能列經歷與工具，陌生人仍看不出要為什麼付費。'],
-  ['流程接不走', 'AI 做出不少東西，但每次靠臨場提示，離開對話後就無法穩定重現。'],
-];
-
-const outcomes = [
-  '一個方向或商業決策，不再同時推進所有可能',
-  '一次真的對外驗證，留下回應、反證與下一步',
-  '一套你能獨立重跑的 AI 輔助工作流程',
-];
-
-const deliverables = [
-  ['決策地圖', '一頁看懂現在要決定什麼、依據是什麼、哪些先不做。'],
-  ['驗證紀錄', '證據、反證、測試設計與真實回應留在同一條線上。'],
-  ['工作系統', '流程、模板與必要操作文件，不把成果鎖在顧問手上。'],
-  ['維護邊界', '哪些你能自己改、何時需要重看決策、下一步怎麼判斷。'],
-];
-
-const evidence = [
-  ['從散亂材料收斂決策', '把逐字稿、筆記、商業正本與外部資料分層，留下可 review 的判斷與交付。'],
-  ['讓非工程者接得走', '把 AI 流程翻成一般人看得懂、能操作、能驗收的教材、模板與步驟。'],
-  ['把狀態與邊界說清楚', '區分已完成、進行中與只是提案；同時留下正本、維護責任與回退方式。'],
+  ['決定代價很高', '選項彼此牽動、材料互相矛盾，繼續想只會多一輪焦慮，卻沒有回看規則。'],
+  ['工作一直重做', '同一種資料反覆整理，每次都靠臨場提示，品質與失敗處理沒有固定。'],
+  ['不知道該買哪一種', '先不用替需求取漂亮名字；只要帶著具體問題與現有材料，就能先判斷購買任務。'],
 ];
 
 const goodFit = [
-  '你已經有專業或服務經驗，現在要把它收斂成一人公司的下一步',
-  '你願意帶著真實材料，接受反證，並在六週內做一次對外測試',
-  '你要的是能自己維護的判斷與流程，不是把整件事永久外包',
+  '你有一個現在必須處理的商業決定，並願意提供直接相關的材料與限制',
+  '或你有一項反覆發生的專業工作，能指定操作者、資料來源與品質門檻',
+  '你願意讓原本的想法被反證，也願意親自執行下一步或重跑流程',
 ];
 
 const poorFit = [
-  '你期待有人直接替你決定人生方向，或保證六週後營收成長',
-  '你只想蒐集更多工具、Prompt 或漂亮文件，不準備採取驗證行動',
-  '你的需求是大型企業導入、完整網站代工，或無邊界的長期陪伴',
-];
-
-const process = [
-  ['01', '框定', '從現有材料選出一個值得處理、也能在六週內驗證的決策。'],
-  ['02', '穿透', '找證據、反例與限制，修掉過度寬泛或只靠感覺的假設。'],
-  ['03', '共建', '一起做出最小版本，讓方法貼合你的工作，而不是套通用模板。'],
-  ['04', '移交', '由你重跑一次，確認流程、文件與維護邊界真的能被接手。'],
+  '你期待我替你做人生選擇，或保證營收、成交、流量與轉型結果',
+  '你只想蒐集 Prompt、工具清單或漂亮文件，不準備提供材料或採取行動',
+  '你的需求是完整軟體外包、法律／財務／醫療判斷，或沒有範圍的長期陪伴',
 ];
 ---
 
 <BaseLayout
-  title="一人公司的方向、驗證與工作系統"
+  title="把重要又混亂的工作，推進成可驗證的下一步"
   description={SITE.description}
-  imageAlt="文科橘貓：把方向、服務與工作方式做成能驗證、能執行、能自己維護的系統"
+  imageAlt="文科橘貓：在未知中共同找路，把下一步做到可驗證"
 >
   <section class="hero-section">
     <div class="container-base hero-grid">
       <div>
-        <p class="eyebrow">給一人公司，以及正準備把專業變成一人公司的人</p>
+        <p class="eyebrow">商業決策校準 / AI 工作流建置與移交</p>
         <h1 class="display-title">
-          把方向、服務與工作方式，做成<span class="highlight">能驗證、能執行、能自己維護</span>的系統。
+          重要又混亂的工作，先把<span class="highlight">下一步做到可驗證</span>。
         </h1>
         <p class="lede hero-lede">
-          我不先替你堆工具。我們會選一個真正要決定的問題、找反證、做真實驗證，再把有效做法整理成你接得走的 AI 輔助工作系統。
+          有時你需要做清楚一個代價高的商業決定；有時方向已定，只缺一項能穩定重跑、交給實際操作者的 AI 工作流。兩種問題分開處理，不強迫綁成同一套方案。
         </p>
         <div class="button-row">
-          <a href="/services#flagship" class="btn btn-primary">看旗艦合作</a>
-          <a href="/apply" class="btn btn-secondary">查看申請方式</a>
+          <a href="/services#decision" class="btn btn-primary">我有一個決定要做</a>
+          <a href="/services#workflow" class="btn btn-secondary">我有一項工作要重跑</a>
         </div>
       </div>
 
       <aside class="panel panel-strong hero-desk" aria-label="合作的決策路徑">
         <div class="desk-heading">
-          <p class="mono-label">DECISION TRACE / 01</p>
-          <p>不是一次想完，是跑完一輪。</p>
+          <p class="mono-label">ROUTE THE WORK / 01</p>
+          <p>先分清問題，再決定方法。</p>
         </div>
         <ol class="decision-rail">
           {decisionTrace.map(([number, title, description]) => (
@@ -90,7 +63,7 @@ const process = [
             </li>
           ))}
         </ol>
-        <p class="desk-note">輸出不是一疊建議，而是下一次你能自己重跑的判斷方式。</p>
+        <p class="desk-note">品牌母主張：{SITE.brand.proposition}</p>
       </aside>
     </div>
   </section>
@@ -98,11 +71,11 @@ const process = [
   <section class="page-section container-base">
     <div class="section-heading-grid">
       <div>
-        <p class="eyebrow">問題不是工具太少</p>
-        <h2 class="section-title">多數卡點，其實是三件事沒有接起來。</h2>
+        <p class="eyebrow">先辨認購買任務</p>
+        <h2 class="section-title">不是每個決定，都需要變成 AI 工作流。</h2>
       </div>
       <p class="lede">
-        方向沒有經過驗證，服務就很難說清楚；服務沒有進入日常流程，再多 AI 工具也只會變成零散實驗。
+        決策問題要留下選擇、反證與回看條件；重複工作才需要固定操作者、資料來源、品質門檻與移交測試。
       </p>
     </div>
 
@@ -117,76 +90,35 @@ const process = [
     </div>
   </section>
 
-  <section id="flagship" class="page-section flagship-section">
+  <section id="routes" class="page-section routes-section">
     <div class="container-base">
-      <div class="flagship-head">
+      <div class="routes-head">
         <div>
-          <p class="eyebrow">旗艦共建 / 第一梯次</p>
-          <h2 class="section-title">{flagship.title}</h2>
+          <p class="eyebrow">兩條服務，同一層級</p>
+          <h2 class="section-title">你現在要買的，是一個決定，還是一項能重跑的工作？</h2>
         </div>
-        <div class="annotation-note">
-          適合已經有材料、有問題，也願意在合作期間採取一個真實行動的人。
-        </div>
+        <p class="annotation-note">個人或團隊會影響誰付款、誰操作與成功標準，但不取代真正的購買任務。</p>
       </div>
 
-      <div class="metric-strip flagship-metrics" aria-label="旗艦合作規格">
-        <div class="metric-item"><strong>{flagship.duration}</strong><span>固定合作期</span></div>
-        <div class="metric-item"><strong>{flagship.meetingCount} × {flagship.meetingMinutes}</strong><span>分鐘線上會談</span></div>
-        <div class="metric-item"><strong>最多 {flagship.asyncCheckLimit} 次</strong><span>書面非同步檢查</span></div>
-        <div class="metric-item"><strong>最多 {flagship.firstCohortCapacity} 案</strong><span>第一梯次容量</span></div>
+      <div class="route-grid">
+        {routes.map((service, index) => (
+          <article class="route-card">
+            <p class="mono-label">0{index + 1} / {service.code}</p>
+            <h3>{service.title}</h3>
+            <p>{service.purchaseTask}</p>
+            <div class="route-requirements">
+              <strong>你要帶來</strong>
+              <ul>{service.inputs.map((item) => <li>{item}</li>)}</ul>
+            </div>
+            <a href={`/services#${service.id}`} class="text-link">看清楚範圍與完成條件 →</a>
+          </article>
+        ))}
       </div>
 
-      <div class="flagship-body">
-        <div class="rule-block">
-          <p class="mono-label">六週要完成</p>
-          <ul class="check-list outcome-list">
-            {outcomes.map((outcome) => <li>{outcome}</li>)}
-          </ul>
-        </div>
-
-        <div class="deliverable-grid">
-          {deliverables.map(([title, description], index) => (
-            <article class="deliverable">
-              <span class="step-number">D{index + 1}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
+      <div class="routes-cta">
+        <p>還分不清也可以。在申請頁選「請協助判斷」，但仍要先寫下一個具體問題。</p>
+        <a href="/apply" class="btn btn-primary">查看申請方式</a>
       </div>
-
-      <div class="flagship-cta">
-        <p>
-          不公開掛價格。申請通過後，你會先收到固定範圍與一次報價；確認後才提供私人預約連結。
-        </p>
-        <a href="/apply" class="btn btn-primary">閱讀申請條件</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-section container-base">
-    <div class="section-heading-grid">
-      <div>
-        <p class="eyebrow">不一定要做六週</p>
-        <h2 class="section-title">問題夠窄，就用更小的合作。</h2>
-      </div>
-      <p class="lede">旗艦方案負責把方向、驗證與工作方式接起來；下面兩項只處理一個清楚邊界。</p>
-    </div>
-
-    <div class="alternative-grid">
-      <article class="service-line">
-        <p class="mono-label">01 / ONE DECISION</p>
-        <h3>{SITE.services.decision.title}</h3>
-        <p>帶著既有材料，集中校準一個卡住的商業決策。會前閱讀、{SITE.services.decision.meetingMinutes}會談、一頁決策紀錄與一次短追蹤。</p>
-        <a href="/services#decision" class="text-link">看清楚範圍 →</a>
-      </article>
-
-      <article class="service-line">
-        <p class="mono-label">02 / ONE WORKFLOW</p>
-        <h3>{SITE.services.workflow.title}</h3>
-        <p>選一項會重複發生的工作，固定操作者與資料來源，完成原型、測試、SOP 與實際移交。</p>
-        <a href="/services#workflow" class="text-link">看清楚範圍 →</a>
-      </article>
     </div>
   </section>
 
@@ -194,8 +126,8 @@ const process = [
     <div class="container-base fit-grid">
       <div>
         <p class="eyebrow">先看適不適合</p>
-        <h2 class="section-title">這不是所有人的商業陪跑。</h2>
-        <p class="lede fit-lede">邊界先講清楚，才不會把六週用在彼此期待不同的事情上。</p>
+        <h2 class="section-title">這不是無邊界的商業陪跑。</h2>
+        <p class="lede fit-lede">邊界先講清楚，才能讓每一次合作有材料、有參與者，也有可驗收的終點。</p>
       </div>
       <div class="fit-columns">
         <div>
@@ -213,19 +145,25 @@ const process = [
   <section class="page-section container-base">
     <div class="evidence-head">
       <div>
-        <p class="eyebrow">Evidence, not testimonials</p>
-        <h2 class="section-title">現在能誠實證明的，是這套工作方式。</h2>
+        <p class="eyebrow">Evidence states, not testimonials</p>
+        <h2 class="section-title">把已做過與仍待驗證分開說。</h2>
       </div>
       <p class="annotation-note">
-        以下是已反覆使用的工作模式，不是客戶推薦、營收保證或虛構的成功案例。
+        不用客戶名稱、未授權引言或成果數字，替還沒完成的商業驗證製造成熟感。
       </p>
     </div>
 
     <div class="evidence-list">
-      {evidence.map(([title, description], index) => (
+      {SITE.evidence.observed.map((description, index) => (
         <article>
           <span class="step-number">E{index + 1}</span>
-          <div><h3>{title}</h3><p>{description}</p></div>
+          <div><h3>已反覆做過的工作動作</h3><p>{description}</p></div>
+        </article>
+      ))}
+      {SITE.evidence.underValidation.map((description, index) => (
+        <article>
+          <span class="step-number">V{index + 1}</span>
+          <div><h3>仍待驗證</h3><p>{description}</p></div>
         </article>
       ))}
     </div>
@@ -234,17 +172,19 @@ const process = [
   <section class="page-section process-section">
     <div class="container-base process-grid">
       <div class="process-copy">
-        <p class="eyebrow">合作方法</p>
-        <h2 class="section-title">穿透、共建、驗證，再移交。</h2>
-        <p class="lede">不是替你蓋一套只有顧問懂的系統，而是一起做到你能獨立操作為止。</p>
+        <p class="eyebrow">同一品牌，不同完成方法</p>
+        <h2 class="section-title">都先穿透問題，但終點不一樣。</h2>
+        <p class="lede">決策工作停在清楚選擇與驗證規則；只有重複工作才進入共建、測試與移交。</p>
       </div>
       <ol class="decision-rail process-rail">
-        {process.map(([number, title, description]) => (
-          <li class="decision-step">
-            <span class="step-number">{number}</span>
-            <div><strong>{title}</strong><p>{description}</p></div>
-          </li>
-        ))}
+        <li class="decision-step">
+          <span class="step-number">A</span>
+          <div><strong>商業決策校準</strong><p>穿透 → 共決 → 驗證</p></div>
+        </li>
+        <li class="decision-step">
+          <span class="step-number">B</span>
+          <div><strong>AI 工作流建置與移交</strong><p>穿透 → 共建 → 測試 → 移交</p></div>
+        </li>
       </ol>
     </div>
   </section>
@@ -252,8 +192,8 @@ const process = [
   <section class="page-section container-base">
     <div class="closing-panel">
       <p class="mono-label">NEXT DECISION</p>
-      <h2 class="section-title">你不用先想完整間公司。先選一個值得驗證的決定。</h2>
-      <p>申請表約 5–8 分鐘。我會先看材料與問題是否適合，再決定要不要進入一次固定範圍的合作。</p>
+      <h2 class="section-title">先帶來一個具體問題，不必先替它選方案。</h2>
+      <p>{SITE.application.completionTime}的申請表只用來判斷購買任務與材料是否適合；日後表單若未同步目前服務模型，網站會自動關閉入口並提供 Email。</p>
       <div class="button-row">
         <a href="/apply" class="btn btn-primary">查看申請方式</a>
         <a href="/services" class="btn btn-secondary">完整服務說明</a>
@@ -326,7 +266,7 @@ const process = [
   }
 
   .section-heading-grid,
-  .flagship-head,
+  .routes-head,
   .evidence-head,
   .process-grid,
   .fit-grid {
@@ -360,24 +300,14 @@ const process = [
     color: var(--ink-soft);
   }
 
-  .flagship-section {
+  .routes-section {
     background: var(--green-soft);
   }
 
-  .flagship-head .annotation-note,
+  .routes-head .annotation-note,
   .evidence-head .annotation-note {
     align-self: end;
     margin: 0;
-  }
-
-  .flagship-metrics {
-    margin-top: 3rem;
-  }
-
-  .flagship-body {
-    display: grid;
-    gap: 3rem;
-    margin-top: 3rem;
   }
 
   .outcome-list {
@@ -416,7 +346,7 @@ const process = [
     font-size: 0.9rem;
   }
 
-  .flagship-cta {
+  .routes-cta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -427,32 +357,49 @@ const process = [
     padding-top: 1.5rem;
   }
 
-  .flagship-cta p {
+  .routes-cta p {
     max-width: 42rem;
     margin: 0;
     color: var(--ink-soft);
   }
 
-  .alternative-grid {
+  .route-grid {
     display: grid;
     margin-top: 3rem;
     border-top: 2px solid var(--ink);
   }
 
-  .service-line {
+  .route-card {
     padding-block: 2rem;
     border-bottom: 1px solid var(--line);
   }
 
-  .service-line h3 {
+  .route-card h3 {
     margin: 0.6rem 0;
     font-family: var(--font-display);
     font-size: clamp(1.7rem, 4vw, 2.35rem);
   }
 
-  .service-line > p:not(.mono-label) {
+  .route-card > p:not(.mono-label) {
     max-width: 34rem;
     margin: 0 0 1.2rem;
+    color: var(--ink-soft);
+  }
+
+  .route-requirements {
+    margin-bottom: 1.25rem;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1rem;
+  }
+
+  .route-requirements strong {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+
+  .route-requirements ul {
+    margin: 0.6rem 0 0;
+    padding-left: 1.2rem;
     color: var(--ink-soft);
   }
 
@@ -549,16 +496,16 @@ const process = [
       align-items: baseline;
     }
 
-    .alternative-grid {
+    .route-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .service-line:first-child {
+    .route-card:first-child {
       border-right: 1px solid var(--line);
       padding-right: 2rem;
     }
 
-    .service-line:last-child {
+    .route-card:last-child {
       padding-left: 2rem;
     }
 
@@ -573,14 +520,10 @@ const process = [
     }
 
     .section-heading-grid,
-    .flagship-head,
+    .routes-head,
     .evidence-head {
       grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
       align-items: end;
-    }
-
-    .flagship-body {
-      grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.25fr);
     }
 
     .fit-grid {

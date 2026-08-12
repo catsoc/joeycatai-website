@@ -20,13 +20,14 @@ npm run verify
 
 ## 申請表設定
 
-正式 Google Form 已建立並公開，作答網址集中在 `src/site.config.ts`。如日後更換表單，可在 Cloudflare Pages 用環境變數覆寫：
+正式 Google Form 已建立、公開並核對為目前兩項購買任務；作答網址與已驗證的表單模型集中在 `src/site.config.ts`。如日後更換表單，可在 Cloudflare Pages 用環境變數一起覆寫：
 
 ```text
 PUBLIC_APPLICATION_FORM_URL=https://forms.gle/...
+PUBLIC_APPLICATION_FORM_MODEL=two-purchase-tasks-v1
 ```
 
-只接受 `https://forms.gle/` 或 `https://docs.google.com/forms/`。網址無效時，申請頁會顯示「尚未開放」與 Email 備援，不會輸出假連結。
+只接受 `https://forms.gle/` 或 `https://docs.google.com/forms/`。網址無效或模型版本與網站不相符時，申請頁會顯示「尚未開放」與 Email 備援，不會輸出舊表單或假連結。
 
 ## 數據的單一職責
 

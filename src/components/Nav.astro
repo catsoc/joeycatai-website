@@ -12,7 +12,7 @@ const isActive = (href: string) =>
       <span class="brand-mark" aria-hidden="true">貓</span>
       <span>
         <strong>{SITE.name}</strong>
-        <small>方向 → 驗證 → 工作系統</small>
+        <small>未知 → 判斷 → 下一步</small>
       </span>
     </a>
 
@@ -31,7 +31,13 @@ const isActive = (href: string) =>
     </ul>
 
     <div class="nav-actions">
-      <button id="theme-toggle" class="icon-button" type="button" aria-label="切換深色模式">
+      <button
+        id="theme-toggle"
+        class="icon-button"
+        type="button"
+        aria-label="切換深色模式"
+        aria-pressed="false"
+      >
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
@@ -74,10 +80,12 @@ const isActive = (href: string) =>
   const themeButton = document.getElementById('theme-toggle');
 
   function updateThemeLabel() {
+    const isDark = root.classList.contains('dark');
     themeButton?.setAttribute(
       'aria-label',
-      root.classList.contains('dark') ? '切換淺色模式' : '切換深色模式',
+      isDark ? '切換淺色模式' : '切換深色模式',
     );
+    themeButton?.setAttribute('aria-pressed', String(isDark));
   }
 
   updateThemeLabel();
@@ -95,11 +103,24 @@ const isActive = (href: string) =>
   const menuButton = document.getElementById('mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  function setMenuExpanded(isExpanded: boolean) {
+    menuButton?.setAttribute('aria-expanded', String(isExpanded));
+    menuButton?.setAttribute('aria-label', isExpanded ? '關閉導覽選單' : '開啟導覽選單');
+    if (mobileMenu) mobileMenu.hidden = !isExpanded;
+  }
+
   menuButton?.addEventListener('click', () => {
-    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!isExpanded));
-    menuButton.setAttribute('aria-label', isExpanded ? '開啟導覽選單' : '關閉導覽選單');
-    if (mobileMenu) mobileMenu.hidden = isExpanded;
+    setMenuExpanded(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || menuButton?.getAttribute('aria-expanded') !== 'true') return;
+    setMenuExpanded(false);
+    menuButton.focus();
+  });
+
+  window.matchMedia('(min-width: 48rem)').addEventListener('change', ({ matches }) => {
+    if (matches) setMenuExpanded(false);
   });
 </script>
 

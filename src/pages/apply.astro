@@ -5,7 +5,7 @@ import { SITE } from '@/site.config';
 const application = SITE.application;
 
 const steps = [
-  ['01', '先看服務與邊界', '確認你要處理的是方向到系統、一個決策，或一項工作流。'],
+  ['01', '先看服務與邊界', '確認你要處理的是一個商業決定，或一項可重跑的工作流。'],
   ['02', '填外部 Google Form', `${application.completionTime}，提供問題、材料、期望結果與限制。`],
   ['03', '我先審閱', `在 ${application.reviewTime}回覆是否適合，以及建議採用的合作範圍。`],
   ['04', '範圍、報價、預約', '合適者先收到固定範圍與一次報價；確認後才收到私人 Google Calendar 連結。'],
@@ -13,14 +13,14 @@ const steps = [
 
 const formFields = [
   '姓名與可以回覆你的 Email',
-  '目前狀態：一人公司／準備中／獨立專業者',
+  `目前狀態：${application.statusChoices.join('／')}`,
   '公開作品、服務、社群或其他工作連結',
   '現在最想處理的一個問題',
   '已經有的證據、材料與做過的嘗試',
-  '希望六週後或這次合作後出現的具體變化',
+  '希望這次合作後出現的具體變化與完成判準',
   '時間、工具、預算或其他現實限制',
   '想申請的服務；不確定時可以選「請協助判斷」',
-  '同意依隱私說明處理申請資料',
+  application.privacyConsent,
 ];
 
 const readySignals = [
@@ -31,21 +31,21 @@ const readySignals = [
 ];
 
 const serviceOptions = [
-  ['旗艦', SITE.services.flagship.title, '方向、驗證與工作方式需要一起處理。'],
-  ['單次', SITE.services.decision.title, '只卡在一個已經很具體的商業決策。'],
-  ['建置', SITE.services.workflow.title, '方向已定，只缺一項可重跑、可移交的 AI 工作流程。'],
+  ['決策', SITE.application.choices[0], '要做清楚一個代價高、材料混亂的商業決定。'],
+  ['工作流', SITE.application.choices[1], '決定已定，要讓一項重複工作能測試、重跑與移交。'],
+  ['協助分流', SITE.application.choices[2], '問題具體，但還不確定它屬於哪一種購買任務。'],
 ];
 
 const fallbackSubject = encodeURIComponent('文科橘貓｜申請表開放通知');
 const fallbackBody = encodeURIComponent(
-  '你好，我想知道一人公司服務的申請表何時開放。\n\n請不要在這封信附上敏感個人資料。',
+  '你好，我想知道文科橘貓服務申請表何時開放。\n\n請不要在這封信附上敏感個人資料。',
 );
 const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&body=${fallbackBody}`;
 ---
 
 <BaseLayout
   title="申請合作"
-  description="申請文科橘貓的六週旗艦共建、一人公司決策校準，或 AI 工作流建置與移交。"
+  description="申請文科橘貓的商業決策校準或 AI 工作流建置與移交；不確定時可請協助判斷。"
   imageAlt="文科橘貓服務申請流程"
 >
   <header class="apply-hero">
@@ -56,7 +56,7 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
       </div>
       <div>
         <p class="lede">
-          這不是自由洽詢箱。申請表用來判斷你的問題是否適合目前三項服務，以及哪個範圍最小、最合理。
+          這不是自由洽詢箱。申請表用來判斷你的問題屬於商業決策、AI 工作流，或目前其實不適合合作。
         </p>
         <p class="status-line">
           <span class:list={['status-dot', { open: application.isOpen }]} aria-hidden="true"></span>
@@ -66,7 +66,7 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
     </div>
   </header>
 
-  <main>
+  <div>
     <section class="page-section container-base">
       <div class="steps-heading">
         <p class="eyebrow">四個步驟</p>
@@ -130,6 +130,23 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
     </section>
 
     <section class="page-section container-base">
+      <div class="notice-heading">
+        <p class="eyebrow">申請資料告知</p>
+        <h2 class="section-title">送出前，先知道資料由誰收、怎麼用。</h2>
+      </div>
+      <dl class="notice-grid">
+        <div><dt>蒐集者</dt><dd>{SITE.legalName}，品牌為{SITE.name}；聯絡信箱為 <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>。</dd></div>
+        <div><dt>目的</dt><dd>判斷服務適配、回覆申請、提出範圍與報價、安排合作，以及保存必要商務紀錄。</dd></div>
+        <div><dt>資料類別</dt><dd>姓名、Email、公開工作連結、目前狀態、具體問題、相關材料與嘗試、期望結果、限制、服務選項與同意紀錄。</dd></div>
+        <div><dt>期間與地區</dt><dd>未進入付費合作的申請最長保存 12 個月；主要在臺灣使用，也可能在 Google、Cloudflare 與 Zoho 的服務或備援地區處理。</dd></div>
+        <div><dt>對象與方式</dt><dd>由蒐集者人工審閱，並透過 Google Forms、Cloudflare 與 Zoho 進行必要的數位傳輸、儲存與回覆；不販售或用於廣告投放。</dd></div>
+        <div><dt>你的權利</dt><dd>可來信請求查詢／閱覽、複製、補充／更正、停止蒐集處理利用或刪除；處理前可能先確認本人。</dd></div>
+        <div><dt>不提供的影響</dt><dd>不會受到處罰，但若缺少姓名、可回覆 Email、具體問題或必要材料，可能無法評估、回覆、報價或安排合作。</dd></div>
+      </dl>
+      <a href="/privacy" class="text-link">閱讀完整隱私權說明 →</a>
+    </section>
+
+    <section class="page-section container-base">
       <div class="sensitive-warning">
         <p class="mono-label">DO NOT SUBMIT</p>
         <h2>請不要提供敏感個人資料。</h2>
@@ -179,7 +196,7 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
         </div>
       </div>
     </section>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>
@@ -322,6 +339,35 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
     color: var(--ink-soft);
   }
 
+  .notice-heading {
+    max-width: 48rem;
+  }
+
+  .notice-grid {
+    display: grid;
+    margin: 3rem 0 1.5rem;
+    border-top: 2px solid var(--ink);
+  }
+
+  .notice-grid > div {
+    display: grid;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--line);
+    padding-block: 1rem;
+  }
+
+  .notice-grid dt {
+    color: var(--orange-strong);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .notice-grid dd {
+    margin: 0;
+    color: var(--ink-soft);
+  }
+
   .sensitive-warning {
     border: 2px solid var(--ink);
     background: var(--orange-soft);
@@ -394,6 +440,11 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
 
     .service-choices article:last-child {
       grid-column: 1 / -1;
+    }
+
+    .notice-grid > div {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 1.5rem;
     }
   }
 
