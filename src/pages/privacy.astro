@@ -15,11 +15,11 @@ import { SITE } from '@/site.config';
       <p class="lede privacy-lede">
         這個網站只收維持網站、判斷服務申請與回覆聯絡所需的資料。沒有會員系統，也不以申請資料做廣告投放。
       </p>
-      <p class="updated">最後更新：2026 年 8 月 11 日</p>
+      <p class="updated">最後更新：2026 年 8 月 12 日</p>
     </div>
   </header>
 
-  <main class="page-section">
+  <div class="page-section">
     <article class="content-narrow reading-prose">
       <div class="summary-box">
         <p class="mono-label">白話摘要</p>
@@ -28,6 +28,7 @@ import { SITE } from '@/site.config';
           <li>正式申請透過外部 Google Forms；Email 由 Zoho Mail 收發。</li>
           <li>未成交的申請資料最長保留 12 個月。</li>
           <li>請勿送出健康、諮商、家庭、證件或金融帳戶等敏感資料。</li>
+          <li>不提供必要資料不會受到處罰，但可能無法判斷適配、回覆或安排合作。</li>
         </ul>
       </div>
 
@@ -37,7 +38,10 @@ import { SITE } from '@/site.config';
         <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>。
       </p>
 
-      <h2>2. 網站會接觸哪些資料</h2>
+      <h2>2. 蒐集目的與資料類別</h2>
+      <p>
+        蒐集目的包括維持網站連線與安全、了解彙總搜尋與瀏覽表現、判斷服務適配、回覆聯絡、提出範圍與報價、安排合作，以及保存必要商務紀錄。本站不把申請內容販售、提供廣告投放或建立與本次目的無關的人物側寫。
+      </p>
       <h3>瀏覽網站</h3>
       <p>
         網站部署在 Cloudflare Pages，並預計使用 Cloudflare Web Analytics 查看彙總流量與網站效能。Cloudflare 在提供連線、安全與分析服務時，可能依其政策處理 IP 位址、瀏覽器、裝置、請求時間與頁面等技術資料。
@@ -58,25 +62,38 @@ import { SITE } from '@/site.config';
         寄到本站公開信箱的郵件由 Zoho Mail 處理。郵件內容與寄件資訊用於回覆、安排合作及保留必要的商務往來紀錄。
       </p>
 
-      <h2>3. 請不要提供的資料</h2>
+      <h2>3. 利用期間、地區、對象與方式</h2>
+      <ul>
+        <li><strong>期間：</strong>依下方保存期限；未進入付費合作的申請最長 12 個月。</li>
+        <li><strong>地區：</strong>主要在臺灣使用；資料也可能由 Google、Cloudflare 與 Zoho 在其服務及備援所在國家或地區處理。</li>
+        <li><strong>對象：</strong>由{SITE.legalName}處理，並只交由提供表單、託管、安全、搜尋與 Email 所必要的服務商；不販售給資料仲介或廣告商。</li>
+        <li><strong>方式：</strong>透過網站請求、Google Forms 與 Email 進行數位蒐集、傳輸、儲存、人工審閱、回覆與必要的彙總統計。</li>
+      </ul>
+
+      <h2>4. 不提供資料會有什麼影響</h2>
+      <p>
+        你可以選擇不提供個人資料，也可以先不申請。若姓名、可回覆 Email、具體問題或判斷服務所必要的材料不完整，我可能無法辨認申請人、評估適配、回覆、提出報價或安排合作；除此之外不會有額外處罰。若只想詢問申請是否開放，可以用公開 Email 傳送不含敏感資料的短訊息。
+      </p>
+
+      <h2>5. 請不要提供的資料</h2>
       <p>
         申請階段不需要健康／醫療、心理諮商、家庭私密內容、身分證件、銀行帳號、信用卡、密碼或其他高敏感資料。若材料包含客戶、同事或家人的資訊，請先去識別化，只保留判斷合作必要的部分。
       </p>
 
-      <h2>4. 資料保留多久</h2>
+      <h2>6. 資料保留多久</h2>
       <ul>
         <li><strong>未進入付費合作的申請：</strong>最長保留 12 個月，之後刪除或去識別化。</li>
         <li><strong>進入付費合作：</strong>依合作契約、交付與法定帳務需要保留；不再需要時刪除或去識別化。</li>
         <li><strong>Email：</strong>依處理目的與商務紀錄需要保留，可來信請求檢視或刪除不再必要的內容。</li>
       </ul>
 
-      <h2>5. Cookie 與本機儲存</h2>
+      <h2>7. Cookie 與本機儲存</h2>
       <p>
         本站用瀏覽器的 localStorage 記住淺色／深色主題選擇。目前不載入 Google Analytics 4、廣告像素或行銷自動化，也不主動設置行銷 Cookie，因此目前沒有額外的行銷 Cookie 同意橫幅。
       </p>
       <p>如果未來加入會改變這件事的工具，會先更新本頁與必要的同意機制，再啟用該工具。</p>
 
-      <h2>6. 會使用的外部服務</h2>
+      <h2>8. 會使用的外部服務</h2>
       <ul>
         <li><a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Cloudflare 隱私政策</a>：網站託管、安全、傳輸與彙總分析。</li>
         <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私政策</a>：Google Forms 與 Search Console。</li>
@@ -84,17 +101,17 @@ import { SITE } from '@/site.config';
       </ul>
       <p>點擊外部服務後，資料也會依該服務自己的政策處理。</p>
 
-      <h2>7. 你可以提出什麼要求</h2>
+      <h2>9. 你可以提出什麼要求</h2>
       <p>
-        你可以來信詢問本站持有哪些與你有關的申請或聯絡資料，要求更正、取得副本或刪除不再必要的資料。為避免把資料交給錯的人，處理前可能需要確認提出要求者就是本人。
+        依個人資料保護法，你可以來信行使下列權利：查詢或請求閱覽、請求製給複製本、請求補充或更正、請求停止蒐集／處理／利用，以及請求刪除。為避免把資料交給錯的人，處理前可能需要確認提出要求者就是本人；法律另有規定時，部分請求可能受限制，屆時會說明理由。
       </p>
 
-      <h2>8. 本說明如何更新</h2>
+      <h2>10. 本說明如何更新</h2>
       <p>
         若申請流程、分析工具、資料用途或保留方式有實質改變，本頁會更新日期與內容。重大變更不會只靠本頁舊文字推定已取得同意。
       </p>
     </article>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>

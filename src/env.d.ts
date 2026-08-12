@@ -2,14 +2,7 @@
 
 interface ImportMetaEnv {
   readonly PUBLIC_APPLICATION_FORM_URL?: string;
-}
-
-interface ImportMeta {
-  readonly env: ImportMetaEnv;
-}
-
-interface ImportMetaEnv {
-  readonly PUBLIC_APPLICATION_FORM_URL?: string;
+  readonly PUBLIC_APPLICATION_FORM_MODEL?: string;
 }
 
 interface ImportMeta {

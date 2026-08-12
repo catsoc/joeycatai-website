@@ -2,38 +2,56 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SITE } from '@/site.config';
 
-const method = [
-  ['01', '穿透', '先分清事實、假設、建議與尚未驗證的地方，不讓漂亮說法代替判斷。'],
-  ['02', '共建', '把你的默會知識放進方法裡；不是拿一套通用模板蓋過原本的工作。'],
-  ['03', '驗證', '用有限、可拒絕、可觀察的行動測試，不把所有生活都變成商業漏斗。'],
-  ['04', '移交', '留下正本、操作方式與維護邊界，確認離開我之後你仍能繼續使用。'],
+const methods = [
+  {
+    code: 'A / ONE COSTLY DECISION',
+    title: SITE.services.decision.title,
+    sequence: '穿透 → 共決 → 驗證',
+    steps: [
+      ['穿透', '拆開事實、假設、選項、利益關係與未知。'],
+      ['共決', '用判準比較方案，也說清楚為什麼拒絕其他選項。'],
+      ['驗證', '留下下一步、要收的證據，以及重新打開決策的條件。'],
+    ],
+  },
+  {
+    code: 'B / ONE REPEATABLE WORKFLOW',
+    title: SITE.services.workflow.title,
+    sequence: '穿透 → 共建 → 測試 → 移交',
+    steps: [
+      ['穿透', '釐清任務、操作者、資料來源、品質門檻與常見失敗。'],
+      ['共建', '把當事人的默會知識放進最小可用原型。'],
+      ['測試', '用已知與未見案例檢查品質，不讓順利示範代替驗收。'],
+      ['移交', '由指定操作者獨立重跑，留下維護邊界與恢復路徑。'],
+    ],
+  },
 ];
 
 const principles = [
-  ['結論先行', '先回答真正需要決定的事，再補支撐資料。'],
-  ['資料支撐', '把外部來源、你的原始材料與我的整合判斷分開。'],
-  ['反證優先', '主動找會推翻結論的訊號，而不是只蒐集支持自己的例子。'],
-  ['低維護', '能用一頁、一次測試或一套簡單流程解決，就不蓋大型系統。'],
+  ['釐清問題', '先找出真正需要做的判斷或工作，不讓工具名稱替需求作答。'],
+  ['主動反證', '把外部來源、原始材料與整合判斷分開，主動找會推翻結論的訊號。'],
+  ['快速自學', '遇到陌生領域先建立足以判斷的模型，再用來源與真實案例修正。'],
+  ['現場共建', '把使用者的默會知識放進方法，做出能操作、能驗收、低維護的版本。'],
 ];
 
 const notDoing = [
   '不是泛用 Prompt 講師，也不靠工具清單製造進步感',
-  '不是網站代工公司；頁面與文案只在它們服務於決策和驗證時才製作',
-  '不把創作、關係、休息或人生困惑自動改寫成產品與變現方案',
-  '不把只有我看得懂的自動化留給你維護',
+  '不是軟體或網站代工公司；技術產物只服務於已框定的決策或工作流',
+  '不是人生教練或心理治療者，不把人生困惑、關係與私密經驗當成商業服務',
+  '不提供法律、財務或醫療專業意見；需要這些判斷時應找相應合格專業者',
+  '不把只有我看得懂的自動化留給你維護，也不承諾所有問題都要產生工作流',
 ];
 ---
 
 <BaseLayout
   title="關於文科橘貓"
-  description="李肇原以人文視角與 AI 工作系統，協助一人公司穿透問題、共同驗證並接走可維護的方法。"
+  description="李肇原以人文與社會科學視角，透過釐清、反證、快速自學與共建，協助人們把重要工作的下一步做到可驗證。"
   imageAlt="關於文科橘貓與李肇原的工作方法"
 >
   <header class="about-hero">
     <div class="container-base about-hero-grid">
       <div>
         <p class="eyebrow">About / 李肇原</p>
-        <h1 class="display-title">文科橘貓，處理人、判斷與工具之間的縫。</h1>
+        <h1 class="display-title">文科橘貓，在未知中共同找路。</h1>
       </div>
       <div class="portrait-mark" aria-label="文科橘貓品牌字樣">
         <span class="portrait-cat" aria-hidden="true">貓</span>
@@ -42,7 +60,7 @@ const notDoing = [
     </div>
   </header>
 
-  <main>
+  <div>
     <section class="page-section container-base story-grid">
       <div class="story-label">
         <p class="mono-label">WHY THIS WORK</p>
@@ -55,11 +73,11 @@ const notDoing = [
           後來大量使用 AI 做研究、寫作、會議整理、商業判斷與知識工作，我看見另一個問題：工具可以很快做出東西，但如果判斷沒有被說清楚，速度只會讓混亂更快累積。
         </p>
         <p>
-          所以文科橘貓不把自己定位成替人裝更多 AI 的技術商。我比較像共建者：和一人公司一起把問題框窄、找反證、做一次真實驗證，再把有效方法整理成當事人能接走的工作系統。
+          所以文科橘貓不把自己定位成替人安裝更多 AI 的技術商。我做的是陪人穿透重要又混亂的工作問題：若卡在高成本選擇，就共同做出可回看的決策；若卡在反覆工作，才把方法建成實際操作者能測試、重跑與接手的 AI 工作流。
         </p>
         <blockquote>
           <span class="mono-label">工作信念</span>
-          <p>好的系統不是讓人永遠更忙，而是讓必要的工作更清楚，留下摸魚也不會崩掉的空間。</p>
+          <p>{SITE.brand.proposition}好的工作方式也不該讓人永遠更忙，而要留下摸魚也不會崩掉的空間。</p>
         </blockquote>
       </div>
     </section>
@@ -69,20 +87,29 @@ const notDoing = [
         <div class="method-heading">
           <div>
             <p class="eyebrow">工作方法</p>
-            <h2 class="section-title">穿透、共建、驗證、移交。</h2>
+            <h2 class="section-title">同樣先穿透，依購買任務走向不同終點。</h2>
           </div>
-          <p class="lede">四個詞不是口號，而是每次合作都要能看見的四段責任。</p>
+          <p class="lede">品牌信念穩定，但決策服務不假裝一定要交付工作流；只有重複工作才需要測試與移交。</p>
         </div>
 
-        <ol class="method-list">
-          {method.map(([number, title, description]) => (
-            <li>
-              <span class="step-number">{number}</span>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </li>
+        <div class="method-tracks">
+          {methods.map((method) => (
+            <article class="method-track">
+              <p class="mono-label">{method.code}</p>
+              <h3>{method.title}</h3>
+              <p class="method-sequence">{method.sequence}</p>
+              <ol class="method-list">
+                {method.steps.map(([title, description], index) => (
+                  <li>
+                    <span class="step-number">0{index + 1}</span>
+                    <h4>{title}</h4>
+                    <p>{description}</p>
+                  </li>
+                ))}
+              </ol>
+            </article>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
 
@@ -134,12 +161,12 @@ const notDoing = [
         <p class="eyebrow">如果這種工作方式適合你</p>
         <h2 class="section-title">先看清楚服務邊界，再決定要不要申請。</h2>
         <div class="button-row">
-          <a href="/services" class="btn btn-secondary">查看三種服務</a>
+          <a href="/services" class="btn btn-secondary">查看兩條服務</a>
           <a href="/apply" class="btn btn-primary">閱讀申請條件</a>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>
@@ -228,9 +255,36 @@ const notDoing = [
     background: var(--green-soft);
   }
 
+  .method-tracks {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .method-track {
+    border: 2px solid var(--ink);
+    background: var(--paper-raised);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    box-shadow: 6px 6px 0 var(--orange);
+  }
+
+  .method-track > h3 {
+    margin: 0.65rem 0 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+  }
+
+  .method-sequence {
+    margin: 0.6rem 0 0;
+    color: var(--orange-strong);
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
   .method-list {
     display: grid;
-    margin: 3rem 0 0;
+    margin: 1.5rem 0 0;
     padding: 0;
     border-top: 2px solid var(--ink);
     list-style: none;
@@ -241,12 +295,12 @@ const notDoing = [
     padding-block: 1.4rem;
   }
 
-  .method-list h3,
+  .method-list h4,
   .method-list p {
     margin: 0;
   }
 
-  .method-list h3 {
+  .method-list h4 {
     margin-top: 0.35rem;
     font-family: var(--font-display);
     font-size: 1.45rem;
@@ -328,17 +382,12 @@ const notDoing = [
   }
 
   @media (min-width: 48rem) {
-    .method-list {
+    .method-tracks {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .method-list li {
-      padding: 1.5rem;
-      border-right: 1px solid var(--line-strong);
-    }
-
-    .method-list li:nth-child(2n) {
-      border-right: 0;
+    .method-track {
+      min-width: 0;
     }
 
     .public-note {
