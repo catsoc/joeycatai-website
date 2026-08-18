@@ -1,46 +1,45 @@
 schema: spec-driven
 
 context: |
-  這是一個用 Astro 建立的個人官方網站。
+  這是文科橘貓（李肇原）的商業顧問官方網站，用 Astro 建立的純靜態站。
 
-  目前網站的主要用途：
-  - 放自我介紹
-  - 放技術文章
-  - 放專案作品
-  - 提供聯絡方式
+  網站用途：
+  - 說明兩項顧問服務並引導申請
+  - 呈現匿名化的工作證據
+  - 把商業洽詢導向 Google Form 申請流程
+
+  兩項服務：
+  - 商業決策校準（把一個代價高、資訊亂的商業決定做清楚）
+  - AI 工作流建置與移交（把一項重複專業工作做成可重跑、可接手的流程）
 
   目前技術：
-  - Astro 5
-  - Tailwind CSS
-  - MDX
-  - Cloudflare Pages
+  - Astro 5.17.3（output: 'static'，無 adapter）
+  - Cloudflare Pages（www.joeycatai.com）
+  - 手寫 CSS：src/styles/global.css，以 CSS custom properties 定義設計 token
+  - Tailwind 已安裝但實際只用到 1 個 class，已規劃移除
+  - 未使用 MDX、Content Collections、資料庫或會員系統
 
   內容來源：
-  - 文章：`src/content/blog/`
-  - 專案：`src/content/projects/`
-  - 網站基本資料：`src/site.config.ts`
+  - 全部內容集中在 src/site.config.ts（服務描述、工作證據、導覽、申請設定）
+  - 沒有 src/content/ 目錄，沒有文章或專案系統
 
-  重要頁面：
+  上線頁面（6 個）：
   - `/`
   - `/about`
   - `/services`
-  - `/blog`
-  - `/blog/<slug>`
-  - `/projects`
-  - `/projects/<slug>`
-  - `/tags`
-  - `/contact`
-  - `/rss.xml`
-  - `/llms.txt`
+  - `/apply`
+  - `/privacy`
+  - `/404`
+  - 註：`/contact` 已由 public/_redirects 永久導向 `/apply`
 
   驗收指令：
-  - `npm run verify`
+  - `npm run verify`（等同 astro check + astro build）
 
   工作原則：
   - 內容以繁體中文為主
-  - 文章 draft 不上線
-  - 專案列表採精選優先
-  - 大多數頁面共用同一套 layout 與 SEO
+  - 不顯示捏造的見證、客戶標誌或成果數字
+  - 不公開價格，通過申請者才收到固定範圍報價
+  - 所有頁面共用 BaseLayout 與 SEO 元件
 
 rules:
   proposal:
