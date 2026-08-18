@@ -1,0 +1,24 @@
+---
+import { SITE } from '@/site.config';
+
+type Service = (typeof SITE.services)[keyof typeof SITE.services];
+
+export interface Props {
+  service: Service;
+  accent?: 'cobalt' | 'tangerine';
+}
+
+const { service, accent = 'cobalt' } = Astro.props;
+---
+
+<article class:list={['service-card', `service-card-${accent}`]}>
+  <p class="service-recognition">如果你現在是：</p>
+  <p class="service-stuck">{service.recognition}</p>
+  <h3>{service.title}</h3>
+  <p class="service-outcome">{service.outcome}</p>
+  <ul class="compact-list" role="list">
+    {service.deliverables.map((item) => <li>{item}</li>)}
+  </ul>
+  <a href={`/services#${service.id}`} class="text-link">看成果、做法與完成條件 <span aria-hidden="true">→</span></a>
+</article>
+

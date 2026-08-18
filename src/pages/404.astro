@@ -9,10 +9,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
         <span>4</span><span class="cat-zero">貓</span><span>4</span>
       </div>
       <div>
-        <p class="eyebrow">路徑沒有通過驗證</p>
+        <p class="kicker">找不到這個路徑</p>
         <h1 class="section-title">這頁不存在，或已從正式網站收起。</h1>
         <p class="lede">
-          舊的文章、案例與標籤佔位頁已下線。現在可以回到首頁，或直接查看服務與申請條件。
+          這個頁面可能已經移動或收起。你可以回到首頁，或直接查看目前兩項服務。
         </p>
         <div class="button-row">
           <a href="/" class="btn btn-primary">回首頁</a>
@@ -37,7 +37,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
   .error-mark {
     display: flex;
     align-items: center;
-    color: var(--ink);
+    color: var(--navy);
     font-family: var(--font-display);
     font-size: clamp(5rem, 18vw, 11rem);
     font-weight: 800;
@@ -49,12 +49,11 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
     width: 0.88em;
     height: 0.88em;
     place-items: center;
-    border: 3px solid var(--ink);
-    background: var(--orange);
-    color: #17110e;
+    border: 3px solid var(--navy);
+    border-radius: var(--radius-lg) 0 var(--radius-lg) 0;
+    background: var(--tangerine);
+    color: #151e27;
     font-size: 0.55em;
-    box-shadow: 7px 7px 0 var(--ink);
-    transform: rotate(-2deg);
   }
 
   .not-found .lede {

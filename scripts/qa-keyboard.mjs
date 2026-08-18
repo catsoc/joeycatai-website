@@ -256,10 +256,18 @@ async function focusUntil(cdp, predicate, maxTabs = 60) {
 }
 
 async function captureScreenshot(cdp, name) {
+  const { contentSize } = await cdp.call('Page.getLayoutMetrics');
   const screenshot = await cdp.call('Page.captureScreenshot', {
     format: 'png',
-    captureBeyondViewport: false,
+    captureBeyondViewport: true,
     fromSurface: true,
+    clip: {
+      x: 0,
+      y: 0,
+      width: Math.ceil(contentSize.width),
+      height: Math.ceil(contentSize.height),
+      scale: 1,
+    },
   });
   const path = join(SCREENSHOT_DIR, name);
   await writeFile(path, Buffer.from(screenshot.data, 'base64'));
@@ -299,68 +307,170 @@ async function runAudit(cdp, baseUrl) {
 
   await navigate(cdp, `${baseUrl}/`);
   result.desktop.focusOrder = [];
-  for (let index = 0; index < 7; index += 1) {
+  for (let index = 0; index < 6; index += 1) {
     await pressKey(cdp, 'Tab');
     result.desktop.focusOrder.push(await activeElement(cdp));
   }
   const desktopLabels = result.desktop.focusOrder.map((item) => item.label || item.text);
   assert(desktopLabels[0] === '跳到主要內容', 'Desktop focus order does not start with the skip link.');
   assert(desktopLabels[1] === '文科橘貓首頁', 'Brand link is not second in desktop focus order.');
-  assert(desktopLabels.slice(2, 6).join('|') === '首頁|服務|關於|申請合作', 'Desktop navigation focus order is incorrect.');
-  assert(result.desktop.focusOrder[6].id === 'theme-toggle', 'Theme control is not reachable after desktop navigation.');
+  assert(desktopLabels.slice(2, 5).join('|') === '服務|關於|申請合作', 'Desktop navigation focus order is incorrect.');
+  assert(desktopLabels[5] === '看兩種合作怎麼進行', 'Homepage primary CTA does not follow navigation.');
   assert(result.desktop.focusOrder.every((item) => item.visible), 'A desktop focus target is not visible.');
+  result.desktop.themeControlCount = await evaluate(cdp, `document.querySelectorAll('#theme-toggle').length`);
+  assert(result.desktop.themeControlCount === 0, 'Retired theme control is still rendered.');
 
-  const pressedBefore = result.desktop.focusOrder[6].pressed;
-  await pressKey(cdp, 'Enter');
-  const themeAfter = await activeElement(cdp);
-  assert(
-    themeAfter.pressed !== pressedBefore,
-    `Theme control did not expose its changed pressed state: ${pressedBefore} -> ${themeAfter.pressed}`,
-  );
-  result.desktop.theme = { before: pressedBefore, after: themeAfter.pressed, label: themeAfter.label };
-  result.screenshots.desktop = await captureScreenshot(cdp, 'desktop-1440x900.png');
-
-  for (const viewport of [
+  const viewports = [
     { name: 'desktop-1440x900', width: 1440, height: 900, mobile: false },
+    { name: 'tablet-1024x768', width: 1024, height: 768, mobile: false },
     { name: 'mobile-390x844', width: 390, height: 844, mobile: true },
-  ]) {
+    { name: 'mobile-320x800', width: 320, height: 800, mobile: true },
+  ];
+  const routes = ['/', '/services', '/about', '/apply', '/privacy'];
+
+  for (const viewport of viewports) {
     result.routeMatrix[viewport.name] = [];
+    result.screenshots[viewport.name] = {};
     await setViewport(cdp, viewport.width, viewport.height, viewport.mobile);
-    for (const route of ['/', '/services', '/about', '/apply']) {
+    for (const route of routes) {
       await navigate(cdp, `${baseUrl}${route}`);
       const routeResult = await evaluate(cdp, `({
         path: location.pathname,
         h1: document.querySelector('h1')?.textContent?.trim() || null,
+        h1Count: document.querySelectorAll('h1').length,
         overflow: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         mainCount: document.querySelectorAll('main').length,
         nestedMain: document.querySelectorAll('main main').length,
+        footerCount: document.querySelectorAll('footer.site-footer').length,
       })`);
       assert(!routeResult.overflow, `${viewport.name} ${route} has horizontal overflow.`);
       assert(routeResult.mainCount === 1 && routeResult.nestedMain === 0, `${viewport.name} ${route} has invalid main landmarks.`);
-      assert(routeResult.h1, `${viewport.name} ${route} has no h1.`);
+      assert(routeResult.h1 && routeResult.h1Count === 1, `${viewport.name} ${route} does not have exactly one h1.`);
+      assert(routeResult.footerCount === 1, `${viewport.name} ${route} does not have exactly one site footer.`);
       result.routeMatrix[viewport.name].push(routeResult);
+      const routeName = route === '/' ? 'home' : route.slice(1);
+      result.screenshots[viewport.name][routeName] = await captureScreenshot(
+        cdp,
+        `${viewport.name}-${routeName}.png`,
+      );
     }
   }
 
+  result.internalLinks = [];
+  const internalDestinations = new Map();
+  await setViewport(cdp, 1440, 900);
+  for (const route of routes) {
+    await navigate(cdp, `${baseUrl}${route}`);
+    const hrefs = await evaluate(cdp, `[...document.querySelectorAll('a[href]')].map((link) => link.href)`);
+    for (const href of hrefs) {
+      const destination = new URL(href);
+      if (destination.origin !== baseUrl) continue;
+      internalDestinations.set(`${destination.pathname}${destination.hash}`, destination);
+    }
+  }
+  for (const destination of internalDestinations.values()) {
+    const response = await fetch(`${baseUrl}${destination.pathname}`);
+    const body = await response.text();
+    const targetId = destination.hash ? decodeURIComponent(destination.hash.slice(1)) : null;
+    const targetExists = !targetId || body.includes(`id="${targetId}"`);
+    const record = {
+      href: `${destination.pathname}${destination.hash}`,
+      status: response.status,
+      targetExists,
+    };
+    result.internalLinks.push(record);
+    assert(response.status === 200, `Internal link ${record.href} returned ${record.status}.`);
+    assert(targetExists, `Internal fragment ${record.href} does not resolve to an element id.`);
+  }
+  const redirects = await readFile(join(DIST_ROOT, '_redirects'), 'utf8');
+  result.contactRedirect = redirects
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .find((line) => line.startsWith('/contact')) || null;
+  assert(
+    /^\/contact\s+\/apply\s+301$/.test(result.contactRedirect || ''),
+    'The deployed redirect contract does not permanently route /contact to /apply.',
+  );
+
   await setViewport(cdp, 1440, 900);
   await navigate(cdp, `${baseUrl}/`);
-  const decisionCta = await focusUntil(cdp, (item) => item.href?.endsWith('/services#decision'));
-  result.primaryPath.push({ from: '/', target: decisionCta.text, href: decisionCta.href });
+  result.homepageContract = await evaluate(cdp, `(() => {
+    const journey = [...document.querySelectorAll('[data-journey]')].map((node) => node.dataset.journey);
+    const evidence = [...document.querySelectorAll('.evidence-item')].map((node) => ({
+      heading: node.querySelector('h3')?.textContent?.trim() || '',
+      labels: [...node.querySelectorAll('dt')].map((item) => item.textContent?.trim() || ''),
+      hasDisclosure: Boolean(node.querySelector('.evidence-disclosure')?.textContent?.trim()),
+    }));
+    const links = [...document.querySelectorAll('header a, footer a')].map((link) => link.getAttribute('href'));
+    return {
+      journey,
+      evidence,
+      hasThemeStorage: document.documentElement.outerHTML.includes('localStorage'),
+      emptyContentLinks: links.filter((href) => ['/blog', '/projects', '/work', '/insights'].includes(href)),
+      footerHeadings: [...document.querySelectorAll('.footer-heading')].map((node) => node.textContent?.trim()),
+    };
+  })()`);
+  assert(
+    result.homepageContract.journey.join('|') === 'recognition|evidence|services|method-founder|next-step',
+    `Homepage journey order is incorrect: ${result.homepageContract.journey.join('|')}`,
+  );
+  assert(result.homepageContract.evidence.length === 3, 'Homepage does not render exactly three evidence slices.');
+  assert(
+    result.homepageContract.evidence.every(({ labels, hasDisclosure }) =>
+      labels.join('|') === '一開始|實際做法|留下什麼' && hasDisclosure),
+    'An evidence slice is missing problem/action/output/disclosure content.',
+  );
+  assert(!result.homepageContract.hasThemeStorage, 'Rendered homepage still includes theme localStorage behavior.');
+  assert(result.homepageContract.emptyContentLinks.length === 0, 'Navigation exposes an empty content destination.');
+  assert(
+    result.homepageContract.footerHeadings.join('|') === '服務|認識|聯絡|法務',
+    'Footer groups do not match the empty-content information architecture.',
+  );
+
+  await navigate(cdp, `${baseUrl}/services`);
+  result.serviceContract = await evaluate(cdp, `(() => {
+    const details = ['decision', 'workflow'].map((id) => {
+      const section = document.getElementById(id);
+      const text = section?.textContent || '';
+      return {
+        id,
+        hasRecognition: text.includes('你可能卡在'),
+        hasOutcome: text.includes('合作後要得到'),
+        hasInputs: text.includes('你要帶來什麼'),
+        hasParticipants: text.includes('誰需要參與'),
+        hasDeliverables: text.includes('會留下什麼'),
+        hasCompletion: text.includes('完成條件'),
+        hasBoundary: text.includes('範圍邊界'),
+      };
+    });
+    return { details };
+  })()`);
+  assert(
+    result.serviceContract.details.every((item) =>
+      item.hasRecognition && item.hasOutcome && item.hasInputs && item.hasParticipants &&
+      item.hasDeliverables && item.hasCompletion && item.hasBoundary),
+    'A service is missing a required comparison field.',
+  );
+
+  await navigate(cdp, `${baseUrl}/`);
+  const serviceCta = await focusUntil(cdp, (item) => item.text === '看兩種合作怎麼進行');
+  result.primaryPath.push({ from: '/', target: serviceCta.text, href: serviceCta.href });
   await pressKey(cdp, 'Enter');
-  await waitForLocation(cdp, ({ pathname, hash }) => pathname === '/services' && hash === '#decision', 'decision service CTA');
-  const applyCta = await focusUntil(cdp, (item) => item.text === '閱讀條件並申請');
-  result.primaryPath.push({ from: '/services#decision', target: applyCta.text, href: applyCta.href });
+  await waitForLocation(cdp, ({ pathname }) => pathname === '/services', 'service exploration CTA');
+  const applyCta = await focusUntil(cdp, (item) => item.text === '檢查是否適合申請');
+  result.primaryPath.push({ from: '/services', target: applyCta.text, href: applyCta.href });
   await pressKey(cdp, 'Enter');
   await waitForLocation(cdp, ({ pathname }) => pathname === '/apply', 'Apply CTA');
   result.primaryPath.push({ arrived: '/apply' });
   result.application = await evaluate(cdp, `(() => {
-    const formLink = document.querySelector('a.form-button');
+    const formLink = document.querySelector('a.application-button');
     const bodyText = document.body.textContent || '';
     return {
-      status: document.querySelector('.status-line')?.textContent?.trim() || null,
+      status: document.querySelector('.application-status')?.textContent?.trim() || null,
       href: formLink?.href || null,
       target: formLink?.target || null,
       rel: formLink?.rel || null,
+      label: formLink?.textContent?.trim().replace(/\s+/g, ' ') || null,
       hasDecision: bodyText.includes('商業決策校準'),
       hasWorkflow: bodyText.includes('AI 工作流建置與移交'),
       hasAssist: bodyText.includes('請協助判斷'),
@@ -378,6 +488,28 @@ async function runAudit(cdp, baseUrl) {
     'Apply page does not expose all three current application choices.',
   );
   assert(!result.application.hasOldFlagship && !result.application.hasOldDecision, 'Apply page still exposes an old offer.');
+  assert(result.application.label.includes('前往 Google Form'), 'External application CTA is not explicit.');
+
+  await cdp.call('Emulation.setEmulatedMedia', {
+    media: 'screen',
+    features: [{ name: 'prefers-reduced-motion', value: 'reduce' }],
+  });
+  await navigate(cdp, `${baseUrl}/`);
+  result.reducedMotion = await evaluate(cdp, `(() => {
+    const button = document.querySelector('.btn');
+    return {
+      matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
+      transitionDuration: button ? getComputedStyle(button).transitionDuration : null,
+      scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+    };
+  })()`);
+  assert(result.reducedMotion.matches, 'Reduced-motion emulation did not activate.');
+  assert(result.reducedMotion.scrollBehavior === 'auto', 'Reduced motion does not disable smooth scrolling.');
+  assert(
+    Number.parseFloat(result.reducedMotion.transitionDuration) < 0.001,
+    `Reduced motion leaves a long transition: ${result.reducedMotion.transitionDuration}`,
+  );
+  await cdp.call('Emulation.setEmulatedMedia', { media: 'screen', features: [] });
 
   await setViewport(cdp, 390, 844, true);
   await navigate(cdp, `${baseUrl}/`);
@@ -391,27 +523,25 @@ async function runAudit(cdp, baseUrl) {
   assert(!result.mobile.metrics.overflow, 'Mobile homepage has horizontal overflow.');
 
   result.mobile.focusOrder = [];
-  for (let index = 0; index < 4; index += 1) {
+  for (let index = 0; index < 3; index += 1) {
     await pressKey(cdp, 'Tab');
     result.mobile.focusOrder.push(await activeElement(cdp));
   }
   const mobileLabels = result.mobile.focusOrder.map((item) => item.label || item.text);
   assert(mobileLabels[0] === '跳到主要內容', 'Mobile focus order does not start with the skip link.');
   assert(mobileLabels[1] === '文科橘貓首頁', 'Brand link is not second in mobile focus order.');
-  assert(result.mobile.focusOrder[2].id === 'theme-toggle', 'Theme control is not third in mobile focus order.');
-  assert(result.mobile.focusOrder[3].id === 'mobile-menu-button', 'Menu control is not fourth in mobile focus order.');
+  assert(result.mobile.focusOrder[2].id === 'mobile-menu-button', 'Menu control is not third in mobile focus order.');
 
   await pressKey(cdp, 'Enter');
   result.mobile.menuOpen = await activeElement(cdp);
   assert(result.mobile.menuOpen.expanded === 'true', 'Mobile menu did not expose expanded state.');
   await pressKey(cdp, 'Tab');
   result.mobile.firstMenuLink = await activeElement(cdp);
-  assert(result.mobile.firstMenuLink.text === '首頁↗', 'First mobile menu link is not reachable after opening.');
+  assert(result.mobile.firstMenuLink.text.startsWith('服務'), 'First mobile menu link is not reachable after opening.');
   await pressKey(cdp, 'Escape');
   result.mobile.menuClosed = await activeElement(cdp);
   assert(result.mobile.menuClosed.id === 'mobile-menu-button', 'Escape did not return focus to the mobile menu button.');
   assert(result.mobile.menuClosed.expanded === 'false', 'Escape did not close the mobile menu.');
-  result.screenshots.mobile = await captureScreenshot(cdp, 'mobile-390x844.png');
 
   const runtimeErrors = cdp.events.filter(({ method, params }) =>
     method === 'Runtime.exceptionThrown' ||

@@ -1,0 +1,17 @@
+---
+export interface Props {
+  kicker: string;
+  title: string;
+  lede?: string;
+  compact?: boolean;
+}
+
+const { kicker, title, lede, compact = false } = Astro.props;
+---
+
+<header class:list={['section-heading', { 'section-heading-compact': compact }] }>
+  <p class="kicker">{kicker}</p>
+  <h2 class="section-title">{title}</h2>
+  {lede && <p class="lede section-lede">{lede}</p>}
+</header>
+

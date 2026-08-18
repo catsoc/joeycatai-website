@@ -3,71 +3,117 @@ import { SITE } from '@/site.config';
 
 const year = new Date().getFullYear();
 const threads = SITE.socials[0];
+
+const groups = [
+  {
+    heading: '服務',
+    links: [
+      { href: '/services#decision', label: SITE.services.decision.title },
+      { href: '/services#workflow', label: SITE.services.workflow.title },
+      { href: '/apply', label: '申請合作' },
+    ],
+  },
+  {
+    heading: '認識',
+    links: [
+      { href: '/about', label: '關於李肇原' },
+      { href: threads.href, label: `Threads ${threads.handle}`, external: true },
+    ],
+  },
+  ...(SITE.contentNavigation.length
+    ? [{ heading: '內容', links: SITE.contentNavigation }]
+    : []),
+  {
+    heading: '聯絡',
+    links: [{ href: `mailto:${SITE.contact.email}`, label: SITE.contact.email }],
+  },
+  {
+    heading: '法務',
+    links: [{ href: '/privacy', label: '隱私權說明' }],
+  },
+] as const;
 ---
 
 <footer class="site-footer">
+  <div class="container-base footer-lead">
+    <p class="footer-wordmark">{SITE.name}</p>
+    <p class="footer-thesis">{SITE.brand.proposition}</p>
+  </div>
+
   <div class="container-base footer-grid">
-    <div class="footer-intro">
-      <p class="mono-label">{SITE.name} / Joey Cat AI</p>
-      <p>{SITE.brand.proposition}</p>
-    </div>
-
-    <nav aria-label="頁尾導覽">
-      <p class="footer-heading">網站</p>
-      <ul role="list">
-        <li><a href="/services">服務</a></li>
-        <li><a href="/about">關於</a></li>
-        <li><a href="/apply">申請合作</a></li>
-        <li><a href="/privacy">隱私權</a></li>
-      </ul>
-    </nav>
-
-    <div>
-      <p class="footer-heading">聯絡</p>
-      <ul role="list">
-        <li><a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a></li>
-        <li><a href={threads.href} target="_blank" rel="noopener noreferrer">Threads {threads.handle}</a></li>
-      </ul>
-    </div>
+    {groups.map((group) => (
+      <nav aria-label={`頁尾${group.heading}導覽`}>
+        <p class="footer-heading">{group.heading}</p>
+        <ul role="list">
+          {group.links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target={'external' in link && link.external ? '_blank' : undefined}
+                rel={'external' in link && link.external ? 'noopener noreferrer' : undefined}
+              >
+                {link.label}{'external' in link && link.external && <span aria-hidden="true"> ↗</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    ))}
   </div>
 
   <div class="container-base footer-bottom">
     <p>&copy; {year} {SITE.legalName}</p>
-    <p class="mono-label">clarify / decide / test / handoff</p>
+    <p>人文判讀 × AI 實作 × 可移交工作</p>
   </div>
 </footer>
 
 <style>
   .site-footer {
     margin-top: auto;
-    border-top: 2px solid var(--ink);
-    background: var(--paper-raised);
+    background: var(--navy);
+    color: var(--snow);
+  }
+
+  .footer-lead {
+    display: grid;
+    gap: 1rem;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .footer-wordmark {
+    margin: 0;
+    color: #ff9c74;
+    font-family: var(--font-utility);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .footer-thesis {
+    max-width: 18ch;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 4.6rem);
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    line-height: 1.02;
   }
 
   .footer-grid {
     display: grid;
-    gap: 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem 1.5rem;
     padding-block: 3rem;
   }
 
-  .footer-intro p:last-child {
-    max-width: 31rem;
-    margin: 0.7rem 0 0;
-    color: var(--ink-soft);
-    font-family: var(--font-display);
-    font-size: clamp(1.35rem, 3vw, 2rem);
-    font-weight: 700;
-    line-height: 1.35;
-  }
-
   .footer-heading {
-    margin: 0 0 0.65rem;
-    color: var(--ink-faint);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 700;
+    margin: 0 0 0.75rem;
+    color: #91a7b9;
+    font-family: var(--font-utility);
+    font-size: 0.7rem;
+    font-weight: 800;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
   }
 
   ul {
@@ -77,19 +123,20 @@ const threads = SITE.socials[0];
   }
 
   li + li {
-    margin-top: 0.4rem;
+    margin-top: 0.55rem;
   }
 
   a {
-    color: var(--ink);
-    font-size: 0.92rem;
-    font-weight: 650;
-    text-underline-offset: 0.22em;
+    color: var(--snow);
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-decoration-color: rgba(255, 255, 255, 0.28);
+    text-underline-offset: 0.2em;
   }
 
   a:hover {
-    color: var(--orange-strong);
-    text-decoration-thickness: 2px;
+    color: #ff9c74;
+    text-decoration-color: currentColor;
   }
 
   .footer-bottom {
@@ -97,10 +144,10 @@ const threads = SITE.socials[0];
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 1rem;
-    border-top: 1px solid var(--line);
-    padding-block: 1.15rem;
-    color: var(--ink-faint);
-    font-size: 0.78rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    padding-block: 1.25rem;
+    color: #91a7b9;
+    font-size: 0.76rem;
   }
 
   .footer-bottom p {
@@ -108,8 +155,13 @@ const threads = SITE.socials[0];
   }
 
   @media (min-width: 48rem) {
+    .footer-lead {
+      grid-template-columns: minmax(9rem, 0.35fr) minmax(0, 1.65fr);
+      align-items: start;
+    }
+
     .footer-grid {
-      grid-template-columns: minmax(0, 1.7fr) minmax(9rem, 0.55fr) minmax(14rem, 0.75fr);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

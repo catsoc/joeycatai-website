@@ -21,5 +21,5 @@
 ## 4. 驗收與後續切分
 
 - [x] 4.1 在 1440×900 與 390×844 驗證首頁、Services、About、Apply 的首屏、服務分流、導覽、主 CTA、深色模式與無水平溢位，並用鍵盤走完主要路徑；以 browser screenshots、DOM snapshot、focus order 與 console 零 error 記錄驗證。
-- [ ] 4.2 執行 `spectra analyze align-site-with-current-service-model --json`、`spectra validate align-site-with-current-service-model` 與 `npm run verify`，再從 `https://www.joeycatai.com` 重查五個公開路由與正式表單；所有 Critical／Warning、建置錯誤、舊服務命中與公開路由錯誤皆為零才可標記完成。
+- [x] 4.2 執行 `spectra analyze align-site-with-current-service-model --json`、`spectra validate align-site-with-current-service-model` 與 `npm run verify`，再從 `https://www.joeycatai.com` 重查五個公開路由與正式表單；所有 Critical／Warning、建置錯誤、舊服務命中與公開路由錯誤皆為零才可標記完成。
 - [x] 4.3 落實「將後續品質工作拆成可驗收 changes」：只依本次實測殘留建立無障礙／響應式、SEO／效能／安全／網域、量測／真人任務測試三組後續 change，不建立 dashboard 或空泛治理；以每個 change 不超過 15 項可驗收 tasks、`spectra validate <change>` 與 `spectra list --json` 驗證。

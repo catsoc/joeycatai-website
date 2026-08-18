@@ -1,487 +1,389 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import EvidenceItem from '@/components/EvidenceItem.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
 import { SITE } from '@/site.config';
 
 const services = [SITE.services.decision, SITE.services.workflow];
+const evidenceByService = [
+  [SITE.evidence.items[0]],
+  [SITE.evidence.items[1], SITE.evidence.items[2]],
+];
 
 const faqs = [
-  ['為什麼沒有公開價格與固定期程？', '目前能公開承諾的是購買任務、完成條件與邊界；價格、期程與支援次數會依真實範圍形成一次報價，不用尚未驗證的通用數字吸引所有需求。'],
-  ['我分不清自己是哪一條路？', '如果重點是選擇與判準，通常是商業決策校準；如果決定已經做了，重點是讓固定任務可重跑與接手，才是 AI 工作流建置與移交。申請時也可選「請協助判斷」。'],
-  ['會幫我做完整官網或軟體嗎？', '不以網站或軟體代工為主。必要產物只服務於這次決策或工作流，不會把需求擴張成無邊界的開發案。'],
-  ['可以只學 AI 工具或 Prompt 嗎？', '這裡不賣通用工具課。工作流合作只處理一項有操作者、固定資料來源、品質門檻與真實案例的任務。'],
-  ['公司團隊可以申請嗎？', '可以先提交具體問題。團隊情境必須明確指定付款者、實際操作者、資料權限與成功標準；第二種角色或資料來源會另外框定。'],
+  ['為什麼沒有直接公開價格與固定期程？', '兩項服務都有明確完成條件，但實際材料量、參與者與測試範圍不同。通過適配審閱後，我會提出一次固定範圍與報價；不先用一個看似精準、實際涵蓋不明的數字吸引所有需求。'],
+  ['我分不清自己是哪一種問題？', '若重點是選出方向、判準與下一步，通常是商業決策校準；若方向已定，重點是讓固定任務可重跑與接手，才是 AI 工作流建置與移交。申請時也可以選「請協助判斷」。'],
+  ['會幫我做完整官網或軟體嗎？', '這裡不以網站或軟體代工為主。必要技術產物只服務於已框定的決策或單一工作流，不會把需求擴張成無邊界開發案。'],
+  ['可以只學 AI 工具或 Prompt 嗎？', '這裡不賣通用工具課。工作流合作一定要有一項真實任務、指定操作者、固定資料來源、品質門檻與測試案例。'],
+  ['公司團隊可以申請嗎？', '可以。團隊情境必須指定付款者、決策者或實際操作者，並說清楚資料權限與成功標準；第二種角色或另一套資料來源會另外框定。'],
 ];
 
 const serviceSchemas = services.map((service) => ({
-    '@type': 'Service',
-    '@id': `${SITE.url}/services#${service.id}-service`,
-    name: service.title,
-    serviceType: service.purchaseTask,
-    description: service.summary,
-    url: `${SITE.url}/services#${service.id}`,
-    provider: { '@id': `${SITE.url}/#organization` },
-    audience: { '@type': 'Audience', audienceType: SITE.brand.audience },
-  }));
+  '@type': 'Service',
+  '@id': `${SITE.url}/services#${service.id}-service`,
+  name: service.title,
+  serviceType: service.purchaseTask,
+  description: service.summary,
+  url: `${SITE.url}/services#${service.id}`,
+  provider: { '@id': `${SITE.url}/#organization` },
+  audience: { '@type': 'Audience', audienceType: SITE.brand.audience },
+}));
 ---
 
 <BaseLayout
   title="服務｜商業決策校準與 AI 工作流建置移交"
-  description="依購買任務選擇商業決策校準，或把一項重複專業工作建成可測試、可移交的 AI 工作流。"
+  description="依你的真實卡點，選擇商業決策校準，或把一項重複專業工作建成可測試、可移交的 AI 工作流。"
   structuredData={serviceSchemas}
-  imageAlt="文科橘貓的商業決策校準與 AI 工作流建置移交服務"
+  imageAlt="文科橘貓的兩項顧問服務"
 >
-  <header class="service-hero">
+  <header class="page-hero service-hero">
     <div class="container-base service-hero-grid">
       <div>
-        <p class="eyebrow">Services / 依購買任務分流</p>
-        <h1 class="display-title">一個決定，和一項工作流，是兩種不同的合作。</h1>
+        <p class="kicker">服務</p>
+        <h1 class="display-title">先看你卡在哪裡，再決定怎麼合作。</h1>
       </div>
       <div>
         <p class="lede">
-          先看你要完成什麼：若是高成本選擇，就校準決策；若是反覆專業工作，就固定操作者、資料來源與品質門檻，再測試移交。
+          方向還沒做清楚，和方向已定但工作交不出去，是兩種不同問題。這裡不把它們包成一套更大的方案，也不要求你先學會顧問術語。
         </p>
-        <div class="button-row">
-          <a href="#decision" class="btn btn-primary">看商業決策校準</a>
-          <a href="#workflow" class="btn btn-secondary">看 AI 工作流移交</a>
-        </div>
       </div>
+    </div>
+    <div class="container-base service-jumps" aria-label="快速前往服務">
+      {services.map((service) => (
+        <a href={`#${service.id}`}>
+          <span>{service.recognition}</span>
+          <strong>{service.title} <span aria-hidden="true">↓</span></strong>
+        </a>
+      ))}
     </div>
   </header>
 
-  <div>
-    {services.map((service, index) => (
-      <section id={service.id} class:list={['page-section', 'service-detail', 'scroll-anchor', { 'muted-section': index === 1 }]}>
-        <div class="container-base">
-          <div class="service-title-grid">
-            <div>
-              <p class="eyebrow">0{index + 1} / {service.code}</p>
-              <h2 class="section-title">{service.title}</h2>
-            </div>
-            <div>
-              <p class="lede">{service.purchaseTask}</p>
-              <p class="price-note">{service.summary}</p>
-            </div>
+  {services.map((service, serviceIndex) => (
+    <section id={service.id} class:list={['page-section', 'service-detail', 'scroll-anchor', { 'service-detail-muted': serviceIndex === 1 }]}>
+      <div class="container-base">
+        <div class="service-intro">
+          <div>
+            <p class="kicker">{service.code}</p>
+            <h2 class="section-title">{service.title}</h2>
           </div>
-
-          <div class="service-content-grid">
-            <article>
-              <p class="mono-label">必要輸入</p>
-              <ul class="check-list">{service.inputs.map((item) => <li>{item}</li>)}</ul>
-            </article>
-            <article>
-              <p class="mono-label">工作步驟</p>
-              <ol class="timeline">
-                {service.steps.map(([title, description]) => (
-                  <li><h3>{title}</h3><p>{description}</p></li>
-                ))}
-              </ol>
-            </article>
+          <div>
+            <p class="service-recognition-copy"><strong>你可能卡在：</strong>{service.recognition}</p>
+            <p class="service-outcome-copy"><strong>合作後要得到：</strong>{service.outcome}</p>
           </div>
+        </div>
 
-          <div class="service-content-grid completion-grid">
-            <article>
-              <p class="mono-label">交付物</p>
-              <ul class="check-list">{service.deliverables.map((item) => <li>{item}</li>)}</ul>
-            </article>
-            <article class="rule-card">
-              <p class="mono-label">完成條件</p>
+        <div class="service-foundation">
+          <article>
+            <h3>你要帶來什麼</h3>
+            <ul class="check-list">{service.inputs.map((item) => <li>{item}</li>)}</ul>
+          </article>
+          <article>
+            <h3>誰需要參與</h3>
+            <p>{service.participants}</p>
+          </article>
+        </div>
+
+        <div class="service-work-grid">
+          <article>
+            <p class="kicker">怎麼進行</p>
+            <ol class="work-sequence">
+              {service.steps.map(([title, description], index) => (
+                <li>
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                  <div><h3>{title}</h3><p>{description}</p></div>
+                </li>
+              ))}
+            </ol>
+          </article>
+          <article class="deliverable-panel">
+            <p class="kicker">會留下什麼</p>
+            <ul class="compact-list">{service.deliverables.map((item) => <li>{item}</li>)}</ul>
+            <div class="completion-block">
+              <h3>完成條件</h3>
               <p>{service.completion}</p>
-              {'reviewRule' in service && <><p class="mono-label rule-label">回看規則</p><p>{service.reviewRule}</p></>}
-              {'supportBoundary' in service && <><p class="mono-label rule-label">追加範圍</p><p>{service.supportBoundary}</p></>}
-            </article>
+            </div>
+            <div class="boundary-block">
+              <h3>範圍邊界</h3>
+              <p>{service.boundary}</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="service-evidence">
+          <SectionHeading
+            kicker="這項主張的工作證據"
+            title={serviceIndex === 0 ? '決定不是靠話術變清楚，而是留下可檢查的選擇。' : '流程不是做出來就算完成，而是要有人真的接得走。'}
+            compact
+          />
+          <div>
+            {evidenceByService[serviceIndex].map((evidence) => <EvidenceItem evidence={evidence} />)}
           </div>
-
-          <div class="exclusion-row">
-            <p class="mono-label">不包含</p>
-            <ul class="cross-list">{service.exclusions.map((item) => <li>{item}</li>)}</ul>
-          </div>
         </div>
-      </section>
-    ))}
 
-    <section class="page-section container-base evidence-section">
-      <div class="two-column">
-        <div>
-          <p class="eyebrow">證據狀態</p>
-          <h2 class="section-title">已反覆做過，不等於已證明長期採用。</h2>
-        </div>
-        <div>
-          <p class="mono-label">已觀察</p>
-          <ul class="check-list">{SITE.evidence.observed.map((item) => <li>{item}</li>)}</ul>
-          <p class="mono-label evidence-label">仍待驗證</p>
-          <ul class="cross-list">{SITE.evidence.underValidation.map((item) => <li>{item}</li>)}</ul>
+        <div class="service-exclusions">
+          <p class="kicker">這次不包含</p>
+          <ul class="cross-list">{service.exclusions.map((item) => <li>{item}</li>)}</ul>
         </div>
       </div>
     </section>
+  ))}
 
-    <section class="page-section faq-section">
-      <div class="container-base faq-grid">
-        <div>
-          <p class="eyebrow">FAQ</p>
-          <h2 class="section-title">申請前，先把常見誤會拆掉。</h2>
-        </div>
-        <div>
-          {faqs.map(([question, answer]) => (
-            <details><summary>{question}</summary><p>{answer}</p></details>
-          ))}
-        </div>
+  <section class="page-section faq-section">
+    <div class="container-base faq-grid">
+      <SectionHeading
+        kicker="申請前常見問題"
+        title="先把容易誤會的地方說清楚。"
+        compact
+      />
+      <div>
+        {faqs.map(([question, answer]) => (
+          <details><summary>{question}</summary><p>{answer}</p></details>
+        ))}
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="page-section container-base">
-      <div class="apply-panel">
-        <div>
-          <p class="mono-label">APPLICATION / {SITE.application.completionTime}</p>
-          <h2 class="section-title">先讓我看你的問題與材料，再決定哪個範圍合理。</h2>
-          <p>我會在 {SITE.application.reviewTime}回覆。適合者先收到固定範圍與一次報價，不會直接進公開行事曆搶時段。</p>
-        </div>
-        <a href="/apply" class="btn btn-primary">閱讀條件並申請</a>
-      </div>
-    </section>
-  </div>
+  <section class="page-section container-base">
+    <CtaBand
+      kicker="服務評估完成後"
+      title="帶來一個具體問題，不必先替它選好服務。"
+      body={`申請約 ${SITE.application.completionTime}。我會在 ${SITE.application.reviewTime}回覆是否適合，以及建議的固定範圍；確認報價後才安排時間。`}
+      primaryHref="/apply"
+      primaryLabel={SITE.journey.evaluate.label}
+      secondaryHref="/about"
+      secondaryLabel="先認識我的工作方式"
+    />
+  </section>
 </BaseLayout>
 
 <style>
   .scroll-anchor {
-    scroll-margin-top: 6rem;
-  }
-
-  .service-hero {
-    padding-block: clamp(4.5rem, 10vw, 8rem);
-    border-bottom: 2px solid var(--ink);
-    background: var(--paper-raised);
+    scroll-margin-top: 5.5rem;
   }
 
   .service-hero-grid,
-  .service-title-grid,
-  .two-column,
-  .boundary-grid,
+  .service-intro,
+  .service-foundation,
+  .service-work-grid,
+  .service-evidence,
   .faq-grid {
     display: grid;
     gap: 2.5rem;
   }
 
-  .service-hero .display-title {
-    max-width: 14ch;
-  }
-
-  .price-note {
-    margin: 1.25rem 0 0;
-    border-left: 3px solid var(--orange);
-    padding-left: 1rem;
-    color: var(--ink-soft);
-    font-size: 0.92rem;
-  }
-
-  .service-metrics {
-    margin-top: 3rem;
-  }
-
-  .service-content-grid {
+  .service-jumps {
     display: grid;
-    gap: 2.5rem;
-    margin-top: 3rem;
+    gap: 1px;
+    margin-top: clamp(3rem, 7vw, 5.5rem);
+    background: var(--line);
+    border: 1px solid var(--line);
   }
 
-  .service-content-grid article {
-    min-width: 0;
+  .service-jumps a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.4rem;
+    background: var(--cloud);
+    color: var(--navy);
+    padding: clamp(1.25rem, 4vw, 2rem);
+    text-decoration: none;
   }
 
-  .completion-grid {
-    border-top: 2px solid var(--ink);
-    padding-top: 2rem;
+  .service-jumps a:hover {
+    background: var(--cobalt-soft);
   }
 
-  .rule-card {
-    border: 2px solid var(--ink);
-    background: var(--paper-raised);
-    padding: 1.5rem;
-    box-shadow: 6px 6px 0 var(--orange);
+  .service-jumps span {
+    color: var(--slate);
+    font-size: 0.9rem;
   }
 
-  .rule-card > p:not(.mono-label) {
-    color: var(--ink-soft);
-  }
-
-  .rule-label,
-  .evidence-label {
-    margin-top: 1.5rem;
-  }
-
-  .exclusion-row {
-    margin-top: 3rem;
-    border-top: 1px solid var(--line-strong);
-    padding-top: 1.5rem;
-  }
-
-  .outcomes-grid {
-    display: grid;
-    margin-top: 3rem;
-    border-top: 2px solid var(--ink);
-  }
-
-  .outcomes-grid article {
-    border-bottom: 1px solid var(--line);
-    padding: 1.5rem 0;
-  }
-
-  .outcomes-grid h3,
-  .outcomes-grid p {
-    margin: 0;
-  }
-
-  .outcomes-grid h3 {
-    margin-top: 0.45rem;
+  .service-jumps strong {
     font-family: var(--font-display);
     font-size: 1.45rem;
+    letter-spacing: -0.03em;
   }
 
-  .outcomes-grid p {
-    margin-top: 0.35rem;
-    color: var(--ink-soft);
+  .service-detail {
+    background: var(--snow);
   }
 
-  .muted-section {
-    background: var(--green-soft);
+  .service-detail-muted {
+    background: var(--mist);
   }
 
-  .deliverable-lede {
-    margin-top: 1.4rem;
+  .service-recognition-copy,
+  .service-outcome-copy {
+    margin: 0;
+    color: var(--slate);
+    font-size: 1.04rem;
   }
 
-  .deliverables {
-    border-top: 2px solid var(--ink);
+  .service-outcome-copy {
+    margin-top: 1.2rem;
+    border-left: 4px solid var(--tangerine);
+    padding-left: 1rem;
+    color: var(--navy);
   }
 
-  .deliverables article {
-    display: grid;
-    grid-template-columns: 3rem 1fr;
-    gap: 0.8rem;
+  .service-recognition-copy strong,
+  .service-outcome-copy strong {
+    display: block;
+    margin-bottom: 0.25rem;
+    color: var(--navy);
+  }
+
+  .service-foundation {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    border-top: 1px solid var(--line-strong);
     border-bottom: 1px solid var(--line-strong);
-    padding-block: 1.2rem;
+    padding-block: 2rem;
   }
 
-  .deliverables h3,
-  .deliverables p {
+  .service-foundation h3,
+  .service-foundation p {
     margin: 0;
   }
 
-  .deliverables h3 {
+  .service-foundation h3 {
+    margin-bottom: 0.8rem;
     font-family: var(--font-display);
-    font-size: 1.25rem;
+    font-size: 1.55rem;
+    letter-spacing: -0.03em;
   }
 
-  .deliverables p {
-    margin-top: 0.25rem;
-    color: var(--ink-soft);
-    font-size: 0.92rem;
+  .service-foundation p {
+    color: var(--slate);
   }
 
-  .timeline {
-    position: relative;
+  .service-work-grid {
+    margin-top: clamp(3.5rem, 8vw, 6rem);
+  }
+
+  .work-sequence {
     margin: 0;
-    padding: 0 0 0 2rem;
+    padding: 0;
     list-style: none;
   }
 
-  .timeline::before {
-    position: absolute;
-    top: 0.75rem;
-    bottom: 0.75rem;
-    left: 0.35rem;
-    width: 2px;
-    background: var(--line-strong);
-    content: "";
-  }
-
-  .timeline li {
-    position: relative;
-    padding: 0 0 2rem;
-  }
-
-  .timeline li:last-child {
-    padding-bottom: 0;
-  }
-
-  .timeline li::before {
-    position: absolute;
-    top: 0.45rem;
-    left: -2.05rem;
-    width: 0.75rem;
-    height: 0.75rem;
-    border: 2px solid var(--ink);
-    background: var(--orange);
-    content: "";
-  }
-
-  .timeline h3,
-  .timeline p {
-    margin: 0;
-  }
-
-  .timeline h3 {
-    margin-top: 0.35rem;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-  }
-
-  .timeline p:last-child {
-    margin-top: 0.25rem;
-    color: var(--ink-soft);
-  }
-
-  .boundary-section {
-    background: var(--paper-raised);
-  }
-
-  .boundary-grid > div {
-    min-width: 0;
-  }
-
-  .boundary-list {
-    margin-top: 2rem;
-  }
-
-  .alternatives-heading {
-    max-width: 48rem;
-  }
-
-  .alternatives {
-    margin-top: 3rem;
-    border-top: 2px solid var(--ink);
-  }
-
-  .alternative {
+  .work-sequence li {
     display: grid;
-    gap: 1.5rem;
-    border-bottom: 1px solid var(--line);
-    padding-block: 2.5rem;
-  }
-
-  .alternative-index p {
-    margin-top: 0.5rem;
-    color: var(--ink-faint);
-  }
-
-  .alternative h3 {
-    margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 2.75rem);
-    line-height: 1.2;
-  }
-
-  .alternative-summary {
-    margin: 0.75rem 0 1.5rem;
-    color: var(--ink-soft);
-    font-size: 1.05rem;
-  }
-
-  dl {
-    margin: 0;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.2rem;
     border-top: 1px solid var(--line);
   }
 
-  dl > div {
-    display: grid;
-    grid-template-columns: 4rem 1fr;
-    gap: 1rem;
+  .work-sequence li:last-child {
     border-bottom: 1px solid var(--line);
-    padding-block: 0.8rem;
   }
 
-  dt {
-    color: var(--orange-strong);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
+  .work-sequence > li > span {
+    color: var(--tangerine-deep);
+    font-family: var(--font-utility);
+    font-size: 0.72rem;
+    font-weight: 800;
   }
 
-  dd {
+  .work-sequence h3,
+  .work-sequence p {
     margin: 0;
-    color: var(--ink-soft);
   }
 
-  .alternative-boundary {
-    margin-top: 1.6rem;
+  .work-sequence h3 {
+    font-family: var(--font-display);
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .work-sequence p {
+    margin-top: 0.25rem;
+    color: var(--slate);
+  }
+
+  .deliverable-panel {
+    align-self: start;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--snow);
+    padding: clamp(1.4rem, 4vw, 2.3rem);
+  }
+
+  .completion-block,
+  .boundary-block {
+    margin-top: 1.5rem;
+    border-top: 1px solid var(--line-strong);
+    padding-top: 1.2rem;
+  }
+
+  .completion-block h3,
+  .completion-block p,
+  .boundary-block h3,
+  .boundary-block p {
+    margin: 0;
+  }
+
+  .completion-block h3,
+  .boundary-block h3 {
+    font-size: 0.9rem;
+  }
+
+  .completion-block p,
+  .boundary-block p {
+    margin-top: 0.35rem;
+    color: var(--slate);
+  }
+
+  .service-evidence {
+    margin-top: clamp(4rem, 9vw, 7rem);
+    border-top: 1px solid var(--line-strong);
+    padding-top: clamp(2.5rem, 6vw, 4.5rem);
+  }
+
+  .service-exclusions {
+    margin-top: 2rem;
+    border-left: 4px solid var(--tangerine);
+    background: var(--tangerine-soft);
+    padding: 1.3rem;
+  }
+
+  .service-exclusions .kicker {
+    margin-bottom: 0.4rem;
+    color: var(--tangerine-deep);
   }
 
   .faq-section {
-    background: var(--orange-soft);
-  }
-
-  .apply-panel {
-    display: grid;
-    gap: 2rem;
-    align-items: center;
-    border: 2px solid var(--ink);
-    padding: clamp(1.5rem, 5vw, 3.5rem);
-    box-shadow: 8px 8px 0 var(--orange);
-  }
-
-  .apply-panel h2 {
-    margin-top: 0.7rem;
-  }
-
-  .apply-panel p:last-child {
-    max-width: 43rem;
-    color: var(--ink-soft);
-  }
-
-  .apply-panel .btn {
-    justify-self: start;
+    background: var(--cloud);
   }
 
   @media (min-width: 48rem) {
-    .outcomes-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .service-jumps,
+    .service-foundation {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .outcomes-grid article {
-      padding: 1.5rem;
+    .service-foundation > article:first-child {
+      padding-right: 2rem;
       border-right: 1px solid var(--line);
-    }
-
-    .outcomes-grid article:first-child {
-      padding-left: 0;
-    }
-
-    .outcomes-grid article:last-child {
-      border-right: 0;
-      padding-right: 0;
-    }
-
-    .alternative {
-      grid-template-columns: 10rem minmax(0, 1fr);
     }
   }
 
   @media (min-width: 64rem) {
     .service-hero-grid,
-    .service-title-grid {
-      grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
-      align-items: end;
-      gap: 5rem;
-    }
-
-    .two-column,
-    .boundary-grid,
+    .service-intro,
+    .service-work-grid,
+    .service-evidence,
     .faq-grid {
-      grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.25fr);
-      gap: 6rem;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: clamp(4rem, 8vw, 7rem);
     }
 
-    .boundary-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4rem;
-    }
-
-    .service-content-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 4rem;
-    }
-
-    .apply-panel {
-      grid-template-columns: 1fr auto;
+    .service-hero-grid,
+    .service-intro {
+      align-items: end;
     }
   }
 </style>

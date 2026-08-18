@@ -1,539 +1,327 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import CtaBand from '@/components/CtaBand.astro';
+import EvidenceItem from '@/components/EvidenceItem.astro';
+import SectionHeading from '@/components/SectionHeading.astro';
+import ServiceCard from '@/components/ServiceCard.astro';
 import { SITE } from '@/site.config';
 
-const routes = [SITE.services.decision, SITE.services.workflow];
+const services = [SITE.services.decision, SITE.services.workflow];
 
-const decisionTrace = [
-  ['01', '框定', '先說清楚真正卡住的是一個決定，還是一項反覆發生的工作。'],
-  ['02', '穿透', '把材料中的事實、假設、反例、限制與未知分開。'],
-  ['03', '推進', '依問題選擇共決或共建，留下下一步與可檢查的完成條件。'],
+const method = [
+  ['先讀清楚', '把原始材料、已知事實、推測與待驗證之處分開，不讓流暢的說法冒充證據。'],
+  ['一起做出來', '決策就共同比較選項；工作流就和實際操作者共建，不把方法關在顧問手上。'],
+  ['留下回看條件', '知道什麼算完成、什麼情況要重做，以及離開合作現場後如何維護。'],
 ];
 
-const stuckSignals = [
-  ['決定代價很高', '選項彼此牽動、材料互相矛盾，繼續想只會多一輪焦慮，卻沒有回看規則。'],
-  ['工作一直重做', '同一種資料反覆整理，每次都靠臨場提示，品質與失敗處理沒有固定。'],
-  ['不知道該買哪一種', '先不用替需求取漂亮名字；只要帶著具體問題與現有材料，就能先判斷購買任務。'],
-];
-
-const goodFit = [
-  '你有一個現在必須處理的商業決定，並願意提供直接相關的材料與限制',
+const fit = [
+  '你有一個現在非處理不可的商業決定，手上也有相關材料與限制',
   '或你有一項反覆發生的專業工作，能指定操作者、資料來源與品質門檻',
   '你願意讓原本的想法被反證，也願意親自執行下一步或重跑流程',
 ];
 
-const poorFit = [
-  '你期待我替你做人生選擇，或保證營收、成交、流量與轉型結果',
-  '你只想蒐集 Prompt、工具清單或漂亮文件，不準備提供材料或採取行動',
-  '你的需求是完整軟體外包、法律／財務／醫療判斷，或沒有範圍的長期陪伴',
+const notFit = [
+  '期待有人替你做人生選擇，或保證營收、成交與流量',
+  '只想收集 Prompt 或工具清單，不準備提供材料與採取行動',
+  '需要無邊界軟體外包，或法律、財務、醫療等專業判斷',
 ];
 ---
 
 <BaseLayout
-  title="把重要又混亂的工作，推進成可驗證的下一步"
+  title="把重要的事做清楚，再把重複的事交得出去"
   description={SITE.description}
-  imageAlt="文科橘貓：在未知中共同找路，把下一步做到可驗證"
+  imageAlt="文科橘貓協助做清楚商業決策並移交 AI 工作流"
 >
-  <section class="hero-section">
-    <div class="container-base hero-grid">
-      <div>
-        <p class="eyebrow">商業決策校準 / AI 工作流建置與移交</p>
-        <h1 class="display-title">
-          重要又混亂的工作，先把<span class="highlight">下一步做到可驗證</span>。
-        </h1>
-        <p class="lede hero-lede">
-          有時你需要做清楚一個代價高的商業決定；有時方向已定，只缺一項能穩定重跑、交給實際操作者的 AI 工作流。兩種問題分開處理，不強迫綁成同一套方案。
-        </p>
-        <div class="button-row">
-          <a href="/services#decision" class="btn btn-primary">我有一個決定要做</a>
-          <a href="/services#workflow" class="btn btn-secondary">我有一項工作要重跑</a>
-        </div>
-      </div>
-
-      <aside class="panel panel-strong hero-desk" aria-label="合作的決策路徑">
-        <div class="desk-heading">
-          <p class="mono-label">ROUTE THE WORK / 01</p>
-          <p>先分清問題，再決定方法。</p>
-        </div>
-        <ol class="decision-rail">
-          {decisionTrace.map(([number, title, description]) => (
-            <li class="decision-step">
-              <span class="step-number">{number}</span>
-              <div><strong>{title}</strong><p>{description}</p></div>
-            </li>
-          ))}
-        </ol>
-        <p class="desk-note">品牌母主張：{SITE.brand.proposition}</p>
-      </aside>
-    </div>
-  </section>
-
-  <section class="page-section container-base">
-    <div class="section-heading-grid">
-      <div>
-        <p class="eyebrow">先辨認購買任務</p>
-        <h2 class="section-title">不是每個決定，都需要變成 AI 工作流。</h2>
-      </div>
-      <p class="lede">
-        決策問題要留下選擇、反證與回看條件；重複工作才需要固定操作者、資料來源、品質門檻與移交測試。
+  <section class="home-hero" data-journey="recognition">
+    <div class="container-base hero-stage">
+      <p class="kicker">商業決策校準 × AI 工作流建置與移交</p>
+      <h1 class="display-title hero-title">
+        <span>把重要的事做清楚，</span>
+        <span class="hero-annotated">再把重複的事交得出去。</span>
+      </h1>
+      <p class="lede hero-lede">
+        當一個決定代價很高，我陪你從混亂材料裡選出可驗證的下一步；當一項工作反覆重做，我和實際操作者把它建成能測試、能重跑、出錯也能恢復的 AI 工作流。
       </p>
-    </div>
+      <div class="button-row">
+        <a href={SITE.journey.explore.href} class="btn btn-primary">{SITE.journey.explore.label}</a>
+        <a href="#work-evidence" class="btn btn-secondary">{SITE.journey.evidence.label}</a>
+      </div>
 
-    <div class="friction-list">
-      {stuckSignals.map(([title, description], index) => (
-        <article class="friction-row">
-          <span class="step-number">0{index + 1}</span>
-          <h3>{title}</h3>
-          <p>{description}</p>
-        </article>
-      ))}
+      <div class="hero-recognition" aria-label="常見的兩種卡點">
+        <p><strong>決定卡住：</strong>選項牽動很大，資料很多，但沒有能回看的判準。</p>
+        <p><strong>工作卡住：</strong>同一件事一直重做，品質靠某個人臨場救火。</p>
+      </div>
     </div>
   </section>
 
-  <section id="routes" class="page-section routes-section">
+  <section id="work-evidence" class="page-section evidence-section scroll-anchor" data-journey="evidence">
     <div class="container-base">
-      <div class="routes-head">
-        <div>
-          <p class="eyebrow">兩條服務，同一層級</p>
-          <h2 class="section-title">你現在要買的，是一個決定，還是一項能重跑的工作？</h2>
-        </div>
-        <p class="annotation-note">個人或團隊會影響誰付款、誰操作與成功標準，但不取代真正的購買任務。</p>
+      <SectionHeading
+        kicker="實際工作證據"
+        title="先看我做過什麼，再決定要不要理解服務名稱。"
+        lede="目前可公開的是匿名化的工作動作與留下的產物。這些不是客戶見證，也不假裝成營收或轉型成果。"
+      />
+      <div class="evidence-stack">
+        {SITE.evidence.items.map((evidence) => <EvidenceItem evidence={evidence} />)}
+      </div>
+      <p class="validation-note">{SITE.evidence.validationNote}</p>
+    </div>
+  </section>
+
+  <section class="page-section services-section" data-journey="services">
+    <div class="container-base">
+      <SectionHeading
+        kicker="兩種合作"
+        title="一個需要做清楚的決定，和一項需要交出去的工作。"
+        lede="不先用個人或企業分流，也不強迫把兩種問題包成一套大方案。先看你現在真正要完成的是什麼。"
+      />
+      <div class="service-grid">
+        <ServiceCard service={services[0]} accent="cobalt" />
+        <ServiceCard service={services[1]} accent="tangerine" />
       </div>
 
-      <div class="route-grid">
-        {routes.map((service, index) => (
-          <article class="route-card">
-            <p class="mono-label">0{index + 1} / {service.code}</p>
-            <h3>{service.title}</h3>
-            <p>{service.purchaseTask}</p>
-            <div class="route-requirements">
-              <strong>你要帶來</strong>
-              <ul>{service.inputs.map((item) => <li>{item}</li>)}</ul>
-            </div>
-            <a href={`/services#${service.id}`} class="text-link">看清楚範圍與完成條件 →</a>
-          </article>
+      <div class="fit-panel">
+        <div>
+          <p class="kicker">比較適合</p>
+          <ul class="check-list">{fit.map((item) => <li>{item}</li>)}</ul>
+        </div>
+        <div>
+          <p class="kicker">目前不適合</p>
+          <ul class="cross-list">{notFit.map((item) => <li>{item}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="page-section method-section" data-journey="method-founder">
+    <div class="container-base method-grid">
+      <div>
+        <p class="kicker">李肇原的工作方式</p>
+        <h2 class="section-title">人文訓練負責追問，AI 負責加速；最後仍要有人能判斷與接手。</h2>
+        <p class="lede method-lede">
+          我從法律與社會學的訓練出發，習慣檢查一個說法根據什麼成立、忽略了什麼，以及在什麼條件下會失效。
+        </p>
+        <a href="/about" class="text-link">認識我的背景與工作邊界 <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="method-steps">
+        {method.map(([title, description], index) => (
+          <li>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <div><h3>{title}</h3><p>{description}</p></div>
+          </li>
         ))}
-      </div>
-
-      <div class="routes-cta">
-        <p>還分不清也可以。在申請頁選「請協助判斷」，但仍要先寫下一個具體問題。</p>
-        <a href="/apply" class="btn btn-primary">查看申請方式</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-section fit-section">
-    <div class="container-base fit-grid">
-      <div>
-        <p class="eyebrow">先看適不適合</p>
-        <h2 class="section-title">這不是無邊界的商業陪跑。</h2>
-        <p class="lede fit-lede">邊界先講清楚，才能讓每一次合作有材料、有參與者，也有可驗收的終點。</p>
-      </div>
-      <div class="fit-columns">
-        <div>
-          <p class="mono-label fit-label">比較適合</p>
-          <ul class="check-list">{goodFit.map((item) => <li>{item}</li>)}</ul>
-        </div>
-        <div>
-          <p class="mono-label fit-label">目前不適合</p>
-          <ul class="cross-list">{poorFit.map((item) => <li>{item}</li>)}</ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="page-section container-base">
-    <div class="evidence-head">
-      <div>
-        <p class="eyebrow">Evidence states, not testimonials</p>
-        <h2 class="section-title">把已做過與仍待驗證分開說。</h2>
-      </div>
-      <p class="annotation-note">
-        不用客戶名稱、未授權引言或成果數字，替還沒完成的商業驗證製造成熟感。
-      </p>
-    </div>
-
-    <div class="evidence-list">
-      {SITE.evidence.observed.map((description, index) => (
-        <article>
-          <span class="step-number">E{index + 1}</span>
-          <div><h3>已反覆做過的工作動作</h3><p>{description}</p></div>
-        </article>
-      ))}
-      {SITE.evidence.underValidation.map((description, index) => (
-        <article>
-          <span class="step-number">V{index + 1}</span>
-          <div><h3>仍待驗證</h3><p>{description}</p></div>
-        </article>
-      ))}
-    </div>
-  </section>
-
-  <section class="page-section process-section">
-    <div class="container-base process-grid">
-      <div class="process-copy">
-        <p class="eyebrow">同一品牌，不同完成方法</p>
-        <h2 class="section-title">都先穿透問題，但終點不一樣。</h2>
-        <p class="lede">決策工作停在清楚選擇與驗證規則；只有重複工作才進入共建、測試與移交。</p>
-      </div>
-      <ol class="decision-rail process-rail">
-        <li class="decision-step">
-          <span class="step-number">A</span>
-          <div><strong>商業決策校準</strong><p>穿透 → 共決 → 驗證</p></div>
-        </li>
-        <li class="decision-step">
-          <span class="step-number">B</span>
-          <div><strong>AI 工作流建置與移交</strong><p>穿透 → 共建 → 測試 → 移交</p></div>
-        </li>
       </ol>
     </div>
   </section>
 
-  <section class="page-section container-base">
-    <div class="closing-panel">
-      <p class="mono-label">NEXT DECISION</p>
-      <h2 class="section-title">先帶來一個具體問題，不必先替它選方案。</h2>
-      <p>{SITE.application.completionTime}的申請表只用來判斷購買任務與材料是否適合；日後表單若未同步目前服務模型，網站會自動關閉入口並提供 Email。</p>
-      <div class="button-row">
-        <a href="/apply" class="btn btn-primary">查看申請方式</a>
-        <a href="/services" class="btn btn-secondary">完整服務說明</a>
-      </div>
-    </div>
+  <section class="page-section container-base" data-journey="next-step">
+    <CtaBand
+      kicker="下一步"
+      title="先確認這是不是一個適合合作的問題。"
+      body={`申請表約 ${SITE.application.completionTime}，只用來看問題、材料、參與者與完成條件是否對得上；不會直接把你送進行事曆。`}
+      primaryHref={SITE.journey.evaluate.href}
+      primaryLabel={SITE.journey.evaluate.label}
+      secondaryHref="/services"
+      secondaryLabel="再看一次服務細節"
+    />
   </section>
 </BaseLayout>
 
 <style>
-  .hero-section {
+  .home-hero {
     position: relative;
     overflow: hidden;
-    padding-block: clamp(4.5rem, 10vw, 8.5rem);
-    border-bottom: 2px solid var(--ink);
+    background: var(--snow);
+    border-bottom: 1px solid var(--line);
   }
 
-  .hero-section::after {
+  .home-hero::before {
     position: absolute;
-    inset: 0 0 0 52%;
-    z-index: -1;
-    background-image: linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 2rem 2rem;
-    opacity: 0.32;
+    top: 0;
+    right: 0;
+    width: min(28vw, 26rem);
+    height: 100%;
+    background: var(--cobalt-soft);
     content: "";
-    mask-image: linear-gradient(to right, transparent, #000 35%);
+    clip-path: polygon(50% 0, 100% 0, 100% 100%, 0 100%);
+    opacity: 0.65;
   }
 
-  .hero-grid {
-    display: grid;
-    gap: clamp(3rem, 7vw, 6rem);
-    align-items: center;
+  .hero-stage {
+    position: relative;
+    z-index: 1;
+    padding-block: clamp(5.25rem, 12vw, 10rem) clamp(3.5rem, 8vw, 6rem);
   }
 
-  .highlight {
-    background: linear-gradient(transparent 62%, var(--orange-soft) 62%);
-    color: inherit;
+  .hero-title {
+    max-width: 16ch;
+  }
+
+  .hero-title > span {
+    display: block;
+  }
+
+  .hero-annotated {
+    position: relative;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 0.12em;
+    padding: 0.06em 0.42em 0.1em 0;
+  }
+
+  .hero-annotated::after {
+    position: absolute;
+    inset: -0.05em 0 -0.05em auto;
+    width: 0.32em;
+    border-top: 0.08em solid var(--tangerine);
+    border-right: 0.08em solid var(--tangerine);
+    border-bottom: 0.08em solid var(--tangerine);
+    content: "";
   }
 
   .hero-lede {
     margin-top: 2rem;
   }
 
-  .hero-desk {
-    transform: rotate(0.6deg);
+  .hero-recognition {
+    display: grid;
+    gap: 0;
+    max-width: 54rem;
+    margin-top: clamp(3.5rem, 8vw, 6.5rem);
+    border-top: 1px solid var(--line-strong);
   }
 
-  .desk-heading {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .desk-heading p {
+  .hero-recognition p {
     margin: 0;
-  }
-
-  .desk-heading p:last-child {
-    color: var(--ink-soft);
-    font-size: 0.86rem;
-  }
-
-  .desk-note {
-    margin: 1.2rem 0 0;
-    border: 1px dashed var(--line-strong);
-    padding: 0.8rem;
-    color: var(--ink-soft);
-    font-size: 0.86rem;
-  }
-
-  .section-heading-grid,
-  .routes-head,
-  .evidence-head,
-  .process-grid,
-  .fit-grid {
-    display: grid;
-    gap: 2rem;
-  }
-
-  .friction-list {
-    margin-top: clamp(2.5rem, 6vw, 5rem);
-    border-top: 2px solid var(--ink);
-  }
-
-  .friction-row {
-    display: grid;
-    gap: 0.75rem;
-    border-bottom: 1px solid var(--line);
-    padding-block: 1.35rem;
-  }
-
-  .friction-row h3,
-  .friction-row p {
-    margin: 0;
-  }
-
-  .friction-row h3 {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-  }
-
-  .friction-row p {
-    color: var(--ink-soft);
-  }
-
-  .routes-section {
-    background: var(--green-soft);
-  }
-
-  .routes-head .annotation-note,
-  .evidence-head .annotation-note {
-    align-self: end;
-    margin: 0;
-  }
-
-  .outcome-list {
-    margin-top: 1.1rem;
-    font-size: 1.05rem;
-    font-weight: 700;
-  }
-
-  .deliverable-grid {
-    display: grid;
-    border-top: 2px solid var(--ink);
-  }
-
-  .deliverable {
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    column-gap: 0.75rem;
-    border-bottom: 1px solid var(--line-strong);
     padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+    color: var(--slate);
   }
 
-  .deliverable h3,
-  .deliverable p {
-    grid-column: 2;
-    margin: 0;
+  .hero-recognition strong {
+    color: var(--navy);
   }
 
-  .deliverable h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
+  .scroll-anchor {
+    scroll-margin-top: 5.5rem;
   }
 
-  .deliverable p {
-    margin-top: 0.2rem;
-    color: var(--ink-soft);
+  .evidence-section {
+    background: var(--cloud);
+  }
+
+  .evidence-stack {
+    margin-top: clamp(3rem, 7vw, 5.5rem);
+  }
+
+  .validation-note {
+    max-width: 54rem;
+    margin: 2rem 0 0;
+    border-left: 4px solid var(--cobalt);
+    padding-left: 1rem;
+    color: var(--slate);
     font-size: 0.9rem;
   }
 
-  .routes-cta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
-    margin-top: 3rem;
-    border-top: 2px solid var(--ink);
-    padding-top: 1.5rem;
+  .services-section {
+    background: var(--mist);
   }
 
-  .routes-cta p {
-    max-width: 42rem;
-    margin: 0;
-    color: var(--ink-soft);
-  }
-
-  .route-grid {
+  .service-grid {
     display: grid;
-    margin-top: 3rem;
-    border-top: 2px solid var(--ink);
+    gap: 1.25rem;
+    margin-top: clamp(3rem, 7vw, 5rem);
   }
 
-  .route-card {
-    padding-block: 2rem;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .route-card h3 {
-    margin: 0.6rem 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 4vw, 2.35rem);
-  }
-
-  .route-card > p:not(.mono-label) {
-    max-width: 34rem;
-    margin: 0 0 1.2rem;
-    color: var(--ink-soft);
-  }
-
-  .route-requirements {
-    margin-bottom: 1.25rem;
-    border-top: 1px solid var(--line-strong);
-    padding-top: 1rem;
-  }
-
-  .route-requirements strong {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-  }
-
-  .route-requirements ul {
-    margin: 0.6rem 0 0;
-    padding-left: 1.2rem;
-    color: var(--ink-soft);
-  }
-
-  .fit-section {
-    background: var(--paper-raised);
-  }
-
-  .fit-lede {
-    margin-top: 1.5rem;
-  }
-
-  .fit-columns {
+  .fit-panel {
     display: grid;
     gap: 2.5rem;
+    margin-top: 2rem;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--snow) 78%, transparent);
+    padding: clamp(1.35rem, 4vw, 2.5rem);
   }
 
-  .fit-label {
-    margin-bottom: 0.65rem;
-    color: var(--orange-strong);
+  .fit-panel .kicker {
+    margin-bottom: 0.6rem;
   }
 
-  .evidence-list {
-    margin-top: 3rem;
-    border-top: 2px solid var(--ink);
+  .method-section {
+    background: var(--snow);
   }
 
-  .evidence-list article {
+  .method-grid {
     display: grid;
-    grid-template-columns: 3rem 1fr;
-    gap: 1rem;
-    border-bottom: 1px solid var(--line);
-    padding-block: 1.5rem;
+    gap: clamp(3rem, 8vw, 7rem);
   }
 
-  .evidence-list h3,
-  .evidence-list p {
+  .method-lede {
+    margin: 1.5rem 0;
+  }
+
+  .method-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .method-steps li {
+    display: grid;
+    grid-template-columns: 2.4rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.4rem;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .method-steps li:last-child {
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .method-steps > li > span {
+    color: var(--tangerine-deep);
+    font-family: var(--font-utility);
+    font-size: 0.72rem;
+    font-weight: 800;
+  }
+
+  .method-steps h3,
+  .method-steps p {
     margin: 0;
   }
 
-  .evidence-list h3 {
+  .method-steps h3 {
     font-family: var(--font-display);
-    font-size: 1.3rem;
+    font-size: 1.55rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
   }
 
-  .evidence-list p {
-    margin-top: 0.35rem;
-    color: var(--ink-soft);
-  }
-
-  .process-section {
-    background: var(--orange-soft);
-  }
-
-  .process-copy .lede {
-    margin-top: 1.5rem;
-  }
-
-  .process-rail {
-    align-self: start;
-  }
-
-  .closing-panel {
-    border: 2px solid var(--ink);
-    background: var(--ink);
-    color: var(--paper-raised);
-    padding: clamp(1.5rem, 5vw, 4.5rem);
-    box-shadow: 9px 9px 0 var(--orange);
-  }
-
-  .closing-panel .mono-label {
-    color: var(--orange);
-  }
-
-  .closing-panel h2 {
-    max-width: 18ch;
-    margin-top: 1rem;
-    color: var(--paper-raised);
-  }
-
-  .closing-panel > p:not(.mono-label) {
-    max-width: 42rem;
-    color: var(--line);
-  }
-
-  .closing-panel .btn-secondary {
-    border-color: var(--paper-raised);
-    background: transparent;
-    color: var(--paper-raised);
+  .method-steps p {
+    margin-top: 0.3rem;
+    color: var(--slate);
   }
 
   @media (min-width: 48rem) {
-    .friction-row {
-      grid-template-columns: 3rem minmax(10rem, 0.55fr) minmax(0, 1.45fr);
-      align-items: baseline;
-    }
-
-    .route-grid {
+    .hero-recognition,
+    .service-grid,
+    .fit-panel {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .route-card:first-child {
+    .hero-recognition p:first-child {
       border-right: 1px solid var(--line);
-      padding-right: 2rem;
+      padding-right: 1.5rem;
     }
 
-    .route-card:last-child {
-      padding-left: 2rem;
-    }
-
-    .fit-columns {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    .hero-recognition p:last-child {
+      padding-left: 1.5rem;
     }
   }
 
   @media (min-width: 64rem) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 0.75fr);
-    }
-
-    .section-heading-grid,
-    .routes-head,
-    .evidence-head {
-      grid-template-columns: minmax(0, 1.1fr) minmax(20rem, 0.9fr);
-      align-items: end;
-    }
-
-    .fit-grid {
-      grid-template-columns: minmax(18rem, 0.65fr) minmax(0, 1.35fr);
-      gap: 5rem;
-    }
-
-    .process-grid {
-      grid-template-columns: minmax(20rem, 0.85fr) minmax(0, 1.15fr);
-      gap: 6rem;
+    .method-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(22rem, 0.8fr);
+      align-items: start;
     }
   }
 </style>

@@ -10,7 +10,7 @@ import { SITE } from '@/site.config';
 >
   <header class="privacy-hero">
     <div class="content-narrow">
-      <p class="eyebrow">Privacy / 最少必要資料</p>
+      <p class="kicker">Privacy / 最少必要資料</p>
       <h1 class="display-title">隱私權說明</h1>
       <p class="lede privacy-lede">
         這個網站只收維持網站、判斷服務申請與回覆聯絡所需的資料。沒有會員系統，也不以申請資料做廣告投放。
@@ -22,7 +22,7 @@ import { SITE } from '@/site.config';
   <div class="page-section">
     <article class="content-narrow reading-prose">
       <div class="summary-box">
-        <p class="mono-label">白話摘要</p>
+        <p class="utility-label">白話摘要</p>
         <ul>
           <li>流量與搜尋分別看 Cloudflare Web Analytics 和 Google Search Console。</li>
           <li>正式申請透過外部 Google Forms；Email 由 Zoho Mail 收發。</li>
@@ -87,9 +87,9 @@ import { SITE } from '@/site.config';
         <li><strong>Email：</strong>依處理目的與商務紀錄需要保留，可來信請求檢視或刪除不再必要的內容。</li>
       </ul>
 
-      <h2>7. Cookie 與本機儲存</h2>
+      <h2>7. Cookie 與瀏覽器儲存</h2>
       <p>
-        本站用瀏覽器的 localStorage 記住淺色／深色主題選擇。目前不載入 Google Analytics 4、廣告像素或行銷自動化，也不主動設置行銷 Cookie，因此目前沒有額外的行銷 Cookie 同意橫幅。
+        本站目前沒有主題切換或其他需要以 localStorage 保存的介面偏好，也不載入 Google Analytics 4、廣告像素或行銷自動化；本站不主動設置行銷 Cookie，因此目前沒有額外的行銷 Cookie 同意橫幅。
       </p>
       <p>如果未來加入會改變這件事的工具，會先更新本頁與必要的同意機制，再啟用該工具。</p>
 
@@ -117,8 +117,8 @@ import { SITE } from '@/site.config';
 <style>
   .privacy-hero {
     padding-block: clamp(4.5rem, 10vw, 7rem);
-    border-bottom: 2px solid var(--ink);
-    background: var(--paper-raised);
+    border-bottom: 1px solid var(--line);
+    background: var(--snow);
   }
 
   .privacy-hero .display-title {
@@ -131,17 +131,16 @@ import { SITE } from '@/site.config';
 
   .updated {
     margin: 1.2rem 0 0;
-    color: var(--ink-faint);
-    font-family: var(--font-mono);
+    color: var(--slate);
+    font-family: var(--font-utility);
     font-size: 0.78rem;
   }
 
   .summary-box {
-    border: 2px solid var(--ink);
-    background: var(--orange-soft);
+    border-left: 5px solid var(--tangerine);
+    background: var(--tangerine-soft);
     padding: clamp(1.2rem, 4vw, 2rem);
-    color: var(--ink);
-    box-shadow: 6px 6px 0 var(--ink);
+    color: var(--navy);
   }
 
   .summary-box ul {
@@ -149,6 +148,6 @@ import { SITE } from '@/site.config';
   }
 
   strong {
-    color: var(--ink);
+    color: var(--navy);
   }
 </style>

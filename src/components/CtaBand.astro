@@ -1,0 +1,35 @@
+---
+export interface Props {
+  kicker: string;
+  title: string;
+  body: string;
+  primaryHref: string;
+  primaryLabel: string;
+  secondaryHref?: string;
+  secondaryLabel?: string;
+}
+
+const {
+  kicker,
+  title,
+  body,
+  primaryHref,
+  primaryLabel,
+  secondaryHref,
+  secondaryLabel,
+} = Astro.props;
+---
+
+<section class="cta-band" aria-labelledby="cta-band-title">
+  <div>
+    <p class="kicker kicker-inverse">{kicker}</p>
+    <h2 id="cta-band-title">{title}</h2>
+    <p>{body}</p>
+  </div>
+  <div class="cta-band-actions">
+    <a href={primaryHref} class="btn btn-primary">{primaryLabel}</a>
+    {secondaryHref && secondaryLabel && (
+      <a href={secondaryHref} class="btn btn-inverse">{secondaryLabel}</a>
+    )}
+  </div>
+</section>

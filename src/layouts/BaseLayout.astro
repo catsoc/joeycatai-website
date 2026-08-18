@@ -88,8 +88,7 @@ const schema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#121815" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f7f9fc" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <SEO
       title={title}
@@ -109,21 +108,6 @@ const schema = {
     />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
     <slot name="head" />
-    <script is:inline>
-      try {
-        const storedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle(
-          'dark',
-          storedTheme ? storedTheme === 'dark' : prefersDark,
-        );
-      } catch {
-        document.documentElement.classList.toggle(
-          'dark',
-          window.matchMedia('(prefers-color-scheme: dark)').matches,
-        );
-      }
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到主要內容</a>
