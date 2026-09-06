@@ -36,6 +36,30 @@ The website SHALL declare the security and caching headers it serves, and the de
 - **THEN** the policy and the inlining strategy are stated together so that one does not silently break the other
 - **AND** the site SHALL NOT declare a policy that the rendered output cannot satisfy
 
+---
+
+### Requirement: Public URLs have one served shape
+
+The website SHALL serve each launch route at exactly one URL shape, and the canonical URL, the sitemap entry, and internal links SHALL all use that shape.
+
+#### Scenario: A visitor requests a launch route
+
+- **WHEN** a visitor or a crawler requests a launch route at the shape the site publishes
+- **THEN** the host returns the page directly
+- **AND** the request SHALL NOT be answered with an intermediate permanent or temporary redirect to a different trailing-slash form
+
+#### Scenario: Metadata declares a route address
+
+- **WHEN** the canonical link, the Open Graph URL, and the sitemap entry are generated for a launch route
+- **THEN** all three use the same shape that the host returns with a success status
+- **AND** the site SHALL NOT declare one shape while serving another
+
+#### Scenario: The route shape is configured
+
+- **WHEN** the trailing-slash policy and the build output format are set
+- **THEN** the two settings agree with each other and with the static host's behaviour for the resulting output
+- **AND** the chosen shape is recorded so that later changes do not silently reintroduce a redirect hop
+
 ## MODIFIED Requirements
 
 ### Requirement: 網站有共用版型

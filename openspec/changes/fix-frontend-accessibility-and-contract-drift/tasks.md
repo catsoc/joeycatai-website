@@ -2,7 +2,7 @@
 
 - [ ] 0.1 取得 owner 對「在研究凍結期間執行本變更」的核准，並確認範圍限於與視覺方向無關的缺陷與契約；未取得核准前不得修改 `src/`。
 - [ ] 0.2 在 owner 機器執行 `spectra validate fix-frontend-accessibility-and-contract-drift`，確認四份文件通過（此容器沒有 spectra CLI，未執行）。
-- [ ] 0.3 完成 design.md「需要 owner 決策的點」四題，逐題記錄選項與決定。
+- [ ] 0.3 完成 design.md「需要 owner 決策的點」五題，逐題記錄選項與決定。
 
 ## 1. 無障礙缺陷
 
@@ -24,6 +24,7 @@
 - [ ] 3.1 依 owner 對決策點 2 的選擇處理 `/contact`：使 `_redirects` 的 301 成為唯一正本，或保留雙軌並在專案文件說明非 Cloudflare 環境的行為；以建置產物清單與 Cloudflare 文件引用驗收。
 - [ ] 3.2 讓表單 URL 與服務模型只有一個正本：驗收腳本改為從站台設定讀取，`.env.example` 只保留覆寫說明；以「改一處即全站生效、驗收腳本不再硬編碼」驗收。
 - [ ] 3.3 在 `public/_headers` 或專案文件宣告回應標頭基線，記載 CSP 與 HSTS 是提供或刻意缺席及其理由；依 owner 對決策點 3 的選擇決定是否同時導入 CSP，若導入需一併處理 inline script 的 hash 或外部化。
+- [ ] 3.4 依 owner 對決策點 5 的選擇統一公開 URL 形狀，使 canonical、`og:url`、sitemap 與內部連結指向的位址直接回 200；以對部署環境逐條上線路由發出請求、確認沒有 308 或 301 中間跳轉驗收（目前基線：`/services`、`/about`、`/apply`、`/privacy` 皆回 308）。
 
 ## 4. 可執行的渲染驗收
 
@@ -34,5 +35,5 @@
 
 ## 5. 收尾
 
-- [ ] 5.1 重跑完整基線比對：`npm run verify` 通過，且觀測基線表中 16 項全部關閉或明確標註為 owner 決定不處理。
+- [ ] 5.1 重跑完整基線比對：`npm run verify` 通過，且觀測基線表中 17 項全部關閉或明確標註為 owner 決定不處理。
 - [ ] 5.2 執行 `spectra validate fix-frontend-accessibility-and-contract-drift` 無 Critical／Warning，再進 `/spectra-archive`。
