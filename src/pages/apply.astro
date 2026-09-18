@@ -1,41 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/SectionIntro.astro';
+import { APPLICATION, OFFERS } from '@/data/marketing';
 import { SITE } from '@/site.config';
 
 const application = SITE.application;
-
-const steps = [
-  ['01', '先看服務與邊界', '確認你要處理的是方向到系統、一個決策，或一項工作流。'],
-  ['02', '填外部 Google Form', `${application.completionTime}，提供問題、材料、期望結果與限制。`],
-  ['03', '我先審閱', `在 ${application.reviewTime}回覆是否適合，以及建議採用的合作範圍。`],
-  ['04', '範圍、報價、預約', '合適者先收到固定範圍與一次報價；確認後才收到私人 Google Calendar 連結。'],
-];
-
-const formFields = [
-  '姓名與可以回覆你的 Email',
-  '目前狀態：一人公司／準備中／獨立專業者',
-  '公開作品、服務、社群或其他工作連結',
-  '現在最想處理的一個問題',
-  '已經有的證據、材料與做過的嘗試',
-  '希望六週後或這次合作後出現的具體變化',
-  '時間、工具、預算或其他現實限制',
-  '想申請的服務；不確定時可以選「請協助判斷」',
-  '同意依隱私說明處理申請資料',
-];
-
-const readySignals = [
-  '你能用一兩句話說出現在卡住的問題，而不只是「想變更好」',
-  '你手上有一些真實材料：服務紀錄、對話、筆記、內容、流程或回應',
-  '你願意讓原本的想法被反證，也願意做一次可觀察的行動',
-  '你可以在合作期間投入會談、準備材料與實際重跑流程的時間',
-];
-
-const serviceOptions = [
-  ['旗艦', SITE.services.flagship.title, '方向、驗證與工作方式需要一起處理。'],
-  ['單次', SITE.services.decision.title, '只卡在一個已經很具體的商業決策。'],
-  ['建置', SITE.services.workflow.title, '方向已定，只缺一項可重跑、可移交的 AI 工作流程。'],
-];
-
 const fallbackSubject = encodeURIComponent('文科橘貓｜申請表開放通知');
 const fallbackBody = encodeURIComponent(
   '你好，我想知道一人公司服務的申請表何時開放。\n\n請不要在這封信附上敏感個人資料。',
@@ -45,366 +14,134 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
 
 <BaseLayout
   title="申請合作"
-  description="申請文科橘貓的六週旗艦共建、一人公司決策校準，或 AI 工作流建置與移交。"
-  imageAlt="文科橘貓服務申請流程"
+  description="申請文科橘貓的固定範圍獨立顧問合作。先說明問題、材料與限制，再判斷最合理的合作入口。"
+  imageAlt="文科橘貓獨立顧問合作申請流程"
 >
-  <header class="apply-hero">
-    <div class="container-base apply-hero-grid">
-      <div>
-        <p class="eyebrow">Application / 先看適配，再預約</p>
-        <h1 class="display-title">不用先搶時段。先讓問題、材料與邊界對得上。</h1>
+  <div class="brand-page">
+    <header class="brand-hero subpage-hero">
+      <div class="container-base subpage-hero-grid">
+        <div>
+          <p class="mono-label">APPLICATION / FIT BEFORE BOOKING</p>
+          <h1 class="display-title">不用先搶時段。先讓問題、材料與邊界對得上。</h1>
+        </div>
+        <div>
+          <p class="lede">申請表不是自由洽詢箱，而是用來判斷問題是否適合目前服務，以及哪個範圍最小、最合理。</p>
+          <p class="status-line">
+            <span class:list={['status-dot', { open: application.isOpen }]} aria-hidden="true"></span>
+            {application.isOpen ? '目前開放申請' : '正式申請表尚未開放'}
+          </p>
+        </div>
       </div>
-      <div>
-        <p class="lede">
-          這不是自由洽詢箱。申請表用來判斷你的問題是否適合目前三項服務，以及哪個範圍最小、最合理。
-        </p>
-        <p class="status-line">
-          <span class:list={['status-dot', { open: application.isOpen }]} aria-hidden="true"></span>
-          {application.isOpen ? '目前開放申請' : '正式申請表尚未開放'}
-        </p>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="page-section container-base">
-      <div class="steps-heading">
-        <p class="eyebrow">四個步驟</p>
-        <h2 class="section-title">申請不是預約；通過後才談時間。</h2>
+    <section class="brand-section">
+      <div class="container-base">
+        <SectionIntro
+          kicker="申請流程"
+          title="申請不是預約；通過後才談時間。"
+          body={`填寫約 ${application.completionTime}；我會在 ${application.reviewTime}回覆是否適合，以及建議的合作範圍。`}
+        />
+        <ol class="application-path">
+          {APPLICATION.steps.map(([number, title, description]) => (
+            <li>
+              <span class="step-number">{number}</span>
+              <h3>{title}</h3>
+              <p>{description}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ol class="application-steps">
-        {steps.map(([number, title, description]) => (
-          <li>
-            <span class="step-number">{number}</span>
-            <h3>{title}</h3>
-            <p>{description}</p>
-          </li>
-        ))}
-      </ol>
     </section>
 
-    <section class="page-section muted-section">
-      <div class="container-base form-preview-grid">
-        <div>
-          <p class="eyebrow">表單會問什麼</p>
-          <h2 class="section-title">只收判斷適配真正需要的資料。</h2>
-          <p class="lede preview-lede">不用寫長篇自傳，也不用先把商業模式想完。具體、誠實、有材料就足夠。</p>
-        </div>
-        <ol class="field-list">
-          {formFields.map((field, index) => (
+    <section class="brand-section brand-offers">
+      <div class="container-base form-preview-layout">
+        <SectionIntro
+          kicker="表單會問什麼"
+          title="只收判斷適配真正需要的資料。"
+          body="不用寫長篇自傳，也不用先把商業模式想完。具體、誠實、有材料就足夠。"
+        />
+        <ol class="field-list-brand">
+          {APPLICATION.fields.map((field, index) => (
             <li><span class="step-number">{String(index + 1).padStart(2, '0')}</span><span>{field}</span></li>
           ))}
         </ol>
       </div>
     </section>
 
-    <section class="page-section container-base">
-      <div class="readiness-grid">
-        <div>
-          <p class="eyebrow">填寫前自查</p>
-          <h2 class="section-title">有這四個條件，申請比較有用。</h2>
+    <section class="brand-section">
+      <div class="container-base">
+        <SectionIntro
+          kicker="選哪一項都可以"
+          title="不確定沒關係，但問題要具體。"
+          body="如果還不能判斷合作大小，可以在申請中描述問題；我會先回覆最小合理範圍。"
+        />
+        <div class="application-choices">
+          {OFFERS.map((offer, index) => (
+            <article>
+              <span class="step-number">0{index + 1}</span>
+              <h3>{offer.title}</h3>
+              <p>{offer.summary}</p>
+            </article>
+          ))}
         </div>
-        <ul class="check-list readiness-list">
-          {readySignals.map((item) => <li>{item}</li>)}
+      </div>
+    </section>
+
+    <section class="brand-section brand-process">
+      <div class="container-base readiness-layout">
+        <SectionIntro
+          kicker="填寫前自查"
+          title="有這些條件，申請比較有用。"
+          body="合作需要雙方都有可工作的材料與時間，不把模糊期待包裝成保證。"
+        />
+        <ul class="check-list">
+          <li>能用一兩句話說出現在卡住的問題，而不只是「想變更好」。</li>
+          <li>手上有一些真實材料：服務紀錄、對話、筆記、內容、流程或回應。</li>
+          <li>願意讓原本的想法被反證，也願意做一次可觀察的行動。</li>
+          <li>能在合作期間投入會談、準備材料與實際重跑流程的時間。</li>
         </ul>
       </div>
     </section>
 
-    <section class="page-section service-choice-section">
-      <div class="container-base">
-        <div class="choice-heading">
-          <p class="eyebrow">你可以選哪一項</p>
-          <h2 class="section-title">不確定沒關係，但問題要具體。</h2>
-        </div>
-        <div class="service-choices">
-          {serviceOptions.map(([label, title, description], index) => (
-            <article>
-              <div><span class="step-number">0{index + 1}</span><span class="choice-label">{label}</span></div>
-              <h3>{title}</h3>
-              <p>{description}</p>
-            </article>
-          ))}
-        </div>
-        <a href="/services" class="text-link">先看完整服務邊界 →</a>
-      </div>
-    </section>
-
-    <section class="page-section container-base">
-      <div class="sensitive-warning">
+    <section class="brand-section">
+      <div class="container-base sensitive-warning-brand">
         <p class="mono-label">DO NOT SUBMIT</p>
         <h2>請不要提供敏感個人資料。</h2>
-        <p>
-          申請階段不需要健康／醫療、諮商、家庭私密內容、身分證件、銀行帳戶、信用卡或密碼。若某份材料含有第三人資料，請先去識別化，只保留判斷這次合作必要的部分。
-        </p>
-        <a href="/privacy" class="text-link">閱讀完整隱私說明 →</a>
+        <p>申請階段不需要健康／醫療、諮商、家庭私密內容、身分證件、銀行帳戶、信用卡或密碼。若材料含有第三人資料，請先去識別化，只保留判斷這次合作必要的部分。</p>
+        <a href="/privacy" class="text-link">閱讀完整隱私說明 <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
-    <section class="page-section apply-action-section">
-      <div class="container-base action-grid">
+    <section class="brand-section">
+      <div class="container-base apply-action-layout">
         <div>
-          <p class="eyebrow">下一步</p>
-          <h2 class="section-title">
-            {application.isOpen ? '準備好了，就前往 Google Form。' : '網站已準備好；表單尚未正式開放。'}
-          </h2>
-          <p class="lede action-lede">
+          <p class="mono-label">NEXT STEP</p>
+          <h2 class="section-title">{application.isOpen ? '準備好了，就前往申請表。' : '申請表目前未開放。'}</h2>
+          <p class="lede">
             {application.isOpen
               ? `填寫時間${application.completionTime}。送出後，我會在 ${application.reviewTime}以 Email 回覆。`
-              : '目前沒有放置假網址或未完成表單。你可以先閱讀服務，或只用 Email 詢問開放時間。'}
+              : '你可以先閱讀服務內容，或用 Email 詢問下一次開放時間。'}
           </p>
         </div>
-
-        <div class="action-card">
+        <div class="action-card-brand">
           {application.isOpen && application.formUrl ? (
             <>
               <p class="mono-label">EXTERNAL GOOGLE FORM</p>
-              <a
-                href={application.formUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn-primary form-button"
-              >
+              <a href={application.formUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
                 開始填申請表 <span aria-hidden="true">↗</span>
               </a>
-              <p>連結會開啟 Google Forms。送出前仍可返回查看服務與隱私說明。</p>
+              <p>連結會在新分頁開啟 Google Forms。送出前仍可返回查看服務與隱私說明。</p>
             </>
           ) : (
             <>
-              <p class="mono-label">CLOSED / NO PLACEHOLDER LINK</p>
+              <p class="mono-label">目前未開放</p>
               <p class="closed-title">申請表準備中</p>
-              <p>若你只想知道何時開放，可以寄一封不含敏感資料的短訊息。</p>
-              <a href={fallbackMailto} class="btn btn-secondary form-button">詢問開放時間</a>
+              <p>若只想知道何時開放，可以寄一封不含敏感資料的短訊息。</p>
+              <a href={fallbackMailto} class="btn btn-secondary">詢問開放時間</a>
             </>
           )}
         </div>
       </div>
     </section>
-  </main>
+  </div>
 </BaseLayout>
-
-<style>
-  .apply-hero {
-    padding-block: clamp(4.5rem, 10vw, 8rem);
-    border-bottom: 2px solid var(--ink);
-    background: var(--paper-raised);
-  }
-
-  .apply-hero-grid,
-  .form-preview-grid,
-  .readiness-grid,
-  .action-grid {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .apply-hero .display-title {
-    max-width: 15ch;
-  }
-
-  .status-line {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin: 1.5rem 0 0;
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    font-weight: 700;
-  }
-
-  .status-dot {
-    width: 0.75rem;
-    height: 0.75rem;
-    border: 2px solid var(--ink);
-    background: var(--ink-faint);
-  }
-
-  .status-dot.open {
-    background: var(--orange);
-  }
-
-  .application-steps {
-    display: grid;
-    margin: 3rem 0 0;
-    padding: 0;
-    border-top: 2px solid var(--ink);
-    list-style: none;
-  }
-
-  .application-steps li {
-    border-bottom: 1px solid var(--line);
-    padding-block: 1.35rem;
-  }
-
-  .application-steps h3,
-  .application-steps p {
-    margin: 0;
-  }
-
-  .application-steps h3 {
-    margin-top: 0.35rem;
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-  }
-
-  .application-steps p {
-    margin-top: 0.3rem;
-    color: var(--ink-soft);
-  }
-
-  .muted-section {
-    background: var(--green-soft);
-  }
-
-  .preview-lede {
-    margin-top: 1.5rem;
-  }
-
-  .field-list {
-    margin: 0;
-    padding: 0;
-    border-top: 2px solid var(--ink);
-    list-style: none;
-  }
-
-  .field-list li {
-    display: grid;
-    grid-template-columns: 2.5rem 1fr;
-    gap: 0.75rem;
-    border-bottom: 1px solid var(--line-strong);
-    padding-block: 0.8rem;
-  }
-
-  .readiness-list {
-    align-self: start;
-  }
-
-  .service-choice-section {
-    background: var(--paper-raised);
-  }
-
-  .choice-heading {
-    max-width: 46rem;
-  }
-
-  .service-choices {
-    display: grid;
-    margin: 3rem 0 1.5rem;
-    border-top: 2px solid var(--ink);
-  }
-
-  .service-choices article {
-    border-bottom: 1px solid var(--line);
-    padding-block: 1.5rem;
-  }
-
-  .choice-label {
-    margin-left: 0.7rem;
-    color: var(--ink-faint);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-  }
-
-  .service-choices h3,
-  .service-choices p {
-    margin: 0;
-  }
-
-  .service-choices h3 {
-    margin-top: 0.55rem;
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-  }
-
-  .service-choices p {
-    margin-top: 0.3rem;
-    color: var(--ink-soft);
-  }
-
-  .sensitive-warning {
-    border: 2px solid var(--ink);
-    background: var(--orange-soft);
-    padding: clamp(1.5rem, 5vw, 3rem);
-    box-shadow: 7px 7px 0 var(--ink);
-  }
-
-  .sensitive-warning h2 {
-    margin: 0.7rem 0;
-    font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 2.7rem);
-  }
-
-  .sensitive-warning > p:not(.mono-label) {
-    max-width: 50rem;
-    color: var(--ink-soft);
-  }
-
-  .apply-action-section {
-    background: var(--orange-soft);
-  }
-
-  .action-lede {
-    margin-top: 1.4rem;
-  }
-
-  .action-card {
-    align-self: start;
-    border: 2px solid var(--ink);
-    background: var(--paper-raised);
-    padding: clamp(1.4rem, 4vw, 2.5rem);
-    box-shadow: 7px 7px 0 var(--ink);
-  }
-
-  .form-button {
-    width: 100%;
-    margin-top: 1rem;
-  }
-
-  .action-card > p:last-child {
-    margin: 1rem 0 0;
-    color: var(--ink-soft);
-    font-size: 0.88rem;
-  }
-
-  .closed-title {
-    margin: 0.7rem 0 0;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 700;
-  }
-
-  @media (min-width: 48rem) {
-    .application-steps,
-    .service-choices {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .application-steps li,
-    .service-choices article {
-      padding: 1.5rem;
-      border-right: 1px solid var(--line);
-    }
-
-    .application-steps li:nth-child(2n),
-    .service-choices article:last-child {
-      border-right: 0;
-    }
-
-    .service-choices article:last-child {
-      grid-column: 1 / -1;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .apply-hero-grid,
-    .form-preview-grid,
-    .readiness-grid,
-    .action-grid {
-      grid-template-columns: minmax(18rem, 0.8fr) minmax(0, 1.2fr);
-      gap: 6rem;
-      align-items: start;
-    }
-  }
-</style>

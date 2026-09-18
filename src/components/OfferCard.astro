@@ -1,0 +1,36 @@
+---
+import type { Offer } from '@/data/marketing';
+
+export interface Props {
+  offer: Offer;
+  featured?: boolean;
+  compact?: boolean;
+}
+
+const { offer, featured = false, compact = false } = Astro.props;
+---
+
+<article class:list={['offer-card', { 'offer-card-featured': featured, 'offer-card-compact': compact }]} id={offer.id}>
+  <div class="offer-card-top">
+    <p class="mono-label">{offer.label}</p>
+    {featured && <span class="offer-flag">主入口</span>}
+  </div>
+  <h3>{offer.title}</h3>
+  <p class="offer-summary">{offer.summary}</p>
+  {!compact && (
+    <>
+      <div class="offer-detail">
+        <p class="mono-label">適合誰</p>
+        <p>{offer.fit}</p>
+      </div>
+      <div class="offer-detail">
+        <p class="mono-label">會留下什麼</p>
+        <ul class="plain-list">
+          {offer.deliverables.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <p class="offer-boundary"><strong>邊界：</strong>{offer.boundary}</p>
+    </>
+  )}
+  <a href={`/services#${offer.id}`} class="text-link">查看完整範圍 <span aria-hidden="true">↗</span></a>
+</article>

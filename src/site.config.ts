@@ -25,15 +25,13 @@ const applicationFormUrl = resolveApplicationFormUrl(
 
 export const SITE = {
   name: '文科橘貓',
-  legalName: '李肇原',
   url: 'https://www.joeycatai.com',
   description:
     '協助一人公司與正準備把專業變成一人公司的人，把方向、服務與工作方式做成能驗證、能執行、能自己維護的系統。',
-  author: '李肇原',
-  twitterHandle: '@cat__soc',
   navigation: [
     { href: '/', label: '首頁' },
     { href: '/services', label: '服務' },
+    { href: '/resources', label: '資源' },
     { href: '/about', label: '關於' },
     { href: '/apply', label: '申請合作' },
   ],

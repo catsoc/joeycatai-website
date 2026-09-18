@@ -30,6 +30,12 @@ pnpm-debug.log*
 
 # claude code
 reports/
+output/playwright/
+output/playwright-tmp/
+.worker-test/
+.playwright-cli/
 .claude/
 .spectra/
 openspec/.vector-search.db*
+.wrangler/
+.dev.vars

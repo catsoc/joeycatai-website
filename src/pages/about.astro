@@ -1,81 +1,55 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import SectionIntro from '@/components/SectionIntro.astro';
+import { ABOUT } from '@/data/marketing';
 import { SITE } from '@/site.config';
-
-const method = [
-  ['01', '穿透', '先分清事實、假設、建議與尚未驗證的地方，不讓漂亮說法代替判斷。'],
-  ['02', '共建', '把你的默會知識放進方法裡；不是拿一套通用模板蓋過原本的工作。'],
-  ['03', '驗證', '用有限、可拒絕、可觀察的行動測試，不把所有生活都變成商業漏斗。'],
-  ['04', '移交', '留下正本、操作方式與維護邊界，確認離開我之後你仍能繼續使用。'],
-];
-
-const principles = [
-  ['結論先行', '先回答真正需要決定的事，再補支撐資料。'],
-  ['資料支撐', '把外部來源、你的原始材料與我的整合判斷分開。'],
-  ['反證優先', '主動找會推翻結論的訊號，而不是只蒐集支持自己的例子。'],
-  ['低維護', '能用一頁、一次測試或一套簡單流程解決，就不蓋大型系統。'],
-];
-
-const notDoing = [
-  '不是泛用 Prompt 講師，也不靠工具清單製造進步感',
-  '不是網站代工公司；頁面與文案只在它們服務於決策和驗證時才製作',
-  '不把創作、關係、休息或人生困惑自動改寫成產品與變現方案',
-  '不把只有我看得懂的自動化留給你維護',
-];
 ---
 
 <BaseLayout
   title="關於文科橘貓"
-  description="李肇原以人文視角與 AI 工作系統，協助一人公司穿透問題、共同驗證並接走可維護的方法。"
-  imageAlt="關於文科橘貓與李肇原的工作方法"
+  description="文科橘貓是一個獨立顧問品牌，以人文視角與 AI 工作系統，協助一人公司穿透問題、共同驗證並接走可維護的方法。"
+  imageAlt="文科橘貓獨立顧問品牌與工作方法"
 >
-  <header class="about-hero">
-    <div class="container-base about-hero-grid">
-      <div>
-        <p class="eyebrow">About / 李肇原</p>
-        <h1 class="display-title">文科橘貓，處理人、判斷與工具之間的縫。</h1>
+  <div class="brand-page">
+    <header class="brand-hero subpage-hero">
+      <div class="container-base subpage-hero-grid">
+        <div>
+          <p class="mono-label">ABOUT / INDEPENDENT ADVISORY</p>
+          <h1 class="display-title">一個獨立顧問品牌，專門處理人、判斷與工具之間的縫。</h1>
+        </div>
+        <div class="brand-stamp" aria-label="文科橘貓品牌標記">
+          <span aria-hidden="true">橘</span>
+          <p>JOEY CAT AI<br />WORKING METHOD</p>
+        </div>
       </div>
-      <div class="portrait-mark" aria-label="文科橘貓品牌字樣">
-        <span class="portrait-cat" aria-hidden="true">貓</span>
-        <p class="mono-label">CAT__SOC<br />JOEY CAT AI</p>
-      </div>
-    </div>
-  </header>
+    </header>
 
-  <main>
-    <section class="page-section container-base story-grid">
-      <div class="story-label">
-        <p class="mono-label">WHY THIS WORK</p>
-      </div>
-      <div class="story-copy">
-        <p class="story-lede">
-          我從法律與社會學的訓練出發，習慣追問：一個說法根據什麼成立、忽略了誰、在什麼條件下會失效。
-        </p>
-        <p>
-          後來大量使用 AI 做研究、寫作、會議整理、商業判斷與知識工作，我看見另一個問題：工具可以很快做出東西，但如果判斷沒有被說清楚，速度只會讓混亂更快累積。
-        </p>
-        <p>
-          所以文科橘貓不把自己定位成替人裝更多 AI 的技術商。我比較像共建者：和一人公司一起把問題框窄、找反證、做一次真實驗證，再把有效方法整理成當事人能接走的工作系統。
-        </p>
-        <blockquote>
-          <span class="mono-label">工作信念</span>
-          <p>好的系統不是讓人永遠更忙，而是讓必要的工作更清楚，留下摸魚也不會崩掉的空間。</p>
-        </blockquote>
+    <section class="brand-section">
+      <div class="container-base about-story">
+        <div>
+          <p class="mono-label">WHY THIS WORK</p>
+        </div>
+        <div class="reading-prose">
+          <p class="story-lede">工具可以很快做出東西，但如果判斷沒有被說清楚，速度只會讓混亂更快累積。</p>
+          <p>文科橘貓從法律與社會學的訓練出發，習慣追問：一個說法根據什麼成立、忽略了誰、在什麼條件下會失效。</p>
+          <p>因此這個品牌不把自己定位成替人裝更多 AI 的技術商，而是獨立的共建者：一起把問題框窄、找反證、做一次真實驗證，再把有效方法整理成當事人能接走的工作系統。</p>
+          <blockquote class="brand-quote">
+            <span class="mono-label">工作信念</span>
+            <p>好的系統不是讓人永遠更忙，而是讓必要的工作更清楚，留下摸魚也不會崩掉的空間。</p>
+          </blockquote>
+        </div>
       </div>
     </section>
 
-    <section class="page-section method-section">
+    <section class="brand-section brand-process">
       <div class="container-base">
-        <div class="method-heading">
-          <div>
-            <p class="eyebrow">工作方法</p>
-            <h2 class="section-title">穿透、共建、驗證、移交。</h2>
-          </div>
-          <p class="lede">四個詞不是口號，而是每次合作都要能看見的四段責任。</p>
-        </div>
-
-        <ol class="method-list">
-          {method.map(([number, title, description]) => (
+        <SectionIntro
+          kicker="工作方法"
+          title="穿透、共建、驗證、移交。"
+          body="四個詞不是口號，而是每次合作都要能看見的四段責任。"
+        />
+        <ol class="method-cards">
+          {ABOUT.method.map(([number, title, description]) => (
             <li>
               <span class="step-number">{number}</span>
               <h3>{title}</h3>
@@ -86,287 +60,62 @@ const notDoing = [
       </div>
     </section>
 
-    <section class="page-section container-base">
-      <div class="principles-grid">
-        <div>
-          <p class="eyebrow">工作原則</p>
-          <h2 class="section-title">讓每個判斷都能被檢查。</h2>
-        </div>
-        <div class="principles">
-          {principles.map(([title, description], index) => (
+    <section class="brand-section">
+      <div class="container-base principle-layout">
+        <SectionIntro
+          kicker="工作原則"
+          title="讓每個判斷都能被檢查。"
+          body="來源、整合與未知要分開；這樣更新內容、改流程或停掉一個方向時，才知道自己正在改什麼。"
+        />
+        <div class="principle-grid">
+          {ABOUT.principles.map(([title, description], index) => (
             <article>
               <span class="step-number">P{index + 1}</span>
-              <div><h3>{title}</h3><p>{description}</p></div>
+              <h3>{title}</h3>
+              <p>{description}</p>
             </article>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="page-section boundary-section">
-      <div class="container-base boundary-grid">
-        <div>
-          <p class="eyebrow">工作邊界</p>
-          <h2 class="section-title">有些事，我刻意不做。</h2>
-          <p class="lede boundary-lede">拒絕不適合的工作，不是少服務一點，而是讓留下來的合作可以被驗收。</p>
-        </div>
-        <ul class="cross-list boundary-list">
-          {notDoing.map((item) => <li>{item}</li>)}
+    <section class="brand-section brand-ink-band">
+      <div class="container-base boundary-layout">
+        <SectionIntro
+          kicker="工作邊界"
+          title="有些事，刻意不做。"
+          body="拒絕不適合的工作，不是少服務一點，而是讓留下來的合作可以被驗收。"
+        />
+        <ul class="cross-list">
+          {ABOUT.notDoing.map((item) => <li>{item}</li>)}
         </ul>
       </div>
     </section>
 
-    <section class="page-section container-base">
-      <div class="public-note">
+    <section class="brand-section">
+      <div class="container-base resource-callout">
         <div>
           <p class="mono-label">PUBLIC NOTES</p>
-          <h2 class="section-title">平常的觀察與實驗，多半留在 Threads。</h2>
-          <p>官網負責說清楚合作；社群則保留研究中的問題、AI 使用觀察與一人公司的現場思考。</p>
+          <h2 class="section-title">官網說清楚合作；社群保留研究中的問題。</h2>
+          <p class="lede">觀察、AI 使用經驗與一人公司的現場思考，會在 Threads 持續出現。</p>
         </div>
         <a href={SITE.socials[0].href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          前往 Threads {SITE.socials[0].handle}<span aria-hidden="true">↗</span>
+          前往 Threads {SITE.socials[0].handle} <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
 
-    <section class="page-section container-base">
-      <div class="about-cta">
-        <p class="eyebrow">如果這種工作方式適合你</p>
-        <h2 class="section-title">先看清楚服務邊界，再決定要不要申請。</h2>
+    <section class="brand-section">
+      <div class="container-base closing-cta">
+        <div>
+          <p class="mono-label">NEXT STEP</p>
+          <h2 class="section-title">先看服務邊界，再決定要不要申請。</h2>
+        </div>
         <div class="button-row">
-          <a href="/services" class="btn btn-secondary">查看三種服務</a>
-          <a href="/apply" class="btn btn-primary">閱讀申請條件</a>
+          <a href="/services" class="btn btn-ghost">查看服務範圍</a>
+          <a href="/apply" class="btn btn-primary">閱讀申請方式</a>
         </div>
       </div>
     </section>
-  </main>
+  </div>
 </BaseLayout>
-
-<style>
-  .about-hero {
-    padding-block: clamp(4.5rem, 10vw, 8rem);
-    border-bottom: 2px solid var(--ink);
-    background: var(--paper-raised);
-  }
-
-  .about-hero-grid,
-  .story-grid,
-  .method-heading,
-  .principles-grid,
-  .boundary-grid,
-  .public-note {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .about-hero .display-title {
-    max-width: 15ch;
-  }
-
-  .portrait-mark {
-    width: min(100%, 17rem);
-    justify-self: start;
-    border: 2px solid var(--ink);
-    background: var(--orange-soft);
-    padding: 1.25rem;
-    box-shadow: 8px 8px 0 var(--ink);
-    transform: rotate(1deg);
-  }
-
-  .portrait-cat {
-    display: block;
-    color: var(--orange-strong);
-    font-family: var(--font-display);
-    font-size: 7.5rem;
-    font-weight: 800;
-    line-height: 1;
-  }
-
-  .portrait-mark p {
-    margin: 1rem 0 0;
-  }
-
-  .story-label {
-    padding-top: 0.5rem;
-  }
-
-  .story-copy {
-    max-width: 48rem;
-  }
-
-  .story-copy > p {
-    margin: 0 0 1.25rem;
-    color: var(--ink-soft);
-    font-size: 1.05rem;
-  }
-
-  .story-copy .story-lede {
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 4vw, 2.6rem);
-    font-weight: 700;
-    line-height: 1.45;
-  }
-
-  blockquote {
-    margin: 2.5rem 0 0;
-    border: 0;
-    background: var(--orange-soft);
-    padding: clamp(1.25rem, 4vw, 2.5rem);
-  }
-
-  blockquote p {
-    margin: 0.65rem 0 0;
-    color: var(--ink);
-    font-family: var(--font-display);
-    font-size: clamp(1.4rem, 3.5vw, 2.1rem);
-    font-weight: 700;
-    line-height: 1.45;
-  }
-
-  .method-section {
-    background: var(--green-soft);
-  }
-
-  .method-list {
-    display: grid;
-    margin: 3rem 0 0;
-    padding: 0;
-    border-top: 2px solid var(--ink);
-    list-style: none;
-  }
-
-  .method-list li {
-    border-bottom: 1px solid var(--line-strong);
-    padding-block: 1.4rem;
-  }
-
-  .method-list h3,
-  .method-list p {
-    margin: 0;
-  }
-
-  .method-list h3 {
-    margin-top: 0.35rem;
-    font-family: var(--font-display);
-    font-size: 1.45rem;
-  }
-
-  .method-list p {
-    margin-top: 0.3rem;
-    color: var(--ink-soft);
-  }
-
-  .principles {
-    border-top: 2px solid var(--ink);
-  }
-
-  .principles article {
-    display: grid;
-    grid-template-columns: 3rem 1fr;
-    gap: 0.8rem;
-    border-bottom: 1px solid var(--line);
-    padding-block: 1.15rem;
-  }
-
-  .principles h3,
-  .principles p {
-    margin: 0;
-  }
-
-  .principles h3 {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-  }
-
-  .principles p {
-    margin-top: 0.25rem;
-    color: var(--ink-soft);
-  }
-
-  .boundary-section {
-    background: var(--paper-raised);
-  }
-
-  .boundary-lede {
-    margin-top: 1.4rem;
-  }
-
-  .boundary-list {
-    align-self: start;
-  }
-
-  .public-note {
-    align-items: center;
-    border-top: 2px solid var(--ink);
-    border-bottom: 1px solid var(--line);
-    padding-block: 2rem;
-  }
-
-  .public-note h2 {
-    margin-top: 0.7rem;
-  }
-
-  .public-note p:not(.mono-label) {
-    max-width: 40rem;
-    color: var(--ink-soft);
-  }
-
-  .public-note .btn {
-    justify-self: start;
-  }
-
-  .about-cta {
-    border: 2px solid var(--ink);
-    background: var(--orange-soft);
-    padding: clamp(1.5rem, 5vw, 4rem);
-    box-shadow: 8px 8px 0 var(--ink);
-  }
-
-  .about-cta h2 {
-    max-width: 19ch;
-  }
-
-  @media (min-width: 48rem) {
-    .method-list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .method-list li {
-      padding: 1.5rem;
-      border-right: 1px solid var(--line-strong);
-    }
-
-    .method-list li:nth-child(2n) {
-      border-right: 0;
-    }
-
-    .public-note {
-      grid-template-columns: 1fr auto;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .about-hero-grid {
-      grid-template-columns: minmax(0, 1fr) 17rem;
-      align-items: end;
-      gap: 5rem;
-    }
-
-    .portrait-mark {
-      justify-self: end;
-    }
-
-    .story-grid {
-      grid-template-columns: 9rem minmax(0, 1fr);
-      gap: 4rem;
-    }
-
-    .method-heading,
-    .principles-grid,
-    .boundary-grid {
-      grid-template-columns: minmax(18rem, 0.75fr) minmax(0, 1.25fr);
-      gap: 6rem;
-    }
-  }
-</style>

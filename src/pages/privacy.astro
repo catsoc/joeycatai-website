@@ -19,7 +19,7 @@ import { SITE } from '@/site.config';
     </div>
   </header>
 
-  <main class="page-section">
+  <div class="page-section">
     <article class="content-narrow reading-prose">
       <div class="summary-box">
         <p class="mono-label">白話摘要</p>
@@ -33,14 +33,14 @@ import { SITE } from '@/site.config';
 
       <h2>1. 誰負責這些資料</h2>
       <p>
-        本網站由{SITE.legalName}（品牌：{SITE.name}）負責。對資料處理、查詢、更正或刪除有疑問，可以寄信到
+        本網站由{SITE.name}負責。對資料處理、查詢、更正或刪除有疑問，可以寄信到
         <a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a>。
       </p>
 
       <h2>2. 網站會接觸哪些資料</h2>
       <h3>瀏覽網站</h3>
       <p>
-        網站部署在 Cloudflare Pages，並預計使用 Cloudflare Web Analytics 查看彙總流量與網站效能。Cloudflare 在提供連線、安全與分析服務時，可能依其政策處理 IP 位址、瀏覽器、裝置、請求時間與頁面等技術資料。
+        網站部署在 Cloudflare Workers，並預計使用 Cloudflare Web Analytics 查看彙總流量與網站效能。Cloudflare 在提供連線、安全與分析服務時，可能依其政策處理 IP 位址、瀏覽器、裝置、請求時間與頁面等技術資料。
       </p>
 
       <h3>搜尋表現</h3>
@@ -94,7 +94,7 @@ import { SITE } from '@/site.config';
         若申請流程、分析工具、資料用途或保留方式有實質改變，本頁會更新日期與內容。重大變更不會只靠本頁舊文字推定已取得同意。
       </p>
     </article>
-  </main>
+  </div>
 </BaseLayout>
 
 <style>

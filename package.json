@@ -2,25 +2,40 @@
   "name": "joeycatai-website",
   "type": "module",
   "version": "0.1.0",
+  "engines": {
+    "node": ">=22.19.0"
+  },
   "scripts": {
     "dev": "astro dev",
     "check": "astro check",
     "test:mcp-sync": "node tests/mcp-sync.test.mjs",
+    "test:seo": "node tests/seo.test.mjs",
+    "test:site": "node tests/site.test.mjs",
+    "test:worker": "tsc --target ES2022 --module ES2022 --moduleResolution Bundler --skipLibCheck --outDir .worker-test src/worker.ts worker-configuration.d.ts && node tests/worker.test.mjs",
+    "verify:site": "npm run verify && npm run test:seo && npm run test:site",
     "typecheck": "tsc --noEmit",
     "verify": "npm run check && npm run build",
     "build": "astro build",
+    "dev:worker": "npm run build && wrangler dev --local",
+    "check:worker": "wrangler deploy --dry-run",
+    "deploy:worker:dry": "npm run build && wrangler deploy --dry-run",
+    "deploy:worker": "npm run build && wrangler deploy",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.0",
-    "@astrojs/tailwind": "^6.0.2",
-    "astro": "^5.17.3",
+    "@astrojs/sitemap": "^3.7.4",
+    "astro": "^7.3.2",
     "tailwindcss": "^3.4.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.6",
+    "@axe-core/playwright": "^4.13.0",
     "@types/node": "^20.0.0",
-    "typescript": "^5.9.3"
+    "autoprefixer": "^10.4.21",
+    "playwright": "^1.63.0",
+    "postcss": "^8.5.28",
+    "typescript": "^5.9.3",
+    "wrangler": "^4.135.0"
   }
 }

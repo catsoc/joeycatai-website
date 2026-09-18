@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/brand.css';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import SEO from '@/components/SEO.astro';
@@ -19,7 +20,6 @@ export interface Props {
   pubDate?: Date;
   updatedDate?: Date;
   tags?: string[];
-  author?: string;
   lang?: 'zh-TW' | 'en';
   robots?: string;
   structuredData?: StructuredData | StructuredData[];
@@ -37,13 +37,11 @@ const {
   pubDate,
   updatedDate,
   tags,
-  author,
   lang = 'zh-TW',
   robots,
   structuredData = [],
 } = Astro.props;
 
-const socialUrls = SITE.socials.map((social) => social.href);
 const extraSchemas = Array.isArray(structuredData) ? structuredData : [structuredData];
 
 const schemaGraph = [
@@ -57,22 +55,12 @@ const schemaGraph = [
     publisher: { '@id': `${SITE.url}/#organization` },
   },
   {
-    '@type': 'Person',
-    '@id': `${SITE.url}/#person`,
-    name: SITE.author,
-    alternateName: SITE.name,
-    url: `${SITE.url}/about`,
-    sameAs: socialUrls,
-    jobTitle: '一人公司與 AI 工作系統顧問',
-  },
-  {
     '@type': 'Organization',
     '@id': `${SITE.url}/#organization`,
     name: SITE.name,
     url: SITE.url,
     email: SITE.contact.email,
-    founder: { '@id': `${SITE.url}/#person` },
-    sameAs: socialUrls,
+    sameAs: SITE.socials.map((social) => social.href),
   },
   ...extraSchemas,
 ];
@@ -103,11 +91,10 @@ const schema = {
       pubDate={pubDate}
       updatedDate={updatedDate}
       tags={tags}
-      author={author}
       robots={robots}
       lang={lang}
     />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
     <slot name="head" />
     <script is:inline>
       try {
@@ -115,7 +102,7 @@ const schema = {
         const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle(
           'dark',
-          storedTheme ? storedTheme === 'dark' : prefersDark,
+          storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark),
         );
       } catch {
         document.documentElement.classList.toggle(
@@ -128,7 +115,7 @@ const schema = {
   <body>
     <a class="skip-link" href="#main-content">跳到主要內容</a>
     <Nav />
-    <main id="main-content" class="flex-1">
+    <main id="main-content" class="site-main" tabindex="-1">
       <slot />
     </main>
     <Footer />

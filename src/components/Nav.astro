@@ -9,10 +9,10 @@ const isActive = (href: string) =>
 <header class="site-header">
   <nav class="container-base nav-shell" aria-label="主要導覽">
     <a href="/" class="brand-link" aria-label={`${SITE.name}首頁`}>
-      <span class="brand-mark" aria-hidden="true">貓</span>
+      <span class="brand-mark" aria-hidden="true">橘</span>
       <span>
         <strong>{SITE.name}</strong>
-        <small>方向 → 驗證 → 工作系統</small>
+        <small>INDEPENDENT ADVISORY</small>
       </span>
     </a>
 
@@ -31,7 +31,7 @@ const isActive = (href: string) =>
     </ul>
 
     <div class="nav-actions">
-      <button id="theme-toggle" class="icon-button" type="button" aria-label="切換深色模式">
+      <button id="theme-toggle" class="icon-button" type="button" aria-label="切換深色模式" hidden>
         <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="4"></circle>
           <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
@@ -48,6 +48,7 @@ const isActive = (href: string) =>
         aria-label="開啟導覽選單"
         aria-expanded="false"
         aria-controls="mobile-menu"
+        hidden
       >
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M4 7h16M4 12h16M4 17h16"></path>
@@ -56,7 +57,7 @@ const isActive = (href: string) =>
     </div>
   </nav>
 
-  <div id="mobile-menu" class="mobile-menu" hidden>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="手機導覽">
     <ul class="container-base" role="list">
       {SITE.navigation.map(({ href, label }) => (
         <li>
@@ -66,7 +67,7 @@ const isActive = (href: string) =>
         </li>
       ))}
     </ul>
-  </div>
+  </nav>
 </header>
 
 <script>
@@ -81,6 +82,7 @@ const isActive = (href: string) =>
   }
 
   updateThemeLabel();
+  if (themeButton) themeButton.hidden = false;
 
   themeButton?.addEventListener('click', () => {
     const isDark = root.classList.toggle('dark');
@@ -95,11 +97,49 @@ const isActive = (href: string) =>
   const menuButton = document.getElementById('mobile-menu-button');
   const mobileMenu = document.getElementById('mobile-menu');
 
+  function setMenuOpen(open: boolean) {
+    menuButton?.setAttribute('aria-expanded', String(open));
+    menuButton?.setAttribute('aria-label', open ? '關閉導覽選單' : '開啟導覽選單');
+    if (mobileMenu) mobileMenu.hidden = !open;
+  }
+
+  setMenuOpen(false);
+  if (menuButton) menuButton.hidden = false;
+
   menuButton?.addEventListener('click', () => {
-    const isExpanded = menuButton.getAttribute('aria-expanded') === 'true';
-    menuButton.setAttribute('aria-expanded', String(!isExpanded));
-    menuButton.setAttribute('aria-label', isExpanded ? '開啟導覽選單' : '關閉導覽選單');
-    if (mobileMenu) mobileMenu.hidden = isExpanded;
+    setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+  });
+
+  const header = menuButton?.closest('.site-header');
+  header?.addEventListener('keydown', (event) => {
+    if (event instanceof KeyboardEvent && event.key === 'Escape' && !mobileMenu?.hidden) {
+      event.preventDefault();
+      setMenuOpen(false);
+      menuButton?.focus();
+    }
+  });
+
+  header?.addEventListener('focusout', (event) => {
+    if (event instanceof FocusEvent && !header.contains(event.relatedTarget as Node | null)) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Node && !header?.contains(event.target)) setMenuOpen(false);
+  });
+
+  window.matchMedia('(min-width: 48rem)').addEventListener('change', (event) => {
+    if (event.matches) {
+      const focusWasInMenu = mobileMenu?.contains(document.activeElement);
+      const focusWasOnTrigger = document.activeElement === menuButton;
+      setMenuOpen(false);
+      if (focusWasInMenu || focusWasOnTrigger) {
+        const target = header?.querySelector<HTMLAnchorElement>('.desktop-nav a[aria-current="page"]')
+          ?? header?.querySelector<HTMLAnchorElement>('.brand-link');
+        target?.focus();
+      }
+    }
   });
 </script>
 
@@ -203,6 +243,7 @@ const isActive = (href: string) =>
   .nav-apply.nav-link-active {
     border-color: var(--ink);
     background: var(--orange);
+    color: #17110e;
   }
 
   .nav-actions {
@@ -224,6 +265,10 @@ const isActive = (href: string) =>
     border-color: var(--line);
     background: var(--paper-raised);
     color: var(--ink);
+  }
+
+  .icon-button[hidden] {
+    display: none;
   }
 
   .icon-button svg {

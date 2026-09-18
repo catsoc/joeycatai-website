@@ -1,0 +1,18 @@
+---
+export interface Props {
+  kicker: string;
+  title: string;
+  body?: string;
+  align?: 'left' | 'split';
+}
+
+const { kicker, title, body, align = 'split' } = Astro.props;
+---
+
+<div class:list={['section-intro', { 'section-intro-split': align === 'split' }]}>
+  <div>
+    <p class="eyebrow">{kicker}</p>
+    <h2 class="section-title">{title}</h2>
+  </div>
+  {body && <p class="lede section-intro-body">{body}</p>}
+</div>
