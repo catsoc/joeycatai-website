@@ -21,7 +21,11 @@ const server = createServer(async (req, res) => {
       res.writeHead(403).end();
       return;
     }
-    const file = extname(candidate) ? candidate : resolve(candidate, 'index.html');
+    const file = extname(candidate)
+      ? candidate
+      : pathname === '/'
+        ? resolve(dist, 'index.html')
+        : resolve(dist, `.${pathname}.html`);
     const body = await readFile(file);
     res.writeHead(200, { 'Content-Type': types[extname(file)] || 'application/octet-stream' }).end(body);
   } catch {
@@ -36,8 +40,23 @@ let browser;
 const routes = ['/', '/services', '/resources', '/resources/decision-before-tool', '/about', '/apply', '/privacy'];
 const errors = [];
 let checks = 0;
+
+async function launchBrowser() {
+  if (process.env.PLAYWRIGHT_CHANNEL) {
+    return chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL });
+  }
+
+  try {
+    return await chromium.launch();
+  } catch (error) {
+    const missingBundledBrowser = String(error).includes("Executable doesn't exist");
+    if (process.platform !== 'win32' || !missingBundledBrowser) throw error;
+    return chromium.launch({ channel: 'msedge' });
+  }
+}
+
 try {
-  browser = await chromium.launch({ channel: process.env.PLAYWRIGHT_CHANNEL || undefined });
+  browser = await launchBrowser();
   const context = await browser.newContext();
   const page = await context.newPage();
   page.on('pageerror', error => errors.push(error.message));
@@ -82,6 +101,15 @@ try {
           await page.screenshot({ path: resolve(output, `${route === '/' ? 'home' : 'apply'}-${viewport.width}-${theme}.png`), fullPage: true });
           await page.screenshot({ path: resolve(output, `${route === '/' ? 'home' : 'apply'}-${viewport.width}-${theme}-viewport.png`) });
         }
+        if (viewport.width === 1440 && theme === 'light') {
+          const visualSnapshotNames = new Map([
+            ['/services', 'services-1440.png'],
+            ['/resources', 'resources-1440.png'],
+            ['/resources/decision-before-tool', 'resource-article-1440.png'],
+          ]);
+          const snapshotName = visualSnapshotNames.get(route);
+          if (snapshotName) await page.screenshot({ path: resolve(output, snapshotName), fullPage: true });
+        }
       }
     }
   }
@@ -123,9 +151,11 @@ try {
   assert.equal(await page.locator(':focus').getAttribute('id'), 'mobile-menu-button');
   await page.keyboard.press('Enter');
   await page.setViewportSize({ width: 1440, height: 900 });
+  await page.waitForFunction(() => document.querySelector('#mobile-menu-button')?.getAttribute('aria-expanded') === 'false');
   assert.equal(await menu.getAttribute('aria-expanded'), 'false');
   assert.equal(await page.getByRole('navigation', { name: '主要導覽' }).getByRole('link', { name: '首頁', exact: true }).getAttribute('aria-current'), 'page');
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.waitForFunction(() => document.querySelector('#mobile-menu-button')?.getAttribute('aria-expanded') === 'false');
   assert.equal(await menu.getAttribute('aria-expanded'), 'false');
 
   await page.getByRole('button', { name: '切換淺色模式' }).click();

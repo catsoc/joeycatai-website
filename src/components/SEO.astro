@@ -1,5 +1,6 @@
 ---
-import { SITE } from '@/site.config';
+import { SITE } from '@/commercial/current';
+import { cleanPublicPathname } from '@/lib/public-path';
 
 export interface Props {
   title: string;
@@ -33,7 +34,7 @@ const {
   lang = 'zh-TW',
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, SITE.url);
+const canonicalURL = new URL(cleanPublicPathname(Astro.url.pathname), SITE.url);
 const localeMap: Record<'zh-TW' | 'en', string> = { 'zh-TW': 'zh_TW', en: 'en_US' };
 const ogLocale = localeMap[lang] ?? 'zh_TW';
 

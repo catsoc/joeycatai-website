@@ -2,7 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { buildArticleSchema } from '@/lib/seo';
-import { SITE } from '@/site.config';
+import { RESOURCE_DETAIL, SITE } from '@/commercial/current';
 
 export async function getStaticPaths() {
   const entries = await getCollection('resources', ({ data }) => !data.draft);
@@ -48,7 +48,7 @@ const articleSchema = buildArticleSchema({
           <p class="lede">{entry.data.description}</p>
         </div>
         <div class="article-meta">
-          <span>公開內容</span>
+          <span>{RESOURCE_DETAIL.publicLabel}</span>
           {entry.data.tags.map((tag) => <span>{tag}</span>)}
         </div>
       </div>
@@ -62,11 +62,11 @@ const articleSchema = buildArticleSchema({
 
     <section class="brand-section brand-process">
       <div class="container-base article-next">
-        <p class="mono-label">KEEP READING</p>
-        <h2 class="section-title">如果這個問題也在你的工作裡出現，可以從合作範圍開始看。</h2>
+        <p class="mono-label">{RESOURCE_DETAIL.closing.kicker}</p>
+        <h2 class="section-title">{RESOURCE_DETAIL.closing.title}</h2>
         <div class="button-row">
-          <a href="/services" class="btn btn-secondary">查看服務範圍</a>
-          <a href="/apply" class="btn btn-primary">申請合作</a>
+          <a href={RESOURCE_DETAIL.closing.services.href} class="btn btn-secondary">{RESOURCE_DETAIL.closing.services.label}</a>
+          <a href={RESOURCE_DETAIL.closing.application.href} class="btn btn-primary">{RESOURCE_DETAIL.closing.application.label}</a>
         </div>
       </div>
     </section>

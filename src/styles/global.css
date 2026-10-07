@@ -1,6 +1,95 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  tab-size: 4;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+
+ol,
+ul,
+menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+button,
+input,
+optgroup,
+select,
+textarea {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+select {
+  text-transform: none;
+}
+
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+  appearance: button;
+  border: 0;
+  background: transparent;
+}
+
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+table {
+  border-color: inherit;
+  border-collapse: collapse;
+  text-indent: 0;
+}
+
+summary {
+  display: list-item;
+}
+
+[hidden] {
+  display: none !important;
+}
 
 :root {
   color-scheme: light;
@@ -8,11 +97,11 @@
   --paper-raised: #fffdfa;
   --ink: #18211c;
   --ink-soft: #4f5d55;
-  --ink-faint: #748078;
+  --ink-faint: #59675e;
   --line: #cbd3cd;
   --line-strong: #8e9c93;
   --orange: #e56220;
-  --orange-strong: #b83f0f;
+  --orange-strong: #a43408;
   --orange-soft: #ffe0cc;
   --green-soft: #dfe8e2;
   --focus: #117a65;
@@ -29,7 +118,7 @@ html.dark {
   --paper-raised: #1a231e;
   --ink: #f1f2ec;
   --ink-soft: #bdc8c0;
-  --ink-faint: #8e9b92;
+  --ink-faint: #a4b0a7;
   --line: #36443b;
   --line-strong: #64756a;
   --orange: #ff874d;
@@ -43,6 +132,7 @@ html.dark {
 html {
   background: var(--paper);
   scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
 }
 
 body {
@@ -57,6 +147,16 @@ body {
   line-height: 1.7;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
+  overflow-wrap: anywhere;
+}
+
+#main-content:focus {
+  outline: none;
+}
+
+#main-content:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: -3px;
 }
 
 ::selection {
@@ -100,6 +200,7 @@ summary:focus-visible {
 }
 
 .content-narrow {
+  --container-width: 48rem;
   width: min(100% - 2rem, 48rem);
   margin-inline: auto;
 }

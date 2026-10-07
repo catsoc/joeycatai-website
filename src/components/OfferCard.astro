@@ -1,36 +1,44 @@
 ---
-import type { Offer } from '@/data/marketing';
+import type { Offer } from '@/commercial/current';
 
 export interface Props {
   offer: Offer;
+  labels: {
+    featuredLabel: string;
+    fitLabel: string;
+    deliverablesLabel: string;
+    boundaryLabel: string;
+    detailsBaseHref: string;
+    detailsLabel: string;
+  };
   featured?: boolean;
   compact?: boolean;
 }
 
-const { offer, featured = false, compact = false } = Astro.props;
+const { offer, labels, featured = false, compact = false } = Astro.props;
 ---
 
 <article class:list={['offer-card', { 'offer-card-featured': featured, 'offer-card-compact': compact }]} id={offer.id}>
   <div class="offer-card-top">
     <p class="mono-label">{offer.label}</p>
-    {featured && <span class="offer-flag">主入口</span>}
+    {featured && <span class="offer-flag">{labels.featuredLabel}</span>}
   </div>
   <h3>{offer.title}</h3>
   <p class="offer-summary">{offer.summary}</p>
   {!compact && (
     <>
       <div class="offer-detail">
-        <p class="mono-label">適合誰</p>
+        <p class="mono-label">{labels.fitLabel}</p>
         <p>{offer.fit}</p>
       </div>
       <div class="offer-detail">
-        <p class="mono-label">會留下什麼</p>
+        <p class="mono-label">{labels.deliverablesLabel}</p>
         <ul class="plain-list">
           {offer.deliverables.map((item) => <li>{item}</li>)}
         </ul>
       </div>
-      <p class="offer-boundary"><strong>邊界：</strong>{offer.boundary}</p>
+      <p class="offer-boundary"><strong>{labels.boundaryLabel}</strong>{offer.boundary}</p>
     </>
   )}
-  <a href={`/services#${offer.id}`} class="text-link">查看完整範圍 <span aria-hidden="true">↗</span></a>
+  <a href={`${labels.detailsBaseHref}#${offer.id}`} class="text-link">{labels.detailsLabel} <span aria-hidden="true">↗</span></a>
 </article>

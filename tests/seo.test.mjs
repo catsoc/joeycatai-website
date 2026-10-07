@@ -5,12 +5,12 @@ import { resolve } from 'node:path';
 const dist = resolve('dist');
 const publicPages = [
   'index.html',
-  'services/index.html',
-  'resources/index.html',
-  'resources/decision-before-tool/index.html',
-  'about/index.html',
-  'apply/index.html',
-  'privacy/index.html',
+  'services.html',
+  'resources.html',
+  'resources/decision-before-tool.html',
+  'about.html',
+  'apply.html',
+  'privacy.html',
 ];
 const forbiddenIdentity = ['李肇原', '"@type":"Person"', '"founder"', 'legalName'];
 
@@ -20,23 +20,59 @@ for (const file of publicPages) {
   assert.equal((html.match(/<link rel="canonical"/g) ?? []).length, 1, `${file}: exactly one canonical`);
   assert.equal((html.match(/<meta name="description"/g) ?? []).length, 1, `${file}: exactly one description`);
   assert.ok(html.includes('https://www.joeycatai.com'), `${file}: canonical host`);
+  const remoteSubresources = [
+    ...html.matchAll(/<(?:script|img|source)\b[^>]+(?:src|srcset)=["'](https?:\/\/[^"']+)["']/gi),
+    ...html.matchAll(/<link\b(?=[^>]*rel=["'](?:stylesheet|icon|preload|modulepreload)["'])[^>]+href=["'](https?:\/\/[^"']+)["']/gi),
+  ].map((match) => match[1]);
+  assert.deepEqual(remoteSubresources, [], `${file}: no unlisted remote subresources`);
+  assert.equal(/<(?:a|script|img|source|link)\b[^>]+(?:href|src)=["']\s*(?:javascript|vbscript|data:text\/html):/i.test(html), false, `${file}: no executable URL scheme`);
+  const executableScripts = [...html.matchAll(/<script\b([^>]*)>/gi)]
+    .map((match) => match[1])
+    .filter((attributes) => !/type=["']application\/ld\+json["']/i.test(attributes));
+  assert.equal(executableScripts.every((attributes) => /\bsrc=["'][^"']+["']/i.test(attributes)), true, `${file}: executable scripts are external`);
+  assert.equal(/<style\b/i.test(html), false, `${file}: styles are external`);
   for (const term of forbiddenIdentity) assert.equal(html.includes(term), false, `${file}: forbidden identity ${term}`);
 
   const schemas = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((match) => JSON.parse(match[1]));
   assert.ok(schemas.length > 0, `${file}: JSON-LD exists`);
   assert.equal(schemas.some((schema) => schema['@graph']?.some((item) => item['@type'] === 'Organization' && item.name === '文科橘貓')), true, `${file}: brand organization schema`);
+  assert.equal(schemas.some((schema) => JSON.stringify(schema).includes('"@type":"Review"')), false, `${file}: no fabricated Review schema`);
+  assert.equal(schemas.some((schema) => JSON.stringify(schema).includes('"@type":"AggregateRating"')), false, `${file}: no fabricated rating schema`);
   if (file.startsWith('resources/decision-before-tool')) {
     assert.equal(schemas.some((schema) => schema['@graph']?.some((item) => item['@type'] === 'Article')), true, `${file}: article schema`);
   }
 }
 
+const migratedContent = new Map([
+  ['index.html', ['別讓更多工具，替你逃避真正要做的決定。', '查看完整範圍']],
+  ['services.html', ['先決定要處理的問題，再決定合作大小。']],
+  ['about.html', ['一個獨立顧問品牌，專門處理人、判斷與工具之間的縫。']],
+  ['apply.html', ['不用先搶時段。先讓問題、材料與邊界對得上。']],
+  ['resources.html', ['把研究中的問題，整理成可以回來查的工作紙。']],
+  ['resources/decision-before-tool.html', ['如果這個問題也在你的工作裡出現，可以從合作範圍開始看。']],
+  ['privacy.html', ['網站部署在 Cloudflare Pages。', '本站目前未載入 Cloudflare Web Analytics']],
+  ['404.html', ['這個網址的頁面不存在，或已經移動。']],
+]);
+for (const [file, expectedStrings] of migratedContent) {
+  const html = await readFile(resolve(dist, file), 'utf8');
+  for (const value of expectedStrings) {
+    assert.ok(html.includes(value), `${file}: active content pack output ${value}`);
+  }
+}
+
+const privacy = await readFile(resolve(dist, 'privacy.html'), 'utf8');
+assert.equal(privacy.includes('網站部署在 Cloudflare Workers'), false, 'privacy deployment wording is current');
+
 const sitemap = await readFile(resolve(dist, 'sitemap-0.xml'), 'utf8');
 assert.ok(sitemap.includes('https://www.joeycatai.com/resources/decision-before-tool'));
 assert.equal(sitemap.includes('/contact'), false);
 
-const resourceIndex = await readFile(resolve(dist, 'resources/index.html'), 'utf8');
+const resourceIndex = await readFile(resolve(dist, 'resources.html'), 'utf8');
 assert.ok(resourceIndex.includes('在找工具以前，先把要決定的事寫成一句話'));
 assert.equal(resourceIndex.includes('草稿：如何判斷一個流程值得自動化'), false);
+assert.equal(resourceIndex.includes('src/content/resources/'), false);
+assert.equal(resourceIndex.includes('frontmatter'), false);
+assert.ok(resourceIndex.includes('每篇內容都保留日期、範圍與可追查的依據'));
 
 const rss = await readFile(resolve(dist, 'resources/rss.xml'), 'utf8');
 assert.ok(rss.includes('<rss'));
@@ -45,4 +81,29 @@ assert.equal(rss.includes('草稿：如何判斷一個流程值得自動化'), f
 const assetsIgnore = await readFile(resolve(dist, '.assetsignore'), 'utf8');
 assert.ok(assetsIgnore.includes('_headers') && assetsIgnore.includes('_redirects'));
 
-console.log(`PASS: ${publicPages.length} public pages have brand-only identity, canonical, metadata, and JSON-LD; sitemap/RSS/draft filters passed.`);
+const redirects = await readFile(resolve(dist, '_redirects'), 'utf8');
+const redirectRules = redirects
+  .split(/\r?\n/)
+  .map((line) => line.trim().replace(/\s+/g, ' '))
+  .filter(Boolean);
+const expectedLegacyRedirects = [
+  '/contact /apply 301',
+  '/contact/ /apply 301',
+  '/contact.html /apply 301',
+  '/projects /about 301',
+  '/projects/ /about 301',
+  '/projects/joeycatai-website / 301',
+  '/projects/joeycatai-website/ / 301',
+  '/blog /resources 301',
+  '/blog/ /resources 301',
+  '/tags /resources 301',
+  '/tags/ /resources 301',
+  '/rss.xml /resources/rss.xml 301',
+];
+for (const rule of expectedLegacyRedirects) {
+  assert.ok(redirectRules.includes(rule), `_redirects missing: ${rule}`);
+}
+
+await assert.rejects(readFile(resolve(dist, 'contact.html')), { code: 'ENOENT' });
+
+console.log(`PASS: ${publicPages.length} public pages have brand-only identity, canonical, metadata, and JSON-LD; sitemap/RSS/draft/legacy redirect checks passed.`);

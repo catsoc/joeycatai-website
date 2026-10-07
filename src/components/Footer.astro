@@ -1,40 +1,39 @@
 ---
-import { SITE } from '@/site.config';
+import { SITE } from '@/commercial/current';
+import { KERNEL_UI_LABELS } from '@/foundation/ui-labels';
 
 const year = new Date().getFullYear();
-const threads = SITE.socials[0];
+const primarySocial = SITE.socials.at(0);
 ---
 
 <footer class="site-footer">
   <div class="container-base footer-grid">
     <div class="footer-intro">
-      <p class="mono-label">{SITE.name} / Joey Cat AI</p>
-      <p>把一人公司的方向、服務與工作方式，做成你能接得走的系統。</p>
+      <p class="mono-label">{SITE.name} / {SITE.brand.englishName}</p>
+      <p>{SITE.footer.intro}</p>
     </div>
 
-    <nav aria-label="頁尾導覽">
-      <p class="footer-heading">網站</p>
+    <nav aria-label={KERNEL_UI_LABELS.footerNavigation}>
+      <p class="footer-heading">{SITE.footer.navigationHeading}</p>
       <ul role="list">
-        <li><a href="/services">服務</a></li>
-        <li><a href="/resources">資源</a></li>
-        <li><a href="/about">關於</a></li>
-        <li><a href="/apply">申請合作</a></li>
-        <li><a href="/privacy">隱私權</a></li>
+        {SITE.footer.navigation.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
       </ul>
     </nav>
 
     <div>
-      <p class="footer-heading">聯絡</p>
+      <p class="footer-heading">{SITE.footer.contactHeading}</p>
       <ul role="list">
         <li><a href={`mailto:${SITE.contact.email}`}>{SITE.contact.email}</a></li>
-        <li><a href={threads.href} target="_blank" rel="noopener noreferrer">Threads {threads.handle}</a></li>
+        {primarySocial && (
+          <li><a href={primarySocial.href} target="_blank" rel="noopener noreferrer">{primarySocial.label} {primarySocial.handle}</a></li>
+        )}
       </ul>
     </div>
   </div>
 
   <div class="container-base footer-bottom">
     <p>&copy; {year} {SITE.name}</p>
-    <p class="mono-label">direction / evidence / handoff</p>
+    <p class="mono-label">{SITE.footer.signature}</p>
   </div>
 </footer>
 

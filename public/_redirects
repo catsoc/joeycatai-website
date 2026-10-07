@@ -1,1 +1,12 @@
 /contact  /apply  301
+/contact/  /apply  301
+/contact.html  /apply  301
+/projects  /about  301
+/projects/  /about  301
+/projects/joeycatai-website  /  301
+/projects/joeycatai-website/  /  301
+/blog  /resources  301
+/blog/  /resources  301
+/tags  /resources  301
+/tags/  /resources  301
+/rss.xml  /resources/rss.xml  301

@@ -1,22 +1,21 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import { NOT_FOUND } from '@/commercial/current';
 ---
 
-<BaseLayout title="404｜找不到頁面" description="這個頁面不存在或已經移動。" robots="noindex,nofollow">
+<BaseLayout title={NOT_FOUND.meta.title} description={NOT_FOUND.meta.description} robots="noindex,nofollow">
   <section class="not-found">
     <div class="container-base not-found-grid">
       <div class="error-mark" aria-hidden="true">
-        <span>4</span><span class="cat-zero">貓</span><span>4</span>
+        <span>4</span><span class="cat-zero">{NOT_FOUND.markMiddle}</span><span>4</span>
       </div>
       <div>
-        <p class="eyebrow">路徑沒有通過驗證</p>
-        <h1 class="section-title">這頁不存在，或已從正式網站收起。</h1>
-        <p class="lede">
-          舊的文章、案例與標籤佔位頁已下線。現在可以回到首頁，或直接查看服務與申請條件。
-        </p>
+        <p class="eyebrow">{NOT_FOUND.eyebrow}</p>
+        <h1 class="section-title">{NOT_FOUND.title}</h1>
+        <p class="lede">{NOT_FOUND.body}</p>
         <div class="button-row">
-          <a href="/" class="btn btn-primary">回首頁</a>
-          <a href="/services" class="btn btn-secondary">看服務</a>
+          <a href={NOT_FOUND.primaryCta.href} class="btn btn-primary">{NOT_FOUND.primaryCta.label}</a>
+          <a href={NOT_FOUND.secondaryCta.href} class="btn btn-secondary">{NOT_FOUND.secondaryCta.label}</a>
         </div>
       </div>
     </div>

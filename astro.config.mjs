@@ -1,11 +1,11 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import tailwindcss from 'tailwindcss';
 import autoprefixer from 'autoprefixer';
 
 export default defineConfig({
   site: 'https://www.joeycatai.com',
   trailingSlash: 'never',
+  build: { format: 'file', inlineStylesheets: 'never' },
   compressHTML: true,
   integrations: [
     sitemap({
@@ -17,7 +17,7 @@ export default defineConfig({
   ],
   vite: {
     css: {
-      postcss: { plugins: [tailwindcss(), autoprefixer()] },
+      postcss: { plugins: [autoprefixer()] },
     },
   },
   output: 'static',

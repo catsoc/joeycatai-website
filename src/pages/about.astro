@@ -1,25 +1,27 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
-import { ABOUT } from '@/data/marketing';
-import { SITE } from '@/site.config';
+import { ABOUT, SITE } from '@/commercial/current';
+
+const [stampLineOne, stampLineTwo] = ABOUT.hero.stamp.split('\n');
+const primarySocial = SITE.socials.at(0);
 ---
 
 <BaseLayout
-  title="關於文科橘貓"
-  description="文科橘貓是一個獨立顧問品牌，以人文視角與 AI 工作系統，協助一人公司穿透問題、共同驗證並接走可維護的方法。"
-  imageAlt="文科橘貓獨立顧問品牌與工作方法"
+  title={ABOUT.meta.title}
+  description={ABOUT.meta.description}
+  imageAlt={ABOUT.meta.imageAlt}
 >
   <div class="brand-page">
     <header class="brand-hero subpage-hero">
       <div class="container-base subpage-hero-grid">
         <div>
-          <p class="mono-label">ABOUT / INDEPENDENT ADVISORY</p>
-          <h1 class="display-title">一個獨立顧問品牌，專門處理人、判斷與工具之間的縫。</h1>
+          <p class="mono-label">{ABOUT.hero.kicker}</p>
+          <h1 class="display-title">{ABOUT.hero.title}</h1>
         </div>
-        <div class="brand-stamp" aria-label="文科橘貓品牌標記">
-          <span aria-hidden="true">橘</span>
-          <p>JOEY CAT AI<br />WORKING METHOD</p>
+        <div class="brand-stamp" aria-label={ABOUT.hero.stampAriaLabel}>
+          <span aria-hidden="true">{SITE.brand.mark}</span>
+          <p>{stampLineOne}<br />{stampLineTwo}</p>
         </div>
       </div>
     </header>
@@ -27,15 +29,14 @@ import { SITE } from '@/site.config';
     <section class="brand-section">
       <div class="container-base about-story">
         <div>
-          <p class="mono-label">WHY THIS WORK</p>
+          <p class="mono-label">{ABOUT.story.kicker}</p>
         </div>
         <div class="reading-prose">
-          <p class="story-lede">工具可以很快做出東西，但如果判斷沒有被說清楚，速度只會讓混亂更快累積。</p>
-          <p>文科橘貓從法律與社會學的訓練出發，習慣追問：一個說法根據什麼成立、忽略了誰、在什麼條件下會失效。</p>
-          <p>因此這個品牌不把自己定位成替人裝更多 AI 的技術商，而是獨立的共建者：一起把問題框窄、找反證、做一次真實驗證，再把有效方法整理成當事人能接走的工作系統。</p>
+          <p class="story-lede">{ABOUT.story.lede}</p>
+          {ABOUT.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
           <blockquote class="brand-quote">
-            <span class="mono-label">工作信念</span>
-            <p>好的系統不是讓人永遠更忙，而是讓必要的工作更清楚，留下摸魚也不會崩掉的空間。</p>
+            <span class="mono-label">{ABOUT.story.quoteLabel}</span>
+            <p>{ABOUT.story.quote}</p>
           </blockquote>
         </div>
       </div>
@@ -44,9 +45,9 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-process">
       <div class="container-base">
         <SectionIntro
-          kicker="工作方法"
-          title="穿透、共建、驗證、移交。"
-          body="四個詞不是口號，而是每次合作都要能看見的四段責任。"
+          kicker={ABOUT.methodIntro.kicker}
+          title={ABOUT.methodIntro.title}
+          body={ABOUT.methodIntro.body}
         />
         <ol class="method-cards">
           {ABOUT.method.map(([number, title, description]) => (
@@ -63,9 +64,9 @@ import { SITE } from '@/site.config';
     <section class="brand-section">
       <div class="container-base principle-layout">
         <SectionIntro
-          kicker="工作原則"
-          title="讓每個判斷都能被檢查。"
-          body="來源、整合與未知要分開；這樣更新內容、改流程或停掉一個方向時，才知道自己正在改什麼。"
+          kicker={ABOUT.principlesIntro.kicker}
+          title={ABOUT.principlesIntro.title}
+          body={ABOUT.principlesIntro.body}
         />
         <div class="principle-grid">
           {ABOUT.principles.map(([title, description], index) => (
@@ -82,9 +83,9 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-ink-band">
       <div class="container-base boundary-layout">
         <SectionIntro
-          kicker="工作邊界"
-          title="有些事，刻意不做。"
-          body="拒絕不適合的工作，不是少服務一點，而是讓留下來的合作可以被驗收。"
+          kicker={ABOUT.boundaryIntro.kicker}
+          title={ABOUT.boundaryIntro.title}
+          body={ABOUT.boundaryIntro.body}
         />
         <ul class="cross-list">
           {ABOUT.notDoing.map((item) => <li>{item}</li>)}
@@ -92,28 +93,30 @@ import { SITE } from '@/site.config';
       </div>
     </section>
 
-    <section class="brand-section">
-      <div class="container-base resource-callout">
-        <div>
-          <p class="mono-label">PUBLIC NOTES</p>
-          <h2 class="section-title">官網說清楚合作；社群保留研究中的問題。</h2>
-          <p class="lede">觀察、AI 使用經驗與一人公司的現場思考，會在 Threads 持續出現。</p>
+    {primarySocial && (
+      <section class="brand-section">
+        <div class="container-base resource-callout">
+          <div>
+            <p class="mono-label">{ABOUT.socialCta.kicker}</p>
+            <h2 class="section-title">{ABOUT.socialCta.title}</h2>
+            <p class="lede">{ABOUT.socialCta.body}</p>
+          </div>
+          <a href={primarySocial.href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            {ABOUT.socialCta.labelPrefix}{primarySocial.handle} <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <a href={SITE.socials[0].href} target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
-          前往 Threads {SITE.socials[0].handle} <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
+      </section>
+    )}
 
     <section class="brand-section">
       <div class="container-base closing-cta">
         <div>
-          <p class="mono-label">NEXT STEP</p>
-          <h2 class="section-title">先看服務邊界，再決定要不要申請。</h2>
+          <p class="mono-label">{ABOUT.closing.kicker}</p>
+          <h2 class="section-title">{ABOUT.closing.title}</h2>
         </div>
         <div class="button-row">
-          <a href="/services" class="btn btn-ghost">查看服務範圍</a>
-          <a href="/apply" class="btn btn-primary">閱讀申請方式</a>
+          <a href={ABOUT.closing.services.href} class="btn btn-ghost">{ABOUT.closing.services.label}</a>
+          <a href={ABOUT.closing.application.href} class="btn btn-primary">{ABOUT.closing.application.label}</a>
         </div>
       </div>
     </section>

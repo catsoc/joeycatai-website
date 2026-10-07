@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { SITE } from '@/site.config';
+import { RESOURCES, SITE } from '@/commercial/current';
 
 function escapeXml(value: string): string {
   return value.replace(/[<>&'\"]/g, (character) => ({
@@ -21,6 +21,6 @@ export async function GET() {
       return `<item><title>${escapeXml(entry.data.title)}</title><description>${escapeXml(entry.data.description)}</description><link>${url}</link><guid>${url}</guid><pubDate>${entry.data.pubDate.toUTCString()}</pubDate></item>`;
     })
     .join('');
-  const xml = `<?xml version="1.0" encoding="UTF-8" ?><rss version="2.0"><channel><title>${escapeXml(SITE.name)}｜公開資源</title><link>${SITE.url}/resources</link><description>${escapeXml(SITE.description)}</description>${items}</channel></rss>`;
+  const xml = `<?xml version="1.0" encoding="UTF-8" ?><rss version="2.0"><channel><title>${escapeXml(SITE.name)}｜${escapeXml(RESOURCES.rssTitle)}</title><link>${SITE.url}/resources</link><description>${escapeXml(SITE.description)}</description>${items}</channel></rss>`;
   return new Response(xml, { headers: { 'Content-Type': 'application/rss+xml; charset=utf-8' } });
 }

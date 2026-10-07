@@ -5,42 +5,46 @@ context: |
 
   目前網站的主要用途：
   - 放自我介紹
-  - 放技術文章
-  - 放專案作品
-  - 提供聯絡方式
+  - 說明六週共建、一人公司決策校準、AI 工作流建置與移交
+  - 讓訪客判斷服務範圍與是否適合合作
+  - 透過外部 Google Forms 提出申請，Email 為備援
 
   目前技術：
-  - Astro 5
-  - Tailwind CSS
-  - MDX
-  - Cloudflare Pages
+  - Astro 7 靜態輸出
+  - 明確 CSS reset、品牌樣式與 autoprefixer（不依賴 Tailwind）
+  - Cloudflare Worker Static Assets；既有 Cloudflare Pages 保留為 route removal fallback
 
   內容來源：
-  - 文章：`src/content/blog/`
-  - 專案：`src/content/projects/`
-  - 網站基本資料：`src/site.config.ts`
+  - active content pack selector：`src/commercial/current.ts`
+  - 品牌、導覽、聯絡、服務與跨頁商業文案：`src/content-packs/*.ts`
+  - 公開長文：`src/content/resources/*.md`
+  - 頁面組合：`src/pages/**/*.astro`
 
   重要頁面：
   - `/`
   - `/about`
   - `/services`
-  - `/blog`
-  - `/blog/<slug>`
-  - `/projects`
-  - `/projects/<slug>`
-  - `/tags`
-  - `/contact`
-  - `/rss.xml`
+  - `/resources`
+  - `/resources/<slug>`
+  - `/resources/rss.xml`
   - `/llms.txt`
+  - `/apply`
+  - `/privacy`
+  - `/contact` 永久轉到 `/apply`
+  - 舊 `/projects/joeycatai-website` 永久轉到 `/`
+  - `404.html` 不索引
 
   驗收指令：
-  - `npm run verify`
+  - `npm run verify:release`
 
   工作原則：
   - 內容以繁體中文為主
-  - 文章 draft 不上線
-  - 專案列表採精選優先
+  - 不把未驗證服務成果、案例或推薦加入文案
+  - 舊 Blog、Projects、Tags 只保留精確 redirect；不恢復舊列表與案例聲稱
+  - draft resource 不進路由、列表、RSS、llms.txt 或 sitemap
+  - 本機驗證、正式部署、真實使用資料分別記錄
   - 大多數頁面共用同一套 layout 與 SEO
+  - 正式 route 變更前先上傳 version preview；Pages custom domain 保留為回退來源
 
 rules:
   proposal:

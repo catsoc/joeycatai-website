@@ -4,7 +4,8 @@ import '../styles/brand.css';
 import Nav from '@/components/Nav.astro';
 import Footer from '@/components/Footer.astro';
 import SEO from '@/components/SEO.astro';
-import { SITE } from '@/site.config';
+import { SITE } from '@/commercial/current';
+import { KERNEL_UI_LABELS } from '@/foundation/ui-labels';
 
 type StructuredData = Record<string, unknown>;
 
@@ -96,24 +97,10 @@ const schema = {
     />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
     <slot name="head" />
-    <script is:inline>
-      try {
-        const storedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.classList.toggle(
-          'dark',
-          storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark),
-        );
-      } catch {
-        document.documentElement.classList.toggle(
-          'dark',
-          window.matchMedia('(prefers-color-scheme: dark)').matches,
-        );
-      }
-    </script>
+    <script is:inline src="/scripts/theme-init.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">跳到主要內容</a>
+    <a class="skip-link" href="#main-content">{KERNEL_UI_LABELS.skipToMain}</a>
     <Nav />
     <main id="main-content" class="site-main" tabindex="-1">
       <slot />

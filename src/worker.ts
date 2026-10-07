@@ -1,16 +1,24 @@
 const CANONICAL_HOST = 'www.joeycatai.com';
-const LEGACY_ROUTES = new Map([['/contact', '/apply']]);
+const LEGACY_ROUTES = new Map([
+  ['/contact', '/apply'],
+  ['/contact.html', '/apply'],
+  ['/projects', '/about'],
+  ['/projects/joeycatai-website', '/'],
+  ['/blog', '/resources'],
+  ['/tags', '/resources'],
+  ['/rss.xml', '/resources/rss.xml'],
+]);
 
 const SECURITY_HEADERS: Record<string, string> = {
   'Content-Security-Policy': [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com",
-    "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: https:",
+    "script-src 'self'",
+    "style-src 'self'",
+    "img-src 'self' data:",
     "font-src 'self' data:",
-    "connect-src 'self' https://cloudflareinsights.com https://*.cloudflareinsights.com",
+    "connect-src 'self'",
     "base-uri 'self'",
-    "form-action 'self' https://forms.gle https://docs.google.com",
+    "form-action 'self'",
     "frame-ancestors 'none'",
     "object-src 'none'",
     'upgrade-insecure-requests',
@@ -41,7 +49,7 @@ function addResponseHeaders(response: Response, requestUrl: URL): Response {
   Object.entries(SECURITY_HEADERS).forEach(([name, value]) => headers.set(name, value));
 
   if (requestUrl.hostname === CANONICAL_HOST) {
-    headers.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
+    headers.set('Strict-Transport-Security', 'max-age=86400');
   }
 
   if (requestUrl.hostname.endsWith('.workers.dev') || response.status >= 400) {

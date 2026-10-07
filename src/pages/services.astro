@@ -1,37 +1,26 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
-import { FAQ, OFFERS } from '@/data/marketing';
-import { SITE } from '@/site.config';
+import { FAQ, OFFERS, SERVICES, SITE } from '@/commercial/current';
 
 const flagship = OFFERS[0];
-const serviceMetrics = [
-  ['6 週', '固定合作期'],
-  ['4 × 75', '分鐘線上會談'],
-  ['最多 3', '次非同步檢查'],
-  ['1 + 1 + 1', '決策、驗證、工作流'],
-];
-const flagshipPath = [
-  ['01 / FRAME', '框定決策', '從材料中選出一個值得處理、也能在合作期內驗證的題目。'],
-  ['02 / PIERCE', '穿透假設', '把支持、反證、限制與未知拆開，避免用更漂亮的敘事掩蓋問題。'],
-  ['03 / TEST', '真實驗證', '把最小行動帶到外部，留下回應與判讀，而不是只在腦中推演。'],
-  ['04 / HANDOFF', '移交流程', '由你重跑一次，確認文件、模板與維護邊界真的接得走。'],
-];
+const serviceMetrics = SERVICES.metrics;
+const flagshipPath = SERVICES.flagshipPath;
 ---
 
 <BaseLayout
-  title="服務範圍與合作方式"
-  description="文科橘貓提供固定範圍的獨立顧問合作：從方向到工作系統、單點決策校準，以及 AI 工作流建置與移交。"
-  imageAlt="文科橘貓獨立顧問的服務範圍與合作方式"
+  title={SERVICES.meta.title}
+  description={SERVICES.meta.description}
+  imageAlt={SERVICES.meta.imageAlt}
 >
   <div class="brand-page">
     <header class="brand-hero subpage-hero">
       <div class="container-base subpage-hero-grid">
         <div>
-          <p class="mono-label">SERVICES / FIXED SCOPE</p>
-          <h1 class="display-title">先決定要處理的問題，再決定合作大小。</h1>
+          <p class="mono-label">{SERVICES.hero.kicker}</p>
+          <h1 class="display-title">{SERVICES.hero.title}</h1>
         </div>
-        <p class="lede">我不賣一個模糊的「陪跑」。每一項服務都有明確入口、交付、限制與移交條件。</p>
+        <p class="lede">{SERVICES.hero.body}</p>
       </div>
     </header>
 
@@ -52,15 +41,15 @@ const flagshipPath = [
         </div>
         <div class="service-feature-grid">
           <div>
-            <p class="mono-label">合作後要能看見</p>
+            <p class="mono-label">{SERVICES.flagshipLabels.deliverables}</p>
             <ul class="check-list">
               {flagship.deliverables.map((item) => <li>{item}</li>)}
             </ul>
           </div>
           <aside class="service-boundary">
-            <p class="mono-label">邊界先說</p>
+            <p class="mono-label">{SERVICES.flagshipLabels.boundary}</p>
             <p>{flagship.boundary}</p>
-            <a href="/apply" class="text-link">閱讀申請條件 <span aria-hidden="true">↗</span></a>
+            <a href={SERVICES.flagshipLabels.applyHref} class="text-link">{SERVICES.flagshipLabels.apply} <span aria-hidden="true">↗</span></a>
           </aside>
         </div>
       </div>
@@ -69,9 +58,9 @@ const flagshipPath = [
     <section class="brand-section">
       <div class="container-base">
         <SectionIntro
-          kicker="六週工作路徑"
-          title="每一段都要留下可檢查的變化。"
-          body="這不是把時間填滿，而是用固定節點讓決策逐步收斂，並在離開合作後仍能繼續使用。"
+          kicker={SERVICES.pathIntro.kicker}
+          title={SERVICES.pathIntro.title}
+          body={SERVICES.pathIntro.body}
         />
         <ol class="service-path">
           {flagshipPath.map(([label, title, description]) => (
@@ -88,9 +77,9 @@ const flagshipPath = [
     <section class="brand-section brand-process">
       <div class="container-base">
         <SectionIntro
-          kicker="如果不需要六週"
-          title="問題夠窄，就用更小的合作。"
-          body="不需要為了看起來完整而購買更大的方案；範圍清楚，反而更適合從一個決策或一項流程開始。"
+          kicker={SERVICES.alternativesIntro.kicker}
+          title={SERVICES.alternativesIntro.title}
+          body={SERVICES.alternativesIntro.body}
         />
         <div class="service-catalog">
           {OFFERS.slice(1).map((offer) => (
@@ -99,11 +88,11 @@ const flagshipPath = [
               <h3>{offer.title}</h3>
               <p class="service-card-summary">{offer.summary}</p>
               <div class="service-card-detail">
-                <p><strong>適合：</strong>{offer.fit}</p>
-                <p><strong>留下：</strong>{offer.deliverables.join('、')}</p>
-                <p><strong>不包含：</strong>{offer.boundary}</p>
+                <p><strong>{SERVICES.alternativesIntro.fitLabel}</strong>{offer.fit}</p>
+                <p><strong>{SERVICES.alternativesIntro.deliverablesLabel}</strong>{offer.deliverables.join('、')}</p>
+                <p><strong>{SERVICES.alternativesIntro.boundaryLabel}</strong>{offer.boundary}</p>
               </div>
-              <a href="/apply" class="text-link">從這個問題開始 <span aria-hidden="true">↗</span></a>
+              <a href={SERVICES.alternativesIntro.applyHref} class="text-link">{SERVICES.alternativesIntro.applyLabel} <span aria-hidden="true">↗</span></a>
             </article>
           ))}
         </div>
@@ -113,14 +102,12 @@ const flagshipPath = [
     <section class="brand-section">
       <div class="container-base service-boundaries-grid">
         <SectionIntro
-          kicker="共同責任"
-          title="你帶著材料與行動進來。"
-          body="我負責框定、提問、拆解、整理與移交；你仍是自己業務與專業判斷的主人。"
+          kicker={SERVICES.responsibility.kicker}
+          title={SERVICES.responsibility.title}
+          body={SERVICES.responsibility.body}
         />
         <ul class="check-list">
-          <li>願意提供足以判斷問題的真實材料，而不是只談抽象願景。</li>
-          <li>願意接受反證，並在合作期間完成一次可觀察的外部行動。</li>
-          <li>願意重跑流程，讓交付不是只存在於顧問的文件或帳號裡。</li>
+          {SERVICES.responsibility.items.map((item) => <li>{item}</li>)}
         </ul>
       </div>
     </section>
@@ -128,9 +115,9 @@ const flagshipPath = [
     <section class="brand-section brand-ink-band">
       <div class="container-base faq-layout">
         <SectionIntro
-          kicker="FAQ"
-          title="申請前，先把常見誤會拆掉。"
-          body="如果你的問題不在這裡，也可以直接在申請中說明；不確定要選哪一項沒關係。"
+          kicker={SERVICES.faqIntro.kicker}
+          title={SERVICES.faqIntro.title}
+          body={SERVICES.faqIntro.body}
         />
         <div class="faq-list">
           {FAQ.map(([question, answer]) => (
@@ -146,11 +133,11 @@ const flagshipPath = [
     <section class="brand-section">
       <div class="container-base closing-cta">
         <div>
-          <p class="mono-label">APPLICATION / {SITE.application.completionTime}</p>
-          <h2 class="section-title">先讓我看你的問題與材料，再決定哪個範圍合理。</h2>
-          <p>適合者先收到固定範圍與一次報價；確認後才安排時間。</p>
+          <p class="mono-label">{SERVICES.closing.kicker}{SITE.application.completionTime}</p>
+          <h2 class="section-title">{SERVICES.closing.title}</h2>
+          <p>{SERVICES.closing.body}</p>
         </div>
-        <a href="/apply" class="btn btn-primary">閱讀申請方式 <span aria-hidden="true">↗</span></a>
+        <a href={SERVICES.closing.href} class="btn btn-primary">{SERVICES.closing.label} <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </div>

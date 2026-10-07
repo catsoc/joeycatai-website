@@ -2,14 +2,13 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
 import OfferCard from '@/components/OfferCard.astro';
-import { HOME, OFFERS } from '@/data/marketing';
-import { SITE } from '@/site.config';
+import { HOME, OFFERS, SITE } from '@/commercial/current';
 ---
 
 <BaseLayout
   title={HOME.hero.title}
   description={SITE.description}
-  imageAlt="文科橘貓獨立顧問品牌：把值得驗證的決定做成能自己維護的工作系統"
+  imageAlt={HOME.meta.imageAlt}
 >
   <div class="brand-page">
     <header class="brand-hero brand-hero-home">
@@ -20,18 +19,18 @@ import { SITE } from '@/site.config';
           <p class="hero-emphasis">{HOME.hero.emphasis}</p>
           <p class="lede">{HOME.hero.description}</p>
           <div class="button-row">
-            <a href="/apply" class="btn btn-primary">先說你的問題 <span aria-hidden="true">↗</span></a>
-            <a href="/services" class="btn btn-ghost">看合作範圍</a>
+            <a href={HOME.hero.primaryCta.href} class="btn btn-primary">{HOME.hero.primaryCta.label} <span aria-hidden="true">↗</span></a>
+            <a href={HOME.hero.secondaryCta.href} class="btn btn-ghost">{HOME.hero.secondaryCta.label}</a>
           </div>
-          <p class="hero-footnote">不保證結果；先約定可觀察的決策、驗證與移交。</p>
+          <p class="hero-footnote">{HOME.hero.footnote}</p>
         </div>
 
-        <aside class="decision-sheet" aria-label="合作決策工作紙">
+        <aside class="decision-sheet" aria-label={HOME.decisionSheet.ariaLabel}>
           <div class="sheet-topline">
-            <span>WORKING SHEET / 01</span>
-            <span class="sheet-status">OPEN / FIXED SCOPE</span>
+            <span>{HOME.decisionSheet.topline}</span>
+            <span class="sheet-status">{HOME.decisionSheet.status}</span>
           </div>
-          <p class="sheet-question">現在真正需要被決定的是？</p>
+          <p class="sheet-question">{HOME.decisionSheet.question}</p>
           <ol class="sheet-steps">
             {HOME.process.map(([number, title, description]) => (
               <li>
@@ -44,8 +43,8 @@ import { SITE } from '@/site.config';
             ))}
           </ol>
           <div class="sheet-footer">
-            <span class="mono-label">OUTPUT</span>
-            <strong>你能自己重跑的下一步</strong>
+            <span class="mono-label">{HOME.decisionSheet.outputLabel}</span>
+            <strong>{HOME.decisionSheet.output}</strong>
           </div>
         </aside>
       </div>
@@ -54,9 +53,9 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-section-tight">
       <div class="container-base">
         <SectionIntro
-          kicker="先處理卡點，不先買工具"
-          title="很多「想做更多」的背後，其實是三個判斷沒有接起來。"
-          body="方向沒有經過驗證，服務就很難說清楚；服務沒有進入日常流程，再多 AI 也只會變成零散實驗。"
+          kicker={HOME.frictionIntro.kicker}
+          title={HOME.frictionIntro.title}
+          body={HOME.frictionIntro.body}
         />
         <div class="friction-rows">
           {HOME.friction.map(([title, description], index) => (
@@ -73,14 +72,14 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-offers" id="services">
       <div class="container-base">
         <SectionIntro
-          kicker="合作入口"
-          title="先選問題大小，再選合作方式。"
-          body="主入口是一段固定範圍的共建；如果問題已經夠窄，也可以從單點決策或單一流程開始。"
+          kicker={HOME.offersIntro.kicker}
+          title={HOME.offersIntro.title}
+          body={HOME.offersIntro.body}
         />
         <div class="offer-layout">
-          <OfferCard offer={OFFERS[0]} featured />
+          <OfferCard offer={OFFERS[0]} labels={HOME.offerCard} featured />
           <div class="offer-rail">
-            {OFFERS.slice(1).map((offer) => <OfferCard offer={offer} compact />)}
+            {OFFERS.slice(1).map((offer) => <OfferCard offer={offer} labels={HOME.offerCard} compact />)}
           </div>
         </div>
       </div>
@@ -89,9 +88,9 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-ink-band">
       <div class="container-base proof-layout">
         <div>
-          <p class="mono-label">EVIDENCE, NOT TESTIMONIALS</p>
-          <h2 class="section-title">現在能誠實證明的，是這套工作方式。</h2>
-          <p class="lede">不把尚未驗證的案例、營收或客戶反應寫成品牌神話。先把能檢查的工作留下來。</p>
+          <p class="mono-label">{HOME.evidenceIntro.kicker}</p>
+          <h2 class="section-title">{HOME.evidenceIntro.title}</h2>
+          <p class="lede">{HOME.evidenceIntro.body}</p>
         </div>
         <div class="evidence-rows">
           {HOME.proof.map(([title, description], index) => (
@@ -110,9 +109,9 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-process">
       <div class="container-base process-layout">
         <SectionIntro
-          kicker="合作方法"
-          title="穿透、共建、驗證，再移交。"
-          body="顧問的價值不在讓你依賴下一次會談，而在讓你離開會談後仍能繼續判斷與操作。"
+          kicker={HOME.processIntro.kicker}
+          title={HOME.processIntro.title}
+          body={HOME.processIntro.body}
         />
         <ol class="process-list">
           {HOME.process.map(([number, title, description]) => (
@@ -131,19 +130,19 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-fit">
       <div class="container-base fit-layout">
         <SectionIntro
-          kicker="適配與邊界"
-          title="這不是所有人的商業陪跑。"
-          body="合作前先確認期待是否對得上，才不會把固定範圍用在彼此都不適合的事情上。"
+          kicker={HOME.fitIntro.kicker}
+          title={HOME.fitIntro.title}
+          body={HOME.fitIntro.body}
         />
         <div class="fit-columns-brand">
           <div>
-            <p class="mono-label">比較適合</p>
+            <p class="mono-label">{HOME.fitIntro.goodLabel}</p>
             <ul class="check-list">
               {HOME.fit.good.map((item) => <li>{item}</li>)}
             </ul>
           </div>
           <div>
-            <p class="mono-label">目前不適合</p>
+            <p class="mono-label">{HOME.fitIntro.poorLabel}</p>
             <ul class="cross-list">
               {HOME.fit.poor.map((item) => <li>{item}</li>)}
             </ul>
@@ -155,22 +154,22 @@ import { SITE } from '@/site.config';
     <section class="brand-section brand-resources">
       <div class="container-base resource-callout">
         <div>
-          <p class="mono-label">PUBLIC NOTES / MAINTAINABLE CONTENT</p>
-          <h2 class="section-title">觀察、方法與實驗，會整理成可搜尋的公開資源。</h2>
-          <p class="lede">官網負責說清楚合作與邊界；資源區則持續累積研究中的問題、判斷與工作方法。</p>
+          <p class="mono-label">{HOME.resourcesCta.kicker}</p>
+          <h2 class="section-title">{HOME.resourcesCta.title}</h2>
+          <p class="lede">{HOME.resourcesCta.body}</p>
         </div>
-        <a href="/resources" class="btn btn-secondary">進入資源庫 <span aria-hidden="true">↗</span></a>
+        <a href={HOME.resourcesCta.href} class="btn btn-secondary">{HOME.resourcesCta.label} <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section class="brand-section brand-closing">
       <div class="container-base closing-cta">
-        <p class="mono-label">NEXT DECISION</p>
-        <h2 class="section-title">你不用先想完整間公司。先選一個值得驗證的決定。</h2>
-        <p>申請表約 5–8 分鐘。我會先看問題、材料與限制，再判斷是否適合固定範圍的合作。</p>
+        <p class="mono-label">{HOME.closing.kicker}</p>
+        <h2 class="section-title">{HOME.closing.title}</h2>
+        <p>{HOME.closing.body}</p>
         <div class="button-row">
-          <a href="/apply" class="btn btn-primary">閱讀申請方式</a>
-          <a href="/about" class="btn btn-ghost">了解工作方法</a>
+          <a href={HOME.closing.primaryCta.href} class="btn btn-primary">{HOME.closing.primaryCta.label}</a>
+          <a href={HOME.closing.secondaryCta.href} class="btn btn-ghost">{HOME.closing.secondaryCta.label}</a>
         </div>
       </div>
     </section>

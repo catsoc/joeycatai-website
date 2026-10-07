@@ -1,6 +1,6 @@
 # 文科橘貓官方網站
 
-這是一個完整獨立顧問品牌的官方網站：首頁負責說清楚問題與合作入口，服務頁負責固定範圍與邊界，資源區負責持續累積可搜尋的公開內容。網站使用 Astro 產生靜態資產，再由 Cloudflare Worker 統一處理 canonical redirect、legacy route、安全標頭與資產回應。
+這是一個可替換商業內容、但固定技術核心的官方網站基底。現有獨立顧問內容是第一個 content pack；網站使用 Astro 產生靜態資產，由 Cloudflare Pages 提供正式站，Worker 保留為獨立 preview。
 
 正式網址固定為 `https://www.joeycatai.com`。
 
@@ -10,24 +10,32 @@
 
 ```sh
 npm install
-npm run verify
-npm run test:site
+npm run verify:stop
 ```
+
+`verify:stop` 先執行 `verify:release` 的 Astro、SEO／redirect、Worker、56 組瀏覽器矩陣與 Wrangler dry-run，再執行 TypeScript、content pack、模組、Stop hook、回退紀錄與 Spectra spec 檢查。這是可離線重跑的 repo gate，不拿尚未部署的程式去探測舊正式站。Claude Code 的 project Stop hook 設定已解除忽略，下一次經明確授權的 commit 必須連同 adapter 一起納入；adapter 只在本 repo 根目錄以固定 npm CLI、無 shell 執行同一個 gate。其他代理與人工維護者直接執行此指令。
+
+正式發布後另執行 `npm run verify:deployed`，一次驗證 Worker preview、Pages production 與目前 `dist/` 對 deployment record 的 SHA-256；本機 Stop 通過不能代替這個線上 gate。
 
 Worker 設定與 bundle 驗證：
 
 ```sh
 npm run check:worker
 npm run deploy:worker:dry
+npm run test:worker-preview
+npm run verify:deployed
 ```
 
-`wrangler deploy --dry-run` 只會讀取 `dist/` 並檢查 bundle，不會建立正式 deployment。正式部署前仍需確認正式網域、DNS、Search Console 與表單設定；本次改版不代替使用者執行正式部署。
+`wrangler deploy --dry-run` 只會讀取 `dist/` 並檢查 Worker preview bundle，不會建立 Pages production deployment。正式部署、DNS 與 Search Console 是三種不同狀態，必須分別驗證。
 
 完整瀏覽器回歸會檢查桌機／手機、明暗模式、鍵盤、axe、無 JavaScript、blocked storage、內部連結、metadata、sitemap 與失效頁；畫面與結果存於 `output/playwright/`。
 
 ## 架構與更新方式
 
-- `src/data/marketing.ts`：首頁、服務、品牌方法與申請流程的可重用文案資料。
+- `src/commercial/current.ts`：唯一 active content pack selector；換方向只改這個入口。
+- `src/content-packs/`：品牌、方案、證據、FAQ、CTA 與頁面文案；選配模組預設關閉。
+- `src/foundation/commercial-content.ts`：content pack、公開聲稱與模組 registry 的 fail-closed 契約。
+- `src/foundation/ui-labels.ts`：不隨商業方向變動的導覽與可及性介面文字；公開頁面不得直接散落文案。
 - `src/components/SectionIntro.astro`、`OfferCard.astro`：共用 section 與服務卡片。
 - `src/content.config.ts`：資源文章的 schema 與 glob loader。
 - `src/content/resources/*.md`：公開內容正本；新增文章只需新增 Markdown。
@@ -35,7 +43,7 @@ npm run deploy:worker:dry
 - `src/pages/resources/`：列表、文章頁與 RSS，共用同一個 content collection。
 - `src/lib/seo.ts`：文章 JSON-LD 建構器；文章由品牌 Organization 發佈，不建立個人 Person schema。
 - `src/styles/brand.css`：品牌 token、版面節奏、conversion surface 與文章閱讀樣式。
-- `src/worker.ts` + `wrangler.jsonc`：Cloudflare Worker 入口與靜態資產設定。
+- `wrangler.jsonc`：Cloudflare Pages production 設定；`wrangler.worker.jsonc` 與 `src/worker.ts`：獨立 Worker preview。
 - `public/.assetsignore`：避免 Pages 遺留的 `_headers`／`_redirects` 被當成公開資產上傳；Worker 會接管這些責任。
 
 日後上內容的最小 frontmatter：
@@ -66,12 +74,12 @@ draft: false
 - `/about`：品牌方法、原則與工作邊界。
 - `/apply`：適配流程與外部 Google Form 入口。
 - `/privacy`：隱私說明。
-- `/contact`：由 Worker 301/308 導向 `/apply` 的 legacy route。
+- `/contact`、`/contact.html`：由 Pages／Worker 單次永久導向 `/apply` 的 legacy routes；不產生 contact HTML。
 - `/robots.txt`、`/sitemap-index.xml`：搜尋爬蟲入口。
 
 ## 申請表
 
-Google Form URL 集中在 `src/site.config.ts`，也可以使用環境變數覆寫：
+Google Form URL 集中在 active content pack，也可以使用環境變數覆寫：
 
 ```text
 PUBLIC_APPLICATION_FORM_URL=https://forms.gle/...
@@ -84,22 +92,32 @@ PUBLIC_APPLICATION_FORM_URL=https://forms.gle/...
 - `SITE.name` 是公開品牌身份；不再輸出本名、個人 author、founder 或 Person schema。
 - 每頁只保留一個 canonical、description 與 JSON-LD graph；資源文章額外使用 Article schema。
 - Worker 對正式網域統一到 HTTPS／www，對 `/contact` 保留 legacy redirect，對 `/_astro/*` 設長期 immutable cache。
-- Worker 與 `public/_headers` 都設定 CSP、HSTS、Referrer-Policy、Permissions-Policy、X-Content-Type-Options 與 frame 防護。
+- Worker 與 `public/_headers` 都設定不含 `unsafe-inline` 的 CSP、短期 HSTS、Referrer-Policy、Permissions-Policy、X-Content-Type-Options 與 frame 防護；主題與導覽腳本、Astro CSS 都是同源外部資產。
 - `workers.dev` preview 與錯誤回應會加 `X-Robots-Tag: noindex, nofollow`，避免測試網址進索引。
 - 沒有 GA4、廣告像素、自訂轉換資料庫或行銷 Cookie；分析與正式索引仍需到 Cloudflare／Google 帳號端另行確認。
 
-## Cloudflare Worker
+完整邊界與換方向步驟見 [`docs/architecture/commercial-foundation.md`](docs/architecture/commercial-foundation.md)；正式發布與回退見 [`docs/operations/rollback.md`](docs/operations/rollback.md)。
 
-Wrangler 設定使用 `wrangler.jsonc`，資產目錄為 `dist/`，binding 為 `ASSETS`，並使用靜態 SSG 的 custom 404。登入帳號後可執行：
+## Cloudflare 發布
+
+`wrangler.jsonc` 是 Pages production 設定，`wrangler.worker.jsonc` 是 Worker preview 設定。登入帳號後先建立 preview，不要直接覆蓋正式站：
 
 ```sh
 npx wrangler whoami
-npm run deploy:worker:dry
+npm run verify:stop
+npm run evidence:dist
 npm run deploy:worker
 ```
 
-`npm run deploy:worker` 會建置後部署；除非明確要上線，請使用 dry-run。正式部署、DNS 切換與 Search Console 提交不在本次本機改版的授權範圍內。
+Worker 與 Pages preview 的路由、404、canonical 與安全標頭通過後，才把 `dist/` Direct Upload 到 `joeycatai-website` Pages production；發布前後都更新 deployment record：
+
+```sh
+npx wrangler pages deploy dist --project-name joeycatai-website --branch main
+npm run verify:deployed
+```
+
+目前 `www` 的 Cloudflare Pages custom domain 是正式來源。失敗時依 `ops/deployments/production.json` 的 `previousVerifiedDeploymentId` 回退；不要先刪除 Pages custom domain 或 CNAME。apex zone 不在目前連線帳號時只記錄 blocked，不嘗試猜測 DNS。
 
 ## Git
 
-這次改版完成後會建立一個 scoped commit；不會 push，也不會把 `projects/yuanhong-tea` 或其他未相關的 Spectra 變更混入。
+commit／push 必須另有明確要求；任何版本控制操作都不得把 `projects/yuanhong-tea` 或其他未相關的 Spectra change 混入。

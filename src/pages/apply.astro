@@ -1,34 +1,31 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
-import { APPLICATION, OFFERS } from '@/data/marketing';
-import { SITE } from '@/site.config';
+import { APPLICATION, OFFERS, SITE } from '@/commercial/current';
 
 const application = SITE.application;
-const fallbackSubject = encodeURIComponent('文科橘貓｜申請表開放通知');
-const fallbackBody = encodeURIComponent(
-  '你好，我想知道一人公司服務的申請表何時開放。\n\n請不要在這封信附上敏感個人資料。',
-);
+const fallbackSubject = encodeURIComponent(APPLICATION.fallbackEmail.subject);
+const fallbackBody = encodeURIComponent(APPLICATION.fallbackEmail.body);
 const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&body=${fallbackBody}`;
 ---
 
 <BaseLayout
-  title="申請合作"
-  description="申請文科橘貓的固定範圍獨立顧問合作。先說明問題、材料與限制，再判斷最合理的合作入口。"
-  imageAlt="文科橘貓獨立顧問合作申請流程"
+  title={APPLICATION.meta.title}
+  description={APPLICATION.meta.description}
+  imageAlt={APPLICATION.meta.imageAlt}
 >
   <div class="brand-page">
     <header class="brand-hero subpage-hero">
       <div class="container-base subpage-hero-grid">
         <div>
-          <p class="mono-label">APPLICATION / FIT BEFORE BOOKING</p>
-          <h1 class="display-title">不用先搶時段。先讓問題、材料與邊界對得上。</h1>
+          <p class="mono-label">{APPLICATION.hero.kicker}</p>
+          <h1 class="display-title">{APPLICATION.hero.title}</h1>
         </div>
         <div>
-          <p class="lede">申請表不是自由洽詢箱，而是用來判斷問題是否適合目前服務，以及哪個範圍最小、最合理。</p>
+          <p class="lede">{APPLICATION.hero.body}</p>
           <p class="status-line">
             <span class:list={['status-dot', { open: application.isOpen }]} aria-hidden="true"></span>
-            {application.isOpen ? '目前開放申請' : '正式申請表尚未開放'}
+            {application.isOpen ? APPLICATION.hero.openStatus : APPLICATION.hero.closedStatus}
           </p>
         </div>
       </div>
@@ -37,9 +34,9 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
     <section class="brand-section">
       <div class="container-base">
         <SectionIntro
-          kicker="申請流程"
-          title="申請不是預約；通過後才談時間。"
-          body={`填寫約 ${application.completionTime}；我會在 ${application.reviewTime}回覆是否適合，以及建議的合作範圍。`}
+          kicker={APPLICATION.processIntro.kicker}
+          title={APPLICATION.processIntro.title}
+          body={`${APPLICATION.processIntro.bodyBeforeCompletion}${application.completionTime}${APPLICATION.processIntro.bodyBetweenTimes}${application.reviewTime}${APPLICATION.processIntro.bodyAfterReview}`}
         />
         <ol class="application-path">
           {APPLICATION.steps.map(([number, title, description]) => (
@@ -56,9 +53,9 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
     <section class="brand-section brand-offers">
       <div class="container-base form-preview-layout">
         <SectionIntro
-          kicker="表單會問什麼"
-          title="只收判斷適配真正需要的資料。"
-          body="不用寫長篇自傳，也不用先把商業模式想完。具體、誠實、有材料就足夠。"
+          kicker={APPLICATION.fieldsIntro.kicker}
+          title={APPLICATION.fieldsIntro.title}
+          body={APPLICATION.fieldsIntro.body}
         />
         <ol class="field-list-brand">
           {APPLICATION.fields.map((field, index) => (
@@ -71,9 +68,9 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
     <section class="brand-section">
       <div class="container-base">
         <SectionIntro
-          kicker="選哪一項都可以"
-          title="不確定沒關係，但問題要具體。"
-          body="如果還不能判斷合作大小，可以在申請中描述問題；我會先回覆最小合理範圍。"
+          kicker={APPLICATION.choicesIntro.kicker}
+          title={APPLICATION.choicesIntro.title}
+          body={APPLICATION.choicesIntro.body}
         />
         <div class="application-choices">
           {OFFERS.map((offer, index) => (
@@ -90,54 +87,51 @@ const fallbackMailto = `mailto:${SITE.contact.email}?subject=${fallbackSubject}&
     <section class="brand-section brand-process">
       <div class="container-base readiness-layout">
         <SectionIntro
-          kicker="填寫前自查"
-          title="有這些條件，申請比較有用。"
-          body="合作需要雙方都有可工作的材料與時間，不把模糊期待包裝成保證。"
+          kicker={APPLICATION.readiness.kicker}
+          title={APPLICATION.readiness.title}
+          body={APPLICATION.readiness.body}
         />
         <ul class="check-list">
-          <li>能用一兩句話說出現在卡住的問題，而不只是「想變更好」。</li>
-          <li>手上有一些真實材料：服務紀錄、對話、筆記、內容、流程或回應。</li>
-          <li>願意讓原本的想法被反證，也願意做一次可觀察的行動。</li>
-          <li>能在合作期間投入會談、準備材料與實際重跑流程的時間。</li>
+          {APPLICATION.readiness.items.map((item) => <li>{item}</li>)}
         </ul>
       </div>
     </section>
 
     <section class="brand-section">
       <div class="container-base sensitive-warning-brand">
-        <p class="mono-label">DO NOT SUBMIT</p>
-        <h2>請不要提供敏感個人資料。</h2>
-        <p>申請階段不需要健康／醫療、諮商、家庭私密內容、身分證件、銀行帳戶、信用卡或密碼。若材料含有第三人資料，請先去識別化，只保留判斷這次合作必要的部分。</p>
-        <a href="/privacy" class="text-link">閱讀完整隱私說明 <span aria-hidden="true">↗</span></a>
+        <p class="mono-label">{APPLICATION.sensitiveWarning.kicker}</p>
+        <h2>{APPLICATION.sensitiveWarning.title}</h2>
+        <p>{APPLICATION.sensitiveWarning.body}</p>
+        <a href={APPLICATION.sensitiveWarning.href} class="text-link">{APPLICATION.sensitiveWarning.privacyLabel} <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
     <section class="brand-section">
       <div class="container-base apply-action-layout">
         <div>
-          <p class="mono-label">NEXT STEP</p>
-          <h2 class="section-title">{application.isOpen ? '準備好了，就前往申請表。' : '申請表目前未開放。'}</h2>
+          <p class="mono-label">{APPLICATION.action.kicker}</p>
+          <h2 class="section-title">{application.isOpen ? APPLICATION.action.openTitle : APPLICATION.action.closedTitle}</h2>
           <p class="lede">
             {application.isOpen
-              ? `填寫時間${application.completionTime}。送出後，我會在 ${application.reviewTime}以 Email 回覆。`
-              : '你可以先閱讀服務內容，或用 Email 詢問下一次開放時間。'}
+              ? `${APPLICATION.action.openBodyBeforeCompletion}${application.completionTime}${APPLICATION.action.openBodyBeforeReview}${application.reviewTime}${APPLICATION.action.openBodyAfterReview}`
+              : APPLICATION.action.closedBody}
           </p>
         </div>
         <div class="action-card-brand">
           {application.isOpen && application.formUrl ? (
             <>
-              <p class="mono-label">EXTERNAL GOOGLE FORM</p>
+              <p class="mono-label">{APPLICATION.action.externalLabel}</p>
               <a href={application.formUrl} target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                開始填申請表 <span aria-hidden="true">↗</span>
+                {APPLICATION.action.submitLabel} <span aria-hidden="true">↗</span>
               </a>
-              <p>連結會在新分頁開啟 Google Forms。送出前仍可返回查看服務與隱私說明。</p>
+              <p>{APPLICATION.action.externalNote}</p>
             </>
           ) : (
             <>
-              <p class="mono-label">目前未開放</p>
-              <p class="closed-title">申請表準備中</p>
-              <p>若只想知道何時開放，可以寄一封不含敏感資料的短訊息。</p>
-              <a href={fallbackMailto} class="btn btn-secondary">詢問開放時間</a>
+              <p class="mono-label">{APPLICATION.action.closedLabel}</p>
+              <p class="closed-title">{APPLICATION.action.closedCardTitle}</p>
+              <p>{APPLICATION.action.closedCardBody}</p>
+              <a href={fallbackMailto} class="btn btn-secondary">{APPLICATION.action.emailLabel}</a>
             </>
           )}
         </div>

@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "environment": "production",
+  "publicUrl": "https://www.joeycatai.com",
+  "sourceRevision": "48530a1-dirty",
+  "distManifestSha256": "b08407056c9feeb680a1c4e451f6c50ca61e5204b119856314cec6595de86849",
+  "workerPreviewUrl": "https://joeycatai-website.yuanlee0529.workers.dev",
+  "workerPreviewVersionId": "78b6cf12-36b1-4db7-9672-3e0cb4cd9e2b",
+  "workerPreviewAcceptanceCommand": "npm run test:worker-preview",
+  "previewDeploymentId": "8363e4d1-9c3f-4260-851d-cfffebb03260",
+  "currentDeploymentId": "9ab47607-5f79-419b-b310-759413c9bee6",
+  "previousVerifiedDeploymentId": "7378f8fb-1573-4f9e-b717-2cdd25cb95c4",
+  "verifiedAt": "2026-10-07T18:58:30+08:00",
+  "acceptanceCommand": "npm run verify:deployed",
+  "externalState": {
+    "apexDns": "blocked: zone unavailable in the connected Cloudflare account",
+    "searchConsoleProperty": "verified owner; sitemap successful; homepage indexed",
+    "fieldCoreWebVitals": "insufficient data: Search Console reports insufficient 90-day usage for mobile and desktop",
+    "searchConsole404Validation": "awaiting explicit submission confirmation",
+    "rollbackDrill": "not performed; distinct verified target and immutable dist evidence recorded"
+  }
+}

@@ -33,8 +33,10 @@ reports/
 output/playwright/
 output/playwright-tmp/
 .worker-test/
+.foundation-test/
 .playwright-cli/
-.claude/
+.claude/*
+!.claude/settings.json
 .spectra/
 openspec/.vector-search.db*
 .wrangler/

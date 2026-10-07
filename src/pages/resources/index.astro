@@ -2,6 +2,8 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import SectionIntro from '@/components/SectionIntro.astro';
+import { RESOURCES } from '@/commercial/current';
+import { KERNEL_UI_LABELS } from '@/foundation/ui-labels';
 
 const entries = (await getCollection('resources', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
@@ -9,27 +11,27 @@ const entries = (await getCollection('resources', ({ data }) => !data.draft)).so
 ---
 
 <BaseLayout
-  title="資源與公開筆記"
-  description="文科橘貓整理關於一人公司決策、AI 工作流與可維護工作方法的公開筆記。"
-  imageAlt="文科橘貓資源與公開筆記"
+  title={RESOURCES.meta.title}
+  description={RESOURCES.meta.description}
+  imageAlt={RESOURCES.meta.imageAlt}
 >
   <div class="brand-page resource-index-page">
     <header class="brand-hero subpage-hero">
       <div class="container-base subpage-hero-grid">
         <div>
-          <p class="mono-label">RESOURCES / PUBLIC NOTES</p>
-          <h1 class="display-title">把研究中的問題，整理成可以回來查的工作紙。</h1>
+          <p class="mono-label">{RESOURCES.hero.kicker}</p>
+          <h1 class="display-title">{RESOURCES.hero.title}</h1>
         </div>
-        <p class="lede">這裡放方法、觀察與實驗紀錄。每篇內容都標示日期與範圍，不把尚未驗證的想法寫成結論。</p>
+        <p class="lede">{RESOURCES.hero.body}</p>
       </div>
     </header>
 
     <section class="brand-section">
       <div class="container-base">
         <SectionIntro
-          kicker="公開內容"
-          title="先讀一篇，再決定要不要繼續。"
-          body="資源區會持續更新；文章的 frontmatter、列表、文章頁、RSS 與 SEO 都由同一個內容 schema 驅動。"
+          kicker={RESOURCES.intro.kicker}
+          title={RESOURCES.intro.title}
+          body={RESOURCES.intro.body}
         />
         <div class="resource-grid">
           {entries.map((entry) => (
@@ -40,24 +42,24 @@ const entries = (await getCollection('resources', ({ data }) => !data.draft)).so
               </div>
               <h2><a href={`/resources/${entry.id}`}>{entry.data.title}</a></h2>
               <p>{entry.data.description}</p>
-              <ul class="resource-tags" aria-label="文章標籤">
+              <ul class="resource-tags" aria-label={KERNEL_UI_LABELS.resourceTags}>
                 {entry.data.tags.map((tag) => <li>{tag}</li>)}
               </ul>
-              <a href={`/resources/${entry.id}`} class="text-link">閱讀工作紙 <span aria-hidden="true">↗</span></a>
+              <a href={`/resources/${entry.id}`} class="text-link">{RESOURCES.readLabel} <span aria-hidden="true">↗</span></a>
             </article>
           ))}
         </div>
-        <p class="resource-index-note">{entries.length} 篇公開內容 · <a href="/resources/rss.xml">訂閱 RSS</a></p>
+        <p class="resource-index-note">{entries.length} {RESOURCES.countLabel} · <a href="/resources/rss.xml">{RESOURCES.rssLabel}</a></p>
       </div>
     </section>
 
     <section class="brand-section brand-process">
       <div class="container-base resource-maintenance">
         <div>
-          <p class="mono-label">CONTENT SYSTEM</p>
-          <h2 class="section-title">新增內容不需要複製頁面。</h2>
+          <p class="mono-label">{RESOURCES.maintenance.kicker}</p>
+          <h2 class="section-title">{RESOURCES.maintenance.title}</h2>
         </div>
-        <p class="lede">只要在 <code>src/content/resources/</code> 新增 Markdown，填上標題、摘要、日期、標籤與草稿狀態，列表、文章路由、結構化資料、sitemap 與 RSS 會沿用同一套模板。</p>
+        <p class="lede">{RESOURCES.maintenance.body}</p>
       </div>
     </section>
   </div>
