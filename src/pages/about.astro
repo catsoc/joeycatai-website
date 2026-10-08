@@ -42,6 +42,32 @@ const primarySocial = SITE.socials.at(0);
       </div>
     </section>
 
+    <section class="brand-section">
+      <div class="container-base principle-layout">
+        <SectionIntro
+          kicker={ABOUT.building.kicker}
+          title={ABOUT.building.title}
+          body={ABOUT.building.body}
+          align="left"
+        />
+        <div>
+          <div class="principle-grid">
+            {ABOUT.building.items.map(([title, description], index) => (
+              <article>
+                <span class="step-number">B{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+          <p>
+            <strong>{ABOUT.building.contactLabel}：</strong>{' '}
+            <a href={`mailto:${SITE.contact.email}`} class="text-link">{SITE.contact.email}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="brand-section brand-process">
       <div class="container-base">
         <SectionIntro

@@ -20,6 +20,8 @@ for (const file of publicPages) {
   assert.equal((html.match(/<link rel="canonical"/g) ?? []).length, 1, `${file}: exactly one canonical`);
   assert.equal((html.match(/<meta name="description"/g) ?? []).length, 1, `${file}: exactly one description`);
   assert.ok(html.includes('https://www.joeycatai.com'), `${file}: canonical host`);
+  assert.ok(html.includes('mailto:catsoc@joeycatai.com'), `${file}: verified domain contact`);
+  assert.equal(html.includes('hello@joeycatai.com'), false, `${file}: retired placeholder contact`);
   const remoteSubresources = [
     ...html.matchAll(/<(?:script|img|source)\b[^>]+(?:src|srcset)=["'](https?:\/\/[^"']+)["']/gi),
     ...html.matchAll(/<link\b(?=[^>]*rel=["'](?:stylesheet|icon|preload|modulepreload)["'])[^>]+href=["'](https?:\/\/[^"']+)["']/gi),
@@ -62,6 +64,21 @@ for (const [file, expectedStrings] of migratedContent) {
 
 const privacy = await readFile(resolve(dist, 'privacy.html'), 'utf8');
 assert.equal(privacy.includes('網站部署在 Cloudflare Workers'), false, 'privacy deployment wording is current');
+
+const about = await readFile(resolve(dist, 'about.html'), 'utf8');
+for (const expected of [
+  '正在建構什麼',
+  '一人公司與專業服務者',
+  '去識別化的會議紀錄、筆記、服務資料與既有流程',
+  'Claude 協助',
+  '重要商業決策、來源判讀、個資處理與對外內容，都由人檢查與決定',
+  '不宣稱是成熟 SaaS，也不承諾全自動化',
+]) {
+  assert.ok(about.includes(expected), `about.html: startup review disclosure ${expected}`);
+}
+for (const unsupportedClaim of ['有限公司', '成立於', '獲得募資', 'API 用量']) {
+  assert.equal(about.includes(unsupportedClaim), false, `about.html: unsupported claim ${unsupportedClaim}`);
+}
 
 const sitemap = await readFile(resolve(dist, 'sitemap-0.xml'), 'utf8');
 assert.ok(sitemap.includes('https://www.joeycatai.com/resources/decision-before-tool'));

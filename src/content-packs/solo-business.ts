@@ -36,7 +36,7 @@ const SITE = {
       handle: '@cat__soc',
     },
   ],
-  contact: { email: 'hello@joeycatai.com' },
+  contact: { email: 'catsoc@joeycatai.com' },
   application: {
     formUrl: applicationFormUrl,
     isOpen: applicationFormUrl !== null,
@@ -139,6 +139,18 @@ const OFFERS = [
 ] as const satisfies readonly CommercialOffer[];
 
 const ABOUT = {
+  building: {
+    kicker: 'WHAT WE ARE BUILDING / 正在建構什麼',
+    title: '把顧問現場反覆發生的判斷，做成能重跑、能移交的 AI 協作工作流。',
+    body: '服務對象是一人公司與專業服務者。現在建構的不是一套已完成的軟體產品，而是能用真實材料反覆測試的顧問工作系統：先釐清決策，再做外部驗證，最後把有效做法交還給使用者維護。',
+    items: [
+      ['輸入材料', '去識別化的會議紀錄、筆記、服務資料與既有流程。'],
+      ['Claude 協助', '閱讀與整理材料、區分事實／假設／未知、支援研究，以及製作流程與文件原型。'],
+      ['人工責任', '重要商業決策、來源判讀、個資處理與對外內容，都由人檢查與決定。'],
+      ['目前階段', '以固定範圍顧問服務共建與測試；不宣稱是成熟 SaaS，也不承諾全自動化。'],
+    ],
+    contactLabel: '營運與合作聯絡',
+  },
   method: [
     ['01', '穿透', '先分清事實、假設、建議與尚未驗證的地方，不讓漂亮說法代替判斷。'],
     ['02', '共建', '把你的默會知識放進方法裡，不拿通用模板蓋過原本的工作。'],

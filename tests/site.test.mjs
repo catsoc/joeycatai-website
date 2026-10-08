@@ -90,6 +90,10 @@ try {
           const cta = await page.getByRole('link', { name: '先說你的問題' }).boundingBox();
           assert.ok(cta && cta.y + cta.height <= viewport.height, `${viewport.width}: primary CTA below first viewport`);
         }
+        if (route === '/about' && viewport.width === 1440 && theme === 'light') {
+          const buildingTitle = await page.getByRole('heading', { name: '把顧問現場反覆發生的判斷，做成能重跑、能移交的 AI 協作工作流。' }).boundingBox();
+          assert.ok(buildingTitle && buildingTitle.width >= 240 && buildingTitle.height <= 320, 'about: startup review heading stays readable on desktop');
+        }
         assert.ok(state.headings.every((level, index, list) => index === 0 || level <= list[index - 1] + 1), `${route}: skipped heading level`);
         const axe = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa', 'best-practice']).analyze();
         const violations = axe.violations.filter(v => ['critical', 'serious'].includes(v.impact));
