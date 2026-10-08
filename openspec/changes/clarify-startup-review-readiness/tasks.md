@@ -7,4 +7,4 @@
 ## 2. 整體驗證與公開狀態
 
 - [x] 2.1 完整網站在變更後仍符合既有 SEO、Worker、可及性與建置契約；執行 `npm run verify:stop` 驗證。
-- [ ] 2.2 正式網站公開更新後，`https://www.joeycatai.com/about` 與公開聯絡入口可取得新內容且回應成功；依現有部署紀錄流程發布並以公開 URL probe 驗證。
+- [x] 2.2 正式網站公開更新後，`https://www.joeycatai.com/about` 與公開聯絡入口可取得新內容且回應成功；依現有部署紀錄流程發布並以公開 URL probe 驗證。
