@@ -38,4 +38,4 @@
 
 - [x] 7.1 `The about page exposes a truthful business fact sheet`：先新增失敗測試，要求 `/about` 與 `/llms.txt` 將事業身分改為「2025 年 2 月設立並開始營運」，移除「2025 年 2 月不是登記日期」與 2026-10-10 暫定確認文案，且不得輸出未提供的確切核准日；以 `npm run test:seo` 驗證更正前版本先失敗。
 - [x] 7.2 `The about page exposes a truthful business fact sheet`：依經營者最新確認更新 active content pack、`/about` 與 `/llms.txt`，使人可讀與機器可讀內容一致顯示 2025 年 2 月設立並開始營運、不聲稱確切核准日；以 `npm run test:seo`、靜態建置內容與人工語意檢查驗證。
-- [ ] 7.3 設立年月更正後的正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以公開 URL probe 確認 2025 年 2 月設立文案與本次 build 一致。
+- [x] 7.3 設立年月更正後的正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以公開 URL probe 確認 2025 年 2 月設立文案與本次 build 一致。
