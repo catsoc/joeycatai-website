@@ -80,6 +80,23 @@ for (const unsupportedClaim of ['有限公司', '成立於', '獲得募資', 'AP
   assert.equal(about.includes(unsupportedClaim), false, `about.html: unsupported claim ${unsupportedClaim}`);
 }
 
+for (const expected of [
+  'Joey Lee',
+  '台灣｜獨立顧問服務',
+  '2025 年 2 月；這不是公司登記或法人設立日期',
+  '商業登記辦理中',
+  '自行營運，未接受外部募資',
+  '這些連結只證明第三方曾公開提及文科橘貓；不代表量化成效、目前客戶關係或完整移交已經獲得驗證',
+]) {
+  assert.ok(about.includes(expected), `about.html: truthful review fact ${expected}`);
+}
+const thirdPartyThreadsPosts = [
+  ...about.matchAll(/href="(https:\/\/www\.threads\.com\/@[^"/]+\/post\/[^"/?#]+)"/g),
+].map((match) => match[1]);
+assert.ok(new Set(thirdPartyThreadsPosts).size >= 3, 'about.html: at least three distinct third-party Threads posts');
+assert.equal(thirdPartyThreadsPosts.some((href) => href.includes('/@cat__soc/')), false, 'about.html: evidence posts are third-party publications');
+assert.equal(about.includes('已完成公司登記'), false, 'about.html: registration is not presented as complete');
+
 const sitemap = await readFile(resolve(dist, 'sitemap-0.xml'), 'utf8');
 assert.ok(sitemap.includes('https://www.joeycatai.com/resources/decision-before-tool'));
 assert.equal(sitemap.includes('/contact'), false);
@@ -94,6 +111,29 @@ assert.ok(resourceIndex.includes('每篇內容都保留日期、範圍與可追�
 const rss = await readFile(resolve(dist, 'resources/rss.xml'), 'utf8');
 assert.ok(rss.includes('<rss'));
 assert.equal(rss.includes('草稿：如何判斷一個流程值得自動化'), false);
+
+const llms = await readFile(resolve(dist, 'llms.txt'), 'utf8');
+for (const expected of [
+  '## 營運事實',
+  '- 經營者: Joey Lee',
+  '- 營運地與型態: 台灣｜獨立顧問服務',
+  '- 開始營運: 2025 年 2 月（非公司登記或法人設立日期）',
+  '- 登記狀態: 商業登記辦理中',
+  '- 資金狀態: 自行營運，未接受外部募資',
+  '- 聯絡: catsoc@joeycatai.com',
+  '## Claude 使用範圍',
+  '- Claude 協助: 去識別化材料整理、研究、事實／假設／未知區分、流程與文件原型。',
+  '- 人工責任: 重要商業決策、來源判讀、個資處理與對外內容均由人檢查與決定。',
+  '- 產品階段: 目前是固定範圍顧問服務，不是成熟 SaaS 或全自動產品。',
+]) {
+  assert.ok(llms.includes(expected), `llms.txt: review fact ${expected}`);
+}
+
+const robots = await readFile(resolve(dist, 'robots.txt'), 'utf8');
+for (const crawler of ['ClaudeBot', 'Claude-User', 'Claude-SearchBot']) {
+  const group = new RegExp(`User-agent: ${crawler}\\r?\\nAllow: /\\r?\\nDisallow: /contact`);
+  assert.match(robots, group, `robots.txt: explicit public access for ${crawler}`);
+}
 
 const assetsIgnore = await readFile(resolve(dist, '.assetsignore'), 'utf8');
 assert.ok(assetsIgnore.includes('_headers') && assetsIgnore.includes('_redirects'));

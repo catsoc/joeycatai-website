@@ -31,3 +31,36 @@ The website MUST NOT claim an unverified legal entity, incorporation date, fundi
 - **WHEN** startup review information is rendered from the active content pack
 - **THEN** every business-status and product-stage statement is limited to facts confirmed by the user or existing public service behavior
 - **AND** the page does not present the advisory workflow as a released SaaS product
+
+### Requirement: The about page exposes a truthful business fact sheet
+
+The website SHALL identify Joey Lee as the operator of 文科橘貓, identify Taiwan as the operating location, state that service operations began in February 2025, state that business registration is in progress, and state that the practice is bootstrapped with no outside funding. The website MUST distinguish the operating start from an incorporation or legal registration date.
+
+#### Scenario: Reviewer checks the business identity
+
+- **WHEN** a reviewer opens `/about`
+- **THEN** the page exposes the operator, location, operating start, registration status, funding status, and company-domain email
+- **AND** the February 2025 operating start is explicitly identified as not being an incorporation date
+- **AND** no legal entity name or completed registration is claimed
+
+### Requirement: Public evidence links remain bounded and externally verifiable
+
+The website SHALL link to at least three existing HTTPS Threads posts published by third-party accounts and SHALL explain that the links establish only public mentions, not quantified outcomes, current client status, or verified workflow transfer.
+
+#### Scenario: Reviewer follows a public evidence link
+
+- **WHEN** a reviewer opens the verification section on `/about`
+- **THEN** at least three links lead directly to public posts on `www.threads.com`
+- **AND** each link identifies the publishing account and asks the reviewer to read the original context
+- **AND** the section contains no quotation or outcome claim not present in the source
+
+### Requirement: Review facts are machine readable and crawlable
+
+The website SHALL expose the same business facts and bounded Claude usage summary in `/llms.txt`, and `robots.txt` SHALL explicitly allow `ClaudeBot`, `Claude-User`, and `Claude-SearchBot` to access public routes while retaining the `/contact` exclusion.
+
+#### Scenario: Automated reviewer inspects the site
+
+- **WHEN** an automated reviewer fetches `/llms.txt` and `/robots.txt`
+- **THEN** `/llms.txt` identifies the operator, operating status, funding status, domain email, Claude-assisted tasks, and human-review boundary
+- **AND** `/robots.txt` contains explicit groups for all three documented Anthropic crawlers
+- **AND** each crawler group allows `/` and disallows `/contact`

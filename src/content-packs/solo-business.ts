@@ -11,6 +11,15 @@ const applicationFormUrl = resolveApplicationFormUrl(
   import.meta.env.PUBLIC_APPLICATION_FORM_URL?.trim() || DEFAULT_APPLICATION_FORM_URL,
 );
 
+const BUSINESS = {
+  operator: 'Joey Lee',
+  locationAndType: '台灣｜獨立顧問服務',
+  operatingSince: '2025 年 2 月',
+  operatingSinceNote: '這不是公司登記或法人設立日期。',
+  registrationStatus: '商業登記辦理中',
+  fundingStatus: '自行營運，未接受外部募資',
+} as const;
+
 const SITE = {
   name: '文科橘貓',
   url: 'https://www.joeycatai.com',
@@ -37,6 +46,7 @@ const SITE = {
     },
   ],
   contact: { email: 'catsoc@joeycatai.com' },
+  business: BUSINESS,
   application: {
     formUrl: applicationFormUrl,
     isOpen: applicationFormUrl !== null,
@@ -150,6 +160,45 @@ const ABOUT = {
       ['目前階段', '以固定範圍顧問服務共建與測試；不宣稱是成熟 SaaS，也不承諾全自動化。'],
     ],
     contactLabel: '營運與合作聯絡',
+  },
+  verification: {
+    kicker: 'BUSINESS FACTS / 可核對資料',
+    title: '營運身分、時間與外部紀錄，分開說清楚。',
+    body: '這裡只列經營者已確認的營運事實，以及可以直接查看原文的第三方公開連結；不把推薦改寫成成效證明。',
+    facts: [
+      ['營運品牌', '文科橘貓（Joey Cat AI）'],
+      ['經營者', BUSINESS.operator],
+      ['營運地與型態', BUSINESS.locationAndType],
+      ['開始營運', `${BUSINESS.operatingSince}；${BUSINESS.operatingSinceNote}`],
+      ['登記狀態', BUSINESS.registrationStatus],
+      ['資金狀態', BUSINESS.fundingStatus],
+    ],
+    updatedLabel: '資料更新：2026-10-10',
+    referencesHeading: '第三方公開紀錄',
+    references: [
+      {
+        account: '@avon_hsiao',
+        href: 'https://www.threads.com/@avon_hsiao/post/DaQUYWaCUfU',
+        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+      },
+      {
+        account: '@mplus_brand',
+        href: 'https://www.threads.com/@mplus_brand/post/Dcz6xnCESdt',
+        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+      },
+      {
+        account: '@janesbooknote',
+        href: 'https://www.threads.com/@janesbooknote/post/DXMqoawkvNj',
+        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+      },
+      {
+        account: '@murmuemail',
+        href: 'https://www.threads.com/@murmuemail/post/DW8ilabD0lA',
+        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+      },
+    ],
+    referenceLinkLabel: '查看 Threads 原文',
+    boundary: '這些連結只證明第三方曾公開提及文科橘貓；不代表量化成效、目前客戶關係或完整移交已經獲得驗證。',
   },
   method: [
     ['01', '穿透', '先分清事實、假設、建議與尚未驗證的地方，不讓漂亮說法代替判斷。'],
@@ -589,6 +638,21 @@ export const soloBusinessContentPack = defineCommercialContentPack({
     llms: {
       pagesHeading: '官方頁面',
       resourcesHeading: '公開資源',
+      factsHeading: '營運事實',
+      facts: [
+        ['經營者', BUSINESS.operator],
+        ['營運地與型態', BUSINESS.locationAndType],
+        ['開始營運', `${BUSINESS.operatingSince}（非公司登記或法人設立日期）`],
+        ['登記狀態', BUSINESS.registrationStatus],
+        ['資金狀態', BUSINESS.fundingStatus],
+        ['聯絡', SITE.contact.email],
+      ],
+      claudeUsageHeading: 'Claude 使用範圍',
+      claudeUsage: [
+        ['Claude 協助', '去識別化材料整理、研究、事實／假設／未知區分、流程與文件原型。'],
+        ['人工責任', '重要商業決策、來源判讀、個資處理與對外內容均由人檢查與決定。'],
+        ['產品階段', '目前是固定範圍顧問服務，不是成熟 SaaS 或全自動產品。'],
+      ],
       links: [
         ['服務', '/services', '固定範圍的獨立顧問合作。'],
         ['關於', '/about', '品牌方法、原則與工作邊界。'],
@@ -598,7 +662,32 @@ export const soloBusinessContentPack = defineCommercialContentPack({
   },
   offers: OFFERS,
   faq: FAQ,
-  claims: [],
+  claims: [
+    {
+      id: 'business-status-2026-10-10',
+      text: 'Joey Lee operates the Taiwan-based independent advisory practice, which began service operations in February 2025; business registration remains in progress and the practice has not raised outside funding.',
+      status: 'verified',
+      source: 'operator confirmation, 2026-10-10',
+    },
+    {
+      id: 'public-reference-avon-hsiao',
+      text: 'A third-party public Threads post mentions the practice; the original post is the source of truth for its context.',
+      status: 'verified',
+      source: 'https://www.threads.com/@avon_hsiao/post/DaQUYWaCUfU',
+    },
+    {
+      id: 'public-reference-mplus-brand',
+      text: 'A third-party public Threads post mentions the practice; the original post is the source of truth for its context.',
+      status: 'verified',
+      source: 'https://www.threads.com/@mplus_brand/post/Dcz6xnCESdt',
+    },
+    {
+      id: 'public-reference-janesbooknote',
+      text: 'A third-party public Threads post mentions the practice; the original post is the source of truth for its context.',
+      status: 'verified',
+      source: 'https://www.threads.com/@janesbooknote/post/DXMqoawkvNj',
+    },
+  ],
   modules: {
     resources: {
       status: 'enabled',

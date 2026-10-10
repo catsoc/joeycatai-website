@@ -68,6 +68,49 @@ const primarySocial = SITE.socials.at(0);
       </div>
     </section>
 
+    <section class="brand-section" id="business-verification">
+      <div class="container-base principle-layout">
+        <SectionIntro
+          kicker={ABOUT.verification.kicker}
+          title={ABOUT.verification.title}
+          body={ABOUT.verification.body}
+          align="left"
+        />
+        <div>
+          <div class="principle-grid">
+            {ABOUT.verification.facts.map(([title, description], index) => (
+              <article>
+                <span class="step-number">F{index + 1}</span>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </article>
+            ))}
+          </div>
+          <p class="status-line">{ABOUT.verification.updatedLabel}</p>
+          <p class="mono-label">{ABOUT.verification.referencesHeading}</p>
+          <div class="principle-grid">
+            {ABOUT.verification.references.map((reference, index) => (
+              <article>
+                <span class="step-number">E{index + 1}</span>
+                <h3>{reference.account}</h3>
+                <p>
+                  {reference.note}{' '}
+                  <a href={reference.href} target="_blank" rel="noopener noreferrer" class="text-link">
+                    {ABOUT.verification.referenceLinkLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
+          <p class="lede">{ABOUT.verification.boundary}</p>
+          <p>
+            <strong>{ABOUT.building.contactLabel}：</strong>{' '}
+            <a href={`mailto:${SITE.contact.email}`} class="text-link">{SITE.contact.email}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+
     <section class="brand-section brand-process">
       <div class="container-base">
         <SectionIntro

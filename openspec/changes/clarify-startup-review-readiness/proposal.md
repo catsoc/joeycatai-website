@@ -1,19 +1,23 @@
 ## Why
 
-Anthropic 的 Claude Startups 官方資格要求公司網域信箱、網站與「正在建構什麼」的簡短說明；審核條款另會考量業務進展及 Claude 整合與使用。現有網站雖已說明顧問服務與 AI 工作流，仍未把營運身分、Claude 在流程中的具體角色、人工覆核邊界與已確認的網域信箱集中說清楚。
+Anthropic 的 Claude Startups 官方資格要求公司網域信箱、網站與「正在建構什麼」的簡短說明；審核條款另會考量業務進展及 Claude 整合與使用。第一次申請被告知「無法從提供的資料完成驗證」，而重新開放的表單又把成立時間寫成 incorporation month，因此網站必須同時提高可核對性，並把 2025 年 2 月開始營運與尚未完成登記的事實分開說清楚。
 
 ## What Changes
 
 - 將公開聯絡信箱改為已確認可收信的 `catsoc@joeycatai.com`。
 - 在關於頁新增「正在建構什麼」區塊，說明服務對象、可重跑的顧問工作流與目前仍屬顧問服務的階段。
 - 說明 Claude 用於去識別化材料整理、研究與流程原型，重要判斷及對外內容仍由人覆核。
+- 在關於頁新增可核對的營運資料：英文經營者名、台灣營運地、2025 年 2 月開始營運、商業登記辦理中、自行營運且未接受外部募資。
+- 連結至少三則由第三方帳號公開發布的 Threads 原文，並明示這些連結只證明公開提及，不代表量化成效、目前客戶狀態或完整移交。
+- 在 `llms.txt` 提供一致的營運事實與 Claude 使用摘要，並在 `robots.txt` 明確允許 Anthropic 公開文件列出的三種 Claude 爬蟲存取公開頁面。
 - 以既有內容包、版型與設計 token 實作，不為申請虛構 SaaS、公司登記、募資、客戶成果或成立日期。
 
 ## Non-Goals
 
 - 不把文科橘貓改寫成已上線的軟體產品或 AI 新創公司。
-- 不公開未核實的法定名稱、登記狀態、成立日期、營收、募資或 API 使用量。
-- 不在本次變更新增新路由、表單、分析工具或客戶案例。
+- 不把開始營運日期寫成公司登記或法人設立日期，也不公開未核實的法定名稱、營收、API 使用量或產品成果。
+- 不把第三方公開貼文改寫成客戶案例、推薦引言、量化成效或仍在合作的證明。
+- 不在本次變更新增新路由、表單、分析工具，也不代替使用者重送 Claude Startups 申請。
 
 ## Capabilities
 
@@ -23,10 +27,10 @@ Anthropic 的 Claude Startups 官方資格要求公司網域信箱、網站與�
 
 ### Modified Capabilities
 
-- `website`: 關於頁需公開可核對的營運定位、正在建構的工作方式、Claude 使用範圍、人工覆核邊界與公司網域聯絡信箱。
+- `website`: 關於頁及機器可讀入口需公開一致、可核對且不誤導的營運身分、外部紀錄、Claude 使用範圍、人工覆核邊界與公司網域聯絡信箱。
 
 ## Impact
 
 - Affected specs: `website`
-- Affected code: `src/content-packs/solo-business.ts`, `src/pages/about.astro`, related site tests
+- Affected code: `src/content-packs/solo-business.ts`, `src/pages/about.astro`, `src/pages/llms.txt.ts`, `public/robots.txt`, related site tests
 - External systems: published `www.joeycatai.com` content only; Anthropic application remains out of scope

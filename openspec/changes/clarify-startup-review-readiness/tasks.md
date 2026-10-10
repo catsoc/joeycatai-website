@@ -8,3 +8,14 @@
 
 - [x] 2.1 完整網站在變更後仍符合既有 SEO、Worker、可及性與建置契約；執行 `npm run verify:stop` 驗證。
 - [x] 2.2 正式網站公開更新後，`https://www.joeycatai.com/about` 與公開聯絡入口可取得新內容且回應成功；依現有部署紀錄流程發布並以公開 URL probe 驗證。
+
+## 3. 重新審查所需的可核對資料
+
+- [x] 3.1 `The about page exposes a truthful business fact sheet`：先新增失敗測試，要求 `/about` 顯示 Joey Lee、台灣、2025 年 2 月開始營運但非登記日、登記辦理中、未接受外部募資與網域信箱；再以 `npm run test:seo` 驗證。
+- [x] 3.2 `Public evidence links remain bounded and externally verifiable`：先新增失敗測試，要求至少三則第三方 Threads 原文及不代表成效／現況客戶／移交驗證的邊界；再用 active content pack 與既有版型實作，執行 `npm run test:seo` 與人工語意檢查驗證。
+- [x] 3.3 `Review facts are machine readable and crawlable`：先新增失敗測試，要求 `/llms.txt` 與 `robots.txt` 出現一致的營運事實、Claude 使用、人工作業邊界及三種 Anthropic crawler 規則；再實作並以建置輸出斷言驗證。
+
+## 4. 重新發布驗證
+
+- [x] 4.1 擴充後的網站維持 SEO、架構、Worker 與可及性契約，且 Spectra artifact 無 Critical／Warning；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness` 與 `npm run verify:stop` 驗證。
+- [ ] 4.2 新版正式站保留可回退 deployment，且 `/about`、`/llms.txt`、`/robots.txt` 公開內容與本次 build 一致；依 `docs/operations/rollback.md` 更新 `ops/deployments/production.json`、發布、執行 `npm run verify:deployed` 與公開 URL probe 驗證。

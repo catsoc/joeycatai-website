@@ -1,3 +1,15 @@
+User-agent: ClaudeBot
+Allow: /
+Disallow: /contact
+
+User-agent: Claude-User
+Allow: /
+Disallow: /contact
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /contact
+
 User-agent: *
 Allow: /
 Disallow: /contact
