@@ -44,4 +44,4 @@
 
 - [x] 8.1 `The public site leads with the current advisory work`：先新增失敗測試，要求首頁、`/about` 第一個實質區塊、`/about#business-verification` 與 `/llms.txt` 直接說明真實材料、決策缺口、最小驗證、商業／服務診斷、AI 工作流共研及 Claude 的人工作業邊界，並禁止把 API 原型、完整移交或長期獨立重跑寫成已證明能力；以 `npm run test:seo` 驗證現況先失敗。
 - [x] 8.2 `The public site leads with the current advisory work`：以 active content pack 更新首頁、關於頁與機器可讀摘要，並將現況工作區塊移到 `/about` 品牌故事之前、在營運 fact sheet 加入目前營運摘要；以 `npm run test:seo`、`npm run test:site`、建置後 HTML 與人工語意檢查驗證。
-- [ ] 8.3 更正後正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以無快取公開頁面與瀏覽器畫面確認現況文案可見。
+- [x] 8.3 更正後正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以無快取公開頁面與瀏覽器畫面確認現況文案可見。
