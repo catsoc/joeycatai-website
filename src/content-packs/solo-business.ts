@@ -182,9 +182,19 @@ const ABOUT = {
         note: '原文公開描述：曾接受 Claude Design、Google Sheets 與 Codex 等 AI 工具的手把手導入指導；完整內容與語境以原文為準。',
       },
       {
+        account: '@xushengfu',
+        href: 'https://www.threads.com/@xushengfu/post/DbI2rO5k2-m',
+        note: '原文描述：企業 AI 諮詢後，更清楚工作修整、分工與資料文件分類；完整內容與語境以原文為準，不代表全面導入完成。',
+      },
+      {
         account: '@mplus_brand',
         href: 'https://www.threads.com/@mplus_brand/post/Dcz6xnCESdt',
         note: '原文公開描述：文科橘貓會先梳理需求，再依個別情境共建工作流；完整內容與語境以原文為準。',
+      },
+      {
+        account: '@hi_gin_yung',
+        href: 'https://www.threads.com/@hi_gin_yung/post/DXmduH9E45-',
+        note: '原文描述：共同試用學術 Skill，梳理讀文獻與研究計畫工作流中的判斷節點；完整內容與語境以原文為準，不代表正式導入驗收。',
       },
       {
         account: '@janesbooknote',
@@ -195,6 +205,26 @@ const ABOUT = {
         account: '@murmuemail',
         href: 'https://www.threads.com/@murmuemail/post/DW8ilabD0lA',
         note: '原文在分享以 Claude Code 輔助非程式工作的脈絡中，公開推薦文科橘貓的工作坊與入門指導；完整內容與語境以原文為準。',
+      },
+      {
+        account: '@solvebysmile',
+        href: 'https://www.threads.com/@solvebysmile/post/DWLkhCMDp2R',
+        note: '原文描述：原本想詢問 Claude Code，經交流後先回到重要問題與底層邏輯，再選擇 AI 工具；完整內容與語境以原文為準。',
+      },
+      {
+        account: '@__i.change',
+        href: 'https://www.threads.com/@__i.change/post/DUTaR3jEqve',
+        note: '原文描述：把文科橘貓教授的 AI 自學方法用於手寫筆記與月度回顧，並保留不完全接受 AI 建議的判斷；完整內容與語境以原文為準。',
+      },
+      {
+        account: '@annhealthy_diet',
+        href: 'https://www.threads.com/@annhealthy_diet/post/Da-RrmkkxDJ',
+        note: '原文公開感謝文科橘貓理解整體狀況、共同找出符合價值觀的專業服務改善與變現方向；完整內容與語境以原文為準。',
+      },
+      {
+        account: '@harukasama_31',
+        href: 'https://www.threads.com/@harukasama_31/post/DVyufNMATzn',
+        note: '原文公開致謝一對一諮詢，內容涵蓋接案商業模式、產品與生涯方向；完整內容與語境以原文為準，不能作為現行定價依據。',
       },
     ],
     referenceLinkLabel: '查看 Threads 原文',
@@ -676,10 +706,22 @@ export const soloBusinessContentPack = defineCommercialContentPack({
       source: 'https://www.threads.com/@avon_hsiao/post/DaQUYWaCUfU',
     },
     {
+      id: 'public-reference-xushengfu',
+      text: 'A third-party public Threads post describes an enterprise AI consultation involving work refinement, allocation, and data or document classification; it does not establish a completed organization-wide deployment.',
+      status: 'verified',
+      source: 'https://www.threads.com/@xushengfu/post/DbI2rO5k2-m',
+    },
+    {
       id: 'public-reference-mplus-brand',
       text: 'A third-party public Threads post describes the practice as organizing requirements before building an individualized workflow; the original post is the source of truth for its context.',
       status: 'verified',
       source: 'https://www.threads.com/@mplus_brand/post/Dcz6xnCESdt',
+    },
+    {
+      id: 'public-reference-hi-gin-yung',
+      text: 'A third-party public Threads post describes co-testing an academic Skill and mapping judgment points in literature-reading and research-planning workflows; it does not establish formal deployment acceptance.',
+      status: 'verified',
+      source: 'https://www.threads.com/@hi_gin_yung/post/DXmduH9E45-',
     },
     {
       id: 'public-reference-janesbooknote',
@@ -692,6 +734,30 @@ export const soloBusinessContentPack = defineCommercialContentPack({
       text: 'A third-party public Threads post about Claude Code for non-coding work recommends the practice\'s workshop and introductory guidance; the original post is the source of truth for its context.',
       status: 'verified',
       source: 'https://www.threads.com/@murmuemail/post/DW8ilabD0lA',
+    },
+    {
+      id: 'public-reference-solvebysmile',
+      text: 'A third-party public Threads post describes moving from a Claude Code question back to the important problem and underlying logic before choosing an AI tool.',
+      status: 'verified',
+      source: 'https://www.threads.com/@solvebysmile/post/DWLkhCMDp2R',
+    },
+    {
+      id: 'public-reference-i-change',
+      text: 'A third-party public Threads post describes applying an AI self-learning method to handwritten notes and monthly review while retaining independent judgment about the AI output.',
+      status: 'verified',
+      source: 'https://www.threads.com/@__i.change/post/DUTaR3jEqve',
+    },
+    {
+      id: 'public-reference-annhealthy-diet',
+      text: 'A third-party public Threads post thanks the practice for understanding the broader situation and exploring values-aligned ways to improve and monetize a professional service; it does not establish a measured outcome.',
+      status: 'verified',
+      source: 'https://www.threads.com/@annhealthy_diet/post/Da-RrmkkxDJ',
+    },
+    {
+      id: 'public-reference-harukasama-31',
+      text: 'A third-party public Threads post acknowledges a one-to-one consultation covering a freelance business model, products, and career direction; it is not evidence of current pricing.',
+      status: 'verified',
+      source: 'https://www.threads.com/@harukasama_31/post/DVyufNMATzn',
     },
   ],
   modules: {

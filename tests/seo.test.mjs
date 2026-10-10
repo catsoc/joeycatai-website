@@ -90,14 +90,34 @@ for (const expected of [
   '原文公開描述：文科橘貓會先梳理需求，再依個別情境共建工作流；完整內容與語境以原文為準',
   '原文公開推薦文科橘貓的 AI 使用方式，並描述其著重可實作、可延續的方法；完整內容與語境以原文為準',
   '原文在分享以 Claude Code 輔助非程式工作的脈絡中，公開推薦文科橘貓的工作坊與入門指導；完整內容與語境以原文為準',
+  '原文描述：把文科橘貓教授的 AI 自學方法用於手寫筆記與月度回顧，並保留不完全接受 AI 建議的判斷；完整內容與語境以原文為準',
+  '原文公開致謝一對一諮詢，內容涵蓋接案商業模式、產品與生涯方向；完整內容與語境以原文為準，不能作為現行定價依據',
+  '原文描述：原本想詢問 Claude Code，經交流後先回到重要問題與底層邏輯，再選擇 AI 工具；完整內容與語境以原文為準',
+  '原文描述：共同試用學術 Skill，梳理讀文獻與研究計畫工作流中的判斷節點；完整內容與語境以原文為準，不代表正式導入驗收',
+  '原文公開感謝文科橘貓理解整體狀況、共同找出符合價值觀的專業服務改善與變現方向；完整內容與語境以原文為準',
+  '原文描述：企業 AI 諮詢後，更清楚工作修整、分工與資料文件分類；完整內容與語境以原文為準，不代表全面導入完成',
   '這些連結只證明第三方曾公開描述上述服務互動或學習經驗；不代表量化成效、目前客戶關係或完整移交已經獲得驗證',
 ]) {
   assert.ok(about.includes(expected), `about.html: truthful review fact ${expected}`);
 }
+const expectedThirdPartyThreadsPosts = [
+  'https://www.threads.com/@avon_hsiao/post/DaQUYWaCUfU',
+  'https://www.threads.com/@xushengfu/post/DbI2rO5k2-m',
+  'https://www.threads.com/@mplus_brand/post/Dcz6xnCESdt',
+  'https://www.threads.com/@hi_gin_yung/post/DXmduH9E45-',
+  'https://www.threads.com/@janesbooknote/post/DXMqoawkvNj',
+  'https://www.threads.com/@murmuemail/post/DW8ilabD0lA',
+  'https://www.threads.com/@solvebysmile/post/DWLkhCMDp2R',
+  'https://www.threads.com/@__i.change/post/DUTaR3jEqve',
+  'https://www.threads.com/@annhealthy_diet/post/Da-RrmkkxDJ',
+  'https://www.threads.com/@harukasama_31/post/DVyufNMATzn',
+];
 const thirdPartyThreadsPosts = [
   ...about.matchAll(/href="(https:\/\/www\.threads\.com\/@[^"/]+\/post\/[^"/?#]+)"/g),
 ].map((match) => match[1]);
-assert.ok(new Set(thirdPartyThreadsPosts).size >= 4, 'about.html: at least four distinct third-party Threads posts');
+assert.deepEqual(thirdPartyThreadsPosts, expectedThirdPartyThreadsPosts, 'about.html: exact verified third-party Threads main-post index');
+const thirdPartyThreadsAccounts = thirdPartyThreadsPosts.map((href) => new URL(href).pathname.split('/')[1]);
+assert.equal(new Set(thirdPartyThreadsAccounts).size, 10, 'about.html: ten distinct third-party Threads publishing accounts');
 assert.equal(thirdPartyThreadsPosts.some((href) => href.includes('/@cat__soc/')), false, 'about.html: evidence posts are third-party publications');
 assert.equal(about.includes('已完成公司登記'), false, 'about.html: registration is not presented as complete');
 
