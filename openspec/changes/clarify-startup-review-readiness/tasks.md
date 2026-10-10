@@ -20,4 +20,4 @@
 
 - [x] 4.1 擴充後的網站維持 SEO、架構、Worker 與可及性契約，且 Spectra artifact 無 Critical／Warning；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness` 與 `npm run verify:stop` 驗證。
 - [x] 4.2 新版正式站保留可回退 deployment，且 `/about`、`/llms.txt`、`/robots.txt` 公開內容與本次 build 一致；依 `docs/operations/rollback.md` 更新 `ops/deployments/production.json`、發布、執行 `npm run verify:deployed` 與公開 URL probe 驗證。
-- [ ] 4.3 補強業務進展證據後的正式站保留可回退 deployment，且 `/about` 的四則來源限定摘要與本次 build 一致；執行 `spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 production 發布流程及 `npm run verify:deployed` 驗證。
+- [x] 4.3 補強業務進展證據後的正式站保留可回退 deployment，且 `/about` 的四則來源限定摘要與本次 build 一致；執行 `spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 production 發布流程及 `npm run verify:deployed` 驗證。
