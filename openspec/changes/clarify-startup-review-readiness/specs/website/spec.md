@@ -104,3 +104,21 @@ The website SHALL explain the current paid advisory work before describing futur
 - **WHEN** a reviewer opens `/about#business-verification`
 - **THEN** the verification fact sheet includes a concise current-operations statement
 - **AND** the reviewer does not need to scroll backward to understand what the business currently does
+
+### Requirement: The public site presents AI adoption and operator independence as the core business
+
+The website SHALL identify AI application adoption for solo businesses and knowledge professionals with an established practice as the core business. It SHALL state that the engagement aims to leave the owner-operator able to start, review, correct, and maintain the resulting workflow. It SHALL identify Claude as the operating core of Joey Cat AI across instructional design, thinking and research, validation, implementation, and the creation of harnesses, Skills, or plugins when required. The website MUST distinguish this operating goal from unverified universal transfer, long-term independent rerun, and cross-client product claims.
+
+#### Scenario: A prospective client understands the AI adoption promise
+
+- **WHEN** a visitor opens the homepage or the first substantive section of `/about`
+- **THEN** the visitor identifies solo businesses and knowledge professionals with an established practice as the target users
+- **AND** the visitor identifies AI application adoption and client self-operation as the core service outcome
+- **AND** business diagnosis and evidence review are presented as methods inside the adoption work rather than as a replacement core business
+
+#### Scenario: A reviewer evaluates Claude integration and usage
+
+- **WHEN** a reviewer opens `/about`, `/about#business-verification`, or `/llms.txt`
+- **THEN** Claude is identified as the operating core of the practice across instructional design, research, validation, implementation, and harness, Skill, or plugin creation
+- **AND** the engagement path proceeds from one real operating problem through co-design and real-material testing to guided operator use
+- **AND** the site states that complete transfer and long-term independent operation remain subject to case-specific validation

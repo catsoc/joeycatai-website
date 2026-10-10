@@ -23,7 +23,7 @@ const SITE = {
   name: '文科橘貓',
   url: 'https://www.joeycatai.com',
   description:
-    '協助一人公司與專業服務者，從通話逐字稿、服務方案、顧客旅程與工作材料中找出決策缺口，定下一個最小驗證。',
+    '協助一人公司與已有主業的知識工作者，把 Claude 導入真實工作，做成自己能啟動、判斷、修正與維護的工作系統。',
   brand: {
     mark: '橘',
     englishName: 'Joey Cat AI',
@@ -81,11 +81,11 @@ const SITE = {
 
 const HOME = {
   hero: {
-    kicker: '獨立顧問｜給一人公司與準備開始的人',
-    title: '別讓更多工具，替你逃避真正要做的決定。',
-    emphasis: '把一個值得驗證的決定，做成你接得走的工作系統。',
+    kicker: 'AI 應用導入｜給一人公司與已有主業的知識工作者',
+    title: '把 Claude 放進你的真實工作，做到你能自己營運。',
+    emphasis: '從一個高價值工作開始，共建、驗證，再由你親手重跑。',
     description:
-      '我會讀你的通話逐字稿、服務方案、顧客旅程、筆記與工作流程，找出真正卡住決策的缺口，和你定下一個最小、可觀察的驗證。需要時，再把 Claude 放進去協助分析與整理。',
+      '從一項真實工作選出 AI 導入點，用 Claude 共建並實測；需要時寫 Skill、harness 或 plugin。目標不是長期代做，而是讓你能自行啟動、判斷、修正與維護。',
   },
   friction: [
     ['方向太多', '顧問、內容、產品、AI 都能做，卻沒有判準決定現在先做哪一個。'],
@@ -93,9 +93,9 @@ const HOME = {
     ['流程接不走', 'AI 每次都能產出一點東西，但離開對話後，工作無法穩定重現。'],
   ],
   proof: [
-    ['從真實材料找缺口', '分開客戶原話、顧問判斷、證據與未知，找出哪一個關鍵判斷還站不住。'],
-    ['把假設變成最小驗證', '一次只處理一個核心問題，定義一個可拒絕、可觀察的真實行動。'],
-    ['保留人工判斷邊界', 'AI 可以協助讀材料與整理比較，但結論、個資與對外內容仍由人決定。'],
+    ['從主業找導入點', '讀通話逐字稿、服務方案、顧客旅程、筆記與工作流程，找出真正卡住決策的缺口，定下一個最小、可觀察的驗證。'],
+    ['用 Claude 共建與實測', '把判斷、資料、規則與人工覆核做進工作流；需要時建立 Skill、harness 或 plugin。'],
+    ['讓你能自行營運', '由你練習啟動、判斷、修正與維護，並把求援與失敗處理的邊界說清楚。'],
   ],
   process: [
     ['01', '框定', '從現有材料選出一個值得處理，也能在合作期內驗證的決策。'],
@@ -150,13 +150,13 @@ const OFFERS = [
 const ABOUT = {
   building: {
     kicker: 'CURRENT WORK / 現在實際在做什麼',
-    title: '從真實材料找出決策缺口，再定一個最小驗證。',
-    body: '目前服務一人公司與專業服務者。工作從既有的通話逐字稿、服務方案、顧客旅程、筆記與流程開始；先分清客戶原話、顧問判斷、證據與未知，再決定下一個可觀察的行動。AI 是常見的工作情境與輔助工具，不是每個案子的起點。',
+    title: '協助你把 Claude 導入主業，直到能自己上手營運。',
+    body: '核心服務對象是一人公司與已有主業的知識工作者。從一個真實營運問題開始，把專業判斷、材料與流程共同做成 Claude 工作系統；商業診斷、研究與反證是 AI 應用導入的方法，最終方向是讓 owner-operator 自己能操作與維護。',
     items: [
-      ['商業與服務診斷', '檢查服務定位、諮詢流程、顧客旅程與真實回應，找出哪一個判斷仍缺證據。'],
-      ['AI 工作流共研', '用一項真實工作測試 AI 如何參與，標出判斷節點、來源與人工覆核，不先承諾全自動化。'],
-      ['Claude 協助', '在材料去識別後，協助比對來源、整理事實／假設／未知、產生反證方向，以及整理決策紀錄與測試文件。'],
-      ['目前能承諾', '一個說得清楚的核心問題與一個最小驗證；完整移交、長期獨立重跑與跨客戶產品化仍需個案驗證。'],
+      ['AI 導入診斷', '從主業的一項真實工作找出高價值導入點，分清目標、資料、判斷、風險與人工核准位置。'],
+      ['共建與實測', '用真實材料共同設計並重跑工作流程；需要時建立 Skill、harness 或 plugin，不用抽象 demo 代替。'],
+      ['Claude 營運核心', '文科橘貓從教學設計、思考與研究、驗證到執行，以及 harness、Skill 或 plugin 實作，都以 Claude 為主要工作環境。'],
+      ['自主運營目標', '以本人能啟動、判斷、修正與維護作為方向；完整移交與長期獨立重跑仍須逐案驗證。'],
     ],
     contactLabel: '營運與合作聯絡',
   },
@@ -168,7 +168,8 @@ const ABOUT = {
       ['營運品牌', '文科橘貓（Joey Cat AI）'],
       ['經營者', BUSINESS.operator],
       ['營運地與型態', BUSINESS.locationAndType],
-      ['目前營運', '以商業與服務診斷、AI 工作流共研為主；從真實材料找決策缺口，定一個最小驗證。'],
+      ['目前營運', '協助一人公司與已有主業的知識工作者導入 AI；以 Claude 共建真實工作流程，目標是讓本人能自行上手營運。'],
+      ['Claude 的角色', '是文科橘貓教學設計、研究驗證、執行與 harness／Skill／plugin 實作的營運核心。'],
       ['設立與開始營運', `${BUSINESS.establishedAndOperatingSince}（${BUSINESS.establishmentBoundary}）`],
       ['資金狀態', BUSINESS.fundingStatus],
     ],
@@ -485,12 +486,12 @@ export const soloBusinessContentPack = defineCommercialContentPack({
       ...ABOUT,
       meta: {
         title: '關於文科橘貓',
-        description: '文科橘貓的實際顧問工作：從通話逐字稿、服務方案、顧客旅程與流程中找決策缺口，協助一人公司定下一個最小驗證。',
+        description: '文科橘貓協助一人公司與已有主業的知識工作者導入 Claude，從真實工作共建到本人能自行上手營運。',
         imageAlt: '文科橘貓獨立顧問品牌與工作方法',
       },
       hero: {
-        kicker: 'ABOUT / INDEPENDENT ADVISORY',
-        title: '一個獨立顧問品牌，專門處理人、判斷與工具之間的縫。',
+        kicker: 'ABOUT / AI ADOPTION PRACTICE',
+        title: '把 Claude 導入真實工作，讓人而不是顧問握住運營權。',
         stamp: 'JOEY CAT AI\nWORKING METHOD',
         stampAriaLabel: '文科橘貓品牌標記',
       },
@@ -705,16 +706,18 @@ export const soloBusinessContentPack = defineCommercialContentPack({
       facts: [
         ['經營者', BUSINESS.operator],
         ['營運地與型態', BUSINESS.locationAndType],
-        ['目前營運', '以商業與服務診斷、AI 工作流共研為主；從真實材料找決策缺口，定一個最小驗證。'],
+        ['目前營運', '協助一人公司與已有主業的知識工作者導入 AI；以 Claude 共建真實工作流程，目標是讓本人能自行上手營運。'],
         ['設立與開始營運', `${BUSINESS.establishedAndOperatingSince}（${BUSINESS.establishmentBoundary}）`],
         ['資金狀態', BUSINESS.fundingStatus],
         ['聯絡', SITE.contact.email],
       ],
       claudeUsageHeading: 'Claude 使用範圍',
       claudeUsage: [
-        ['Claude 協助', '去識別化材料的來源比對、事實／假設／未知整理、反證方向、決策紀錄與測試文件。'],
+        ['Claude 的角色', '是文科橘貓教學設計、研究驗證、執行與 harness／Skill／plugin 實作的營運核心。'],
+        ['服務目標', '協助一人公司與已有主業的知識工作者完成 AI 應用導入，能自行啟動、判斷、修正與維護工作流程。'],
+        ['Claude 協助', '處理去識別化材料、來源比對、研究、反證、教學設計、工作流測試與實作。'],
         ['人工責任', '重要商業決策、來源判讀、個資處理與對外內容均由人檢查與決定。'],
-        ['目前階段', '現有營運是顧問服務與 AI 工作流共研；完整移交、長期獨立重跑與跨客戶產品化仍需驗證。'],
+        ['證據邊界', '自主營運是服務目標與驗收方向；完整移交、長期獨立重跑與跨客戶產品化仍須逐案驗證。'],
       ],
       links: [
         ['服務', '/services', '固定範圍的獨立顧問合作。'],
@@ -726,6 +729,12 @@ export const soloBusinessContentPack = defineCommercialContentPack({
   offers: OFFERS,
   faq: FAQ,
   claims: [
+    {
+      id: 'core-ai-adoption-operator-independence',
+      text: 'The core business helps solo businesses and knowledge professionals with an established practice adopt AI and work toward operating the resulting Claude-centered workflows themselves; Claude is also the operating core of Joey Cat AI across instructional design, research, validation, execution, and implementation.',
+      status: 'verified',
+      source: 'operator correction, 2026-10-10',
+    },
     {
       id: 'business-status-2025-02',
       text: 'Joey Lee operates the Taiwan-based independent advisory practice, which was established and began service operations in February 2025; the practice has not raised outside funding.',

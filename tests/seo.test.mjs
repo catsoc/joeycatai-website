@@ -46,9 +46,9 @@ for (const file of publicPages) {
 }
 
 const migratedContent = new Map([
-  ['index.html', ['別讓更多工具，替你逃避真正要做的決定。', '查看完整範圍']],
+  ['index.html', ['把 Claude 放進你的真實工作，做到你能自己營運。', '查看完整範圍']],
   ['services.html', ['先決定要處理的問題，再決定合作大小。']],
-  ['about.html', ['一個獨立顧問品牌，專門處理人、判斷與工具之間的縫。']],
+  ['about.html', ['把 Claude 導入真實工作，讓人而不是顧問握住運營權。']],
   ['apply.html', ['不用先搶時段。先讓問題、材料與邊界對得上。']],
   ['resources.html', ['把研究中的問題，整理成可以回來查的工作紙。']],
   ['resources/decision-before-tool.html', ['如果這個問題也在你的工作裡出現，可以從合作範圍開始看。']],
@@ -74,23 +74,42 @@ for (const expected of [
   assert.ok(homepage.includes(expected), `index.html: current advisory work ${expected}`);
 }
 assert.equal(homepage.includes('讓方法真的能移交'), false, 'index.html: unproven transfer is not presented as evidence');
+for (const expected of [
+  'AI 應用導入｜給一人公司與已有主業的知識工作者',
+  '把 Claude 放進你的真實工作，做到你能自己營運',
+  'Skill、harness 或 plugin',
+  '自行啟動、判斷、修正與維護',
+]) {
+  assert.ok(homepage.includes(expected), `index.html: AI adoption core ${expected}`);
+}
 
 const about = await readFile(resolve(dist, 'about.html'), 'utf8');
 for (const expected of [
   '現在實際在做什麼',
-  '文科橘貓的實際顧問工作：從通話逐字稿、服務方案、顧客旅程與流程中找決策缺口，協助一人公司定下一個最小驗證',
-  '一人公司與專業服務者',
-  '從真實材料找出決策缺口，再定一個最小驗證',
-  '商業與服務診斷',
-  'AI 工作流共研',
-  'Claude 協助',
-  '在材料去識別後，協助比對來源、整理事實／假設／未知、產生反證方向，以及整理決策紀錄與測試文件',
-  '完整移交、長期獨立重跑與跨客戶產品化仍需個案驗證',
+  '文科橘貓協助一人公司與已有主業的知識工作者導入 Claude，從真實工作共建到本人能自行上手營運',
+  '一人公司與已有主業的知識工作者',
+  '協助你把 Claude 導入主業，直到能自己上手營運',
+  'AI 導入診斷',
+  '共建與實測',
+  'Claude 營運核心',
+  '自主運營目標',
+  '完整移交與長期獨立重跑仍須逐案驗證',
 ]) {
   assert.ok(about.includes(expected), `about.html: startup review disclosure ${expected}`);
 }
 assert.ok(about.indexOf('現在實際在做什麼') < about.indexOf('WHY THIS WORK'), 'about.html: current work appears before brand story');
 assert.equal(about.includes('把顧問現場反覆發生的判斷，做成能重跑、能移交的 AI 協作工作流'), false, 'about.html: unproven transfer headline is absent');
+for (const expected of [
+  '協助你把 Claude 導入主業，直到能自己上手營運',
+  '一人公司與已有主業的知識工作者',
+  'AI 導入診斷',
+  'Claude 營運核心',
+  '教學設計、思考與研究、驗證到執行，以及 harness、Skill 或 plugin 實作',
+  '自主運營目標',
+  '完整移交與長期獨立重跑仍須逐案驗證',
+]) {
+  assert.ok(about.includes(expected), `about.html: AI adoption core ${expected}`);
+}
 for (const unsupportedClaim of ['有限公司', '成立於', '獲得募資', 'API 用量']) {
   assert.equal(about.includes(unsupportedClaim), false, `about.html: unsupported claim ${unsupportedClaim}`);
 }
@@ -98,10 +117,12 @@ for (const unsupportedClaim of ['有限公司', '成立於', '獲得募資', 'AP
 for (const expected of [
   'Joey Lee',
   '台灣｜獨立顧問服務',
-  '以商業與服務診斷、AI 工作流共研為主；從真實材料找決策缺口，定一個最小驗證',
+  '協助一人公司與已有主業的知識工作者導入 AI；以 Claude 共建真實工作流程，目標是讓本人能自行上手營運',
   '2025 年 2 月設立並開始營運',
   '經營者確認月份；未提供確切核准日',
   '自行營運，未接受外部募資',
+  '協助一人公司與已有主業的知識工作者導入 AI；以 Claude 共建真實工作流程，目標是讓本人能自行上手營運',
+  '是文科橘貓教學設計、研究驗證、執行與 harness／Skill／plugin 實作的營運核心',
   '原文公開描述：曾接受 Claude Design、Google Sheets 與 Codex 等 AI 工具的手把手導入指導；完整內容與語境以原文為準',
   '原文公開描述：文科橘貓會先梳理需求，再依個別情境共建工作流；完整內容與語境以原文為準',
   '原文公開推薦文科橘貓的 AI 使用方式，並描述其著重可實作、可延續的方法；完整內容與語境以原文為準',
@@ -182,14 +203,16 @@ for (const expected of [
   '## 營運事實',
   '- 經營者: Joey Lee',
   '- 營運地與型態: 台灣｜獨立顧問服務',
-  '- 目前營運: 以商業與服務診斷、AI 工作流共研為主；從真實材料找決策缺口，定一個最小驗證。',
+  '- 目前營運: 協助一人公司與已有主業的知識工作者導入 AI；以 Claude 共建真實工作流程，目標是讓本人能自行上手營運。',
   '- 設立與開始營運: 2025 年 2 月設立並開始營運（經營者確認月份；未提供確切核准日）',
   '- 資金狀態: 自行營運，未接受外部募資',
   '- 聯絡: catsoc@joeycatai.com',
   '## Claude 使用範圍',
-  '- Claude 協助: 去識別化材料的來源比對、事實／假設／未知整理、反證方向、決策紀錄與測試文件。',
+  '- Claude 的角色: 是文科橘貓教學設計、研究驗證、執行與 harness／Skill／plugin 實作的營運核心。',
+  '- 服務目標: 協助一人公司與已有主業的知識工作者完成 AI 應用導入，能自行啟動、判斷、修正與維護工作流程。',
+  '- 證據邊界: 自主營運是服務目標與驗收方向；完整移交、長期獨立重跑與跨客戶產品化仍須逐案驗證。',
+  '- Claude 協助: 處理去識別化材料、來源比對、研究、反證、教學設計、工作流測試與實作。',
   '- 人工責任: 重要商業決策、來源判讀、個資處理與對外內容均由人檢查與決定。',
-  '- 目前階段: 現有營運是顧問服務與 AI 工作流共研；完整移交、長期獨立重跑與跨客戶產品化仍需驗證。',
 ]) {
   assert.ok(llms.includes(expected), `llms.txt: review fact ${expected}`);
 }

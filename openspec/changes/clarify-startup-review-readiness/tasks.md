@@ -45,3 +45,10 @@
 - [x] 8.1 `The public site leads with the current advisory work`：先新增失敗測試，要求首頁、`/about` 第一個實質區塊、`/about#business-verification` 與 `/llms.txt` 直接說明真實材料、決策缺口、最小驗證、商業／服務診斷、AI 工作流共研及 Claude 的人工作業邊界，並禁止把 API 原型、完整移交或長期獨立重跑寫成已證明能力；以 `npm run test:seo` 驗證現況先失敗。
 - [x] 8.2 `The public site leads with the current advisory work`：以 active content pack 更新首頁、關於頁與機器可讀摘要，並將現況工作區塊移到 `/about` 品牌故事之前、在營運 fact sheet 加入目前營運摘要；以 `npm run test:seo`、`npm run test:site`、建置後 HTML 與人工語意檢查驗證。
 - [x] 8.3 更正後正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以無快取公開頁面與瀏覽器畫面確認現況文案可見。
+
+## 9. AI 導入核心與 Claude 營運定位更正
+
+- [x] 9.1 `The public site presents AI adoption and operator independence as the core business`：先新增失敗測試，要求首頁、`/about`、`/about#business-verification` 與 `/llms.txt` 明確呈現一人公司／已有主業的知識工作者、AI 應用導入、客戶自行啟動／判斷／修正／維護，以及 Claude 在教學設計、研究驗證、實作與 harness／Skill／plugin 建置中的營運核心角色；並斷言完整移交及長期獨立重跑未被寫成普遍既成成果。
+- [x] 9.2 `The public site presents AI adoption and operator independence as the core business`：更新 active content pack 與機器可讀摘要，使商業診斷成為 AI 導入的方法而非主定位，並使首頁、About 首段、營運 fact sheet 與 `/llms.txt` 使用一致敘事；以 `npm run test:seo`、`npm run test:site`、建置後 HTML 與人工語意檢查驗證。
+- [x] 9.3 更新 `20261010-Claude-Startups-重新申請證據包.md`，記錄經營者最新修正、知識庫支持與邊界，並提供兩個不超過 500 characters、符合官方 business traction 與 Claude integration／usage 審查因素的申請答案；以字數檢查、網站逐句對照及官方表單欄位核對驗證。
+- [ ] 9.4 更正後正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以無快取公開頁面確認新核心敘事可見。
