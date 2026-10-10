@@ -65,17 +65,32 @@ for (const [file, expectedStrings] of migratedContent) {
 const privacy = await readFile(resolve(dist, 'privacy.html'), 'utf8');
 assert.equal(privacy.includes('網站部署在 Cloudflare Workers'), false, 'privacy deployment wording is current');
 
+const homepage = await readFile(resolve(dist, 'index.html'), 'utf8');
+for (const expected of [
+  '通話逐字稿、服務方案、顧客旅程、筆記與工作流程',
+  '找出真正卡住決策的缺口',
+  '定下一個最小、可觀察的驗證',
+]) {
+  assert.ok(homepage.includes(expected), `index.html: current advisory work ${expected}`);
+}
+assert.equal(homepage.includes('讓方法真的能移交'), false, 'index.html: unproven transfer is not presented as evidence');
+
 const about = await readFile(resolve(dist, 'about.html'), 'utf8');
 for (const expected of [
-  '正在建構什麼',
+  '現在實際在做什麼',
+  '文科橘貓的實際顧問工作：從通話逐字稿、服務方案、顧客旅程與流程中找決策缺口，協助一人公司定下一個最小驗證',
   '一人公司與專業服務者',
-  '去識別化的會議紀錄、筆記、服務資料與既有流程',
+  '從真實材料找出決策缺口，再定一個最小驗證',
+  '商業與服務診斷',
+  'AI 工作流共研',
   'Claude 協助',
-  '重要商業決策、來源判讀、個資處理與對外內容，都由人檢查與決定',
-  '不宣稱是成熟 SaaS，也不承諾全自動化',
+  '在材料去識別後，協助比對來源、整理事實／假設／未知、產生反證方向，以及整理決策紀錄與測試文件',
+  '完整移交、長期獨立重跑與跨客戶產品化仍需個案驗證',
 ]) {
   assert.ok(about.includes(expected), `about.html: startup review disclosure ${expected}`);
 }
+assert.ok(about.indexOf('現在實際在做什麼') < about.indexOf('WHY THIS WORK'), 'about.html: current work appears before brand story');
+assert.equal(about.includes('把顧問現場反覆發生的判斷，做成能重跑、能移交的 AI 協作工作流'), false, 'about.html: unproven transfer headline is absent');
 for (const unsupportedClaim of ['有限公司', '成立於', '獲得募資', 'API 用量']) {
   assert.equal(about.includes(unsupportedClaim), false, `about.html: unsupported claim ${unsupportedClaim}`);
 }
@@ -83,6 +98,7 @@ for (const unsupportedClaim of ['有限公司', '成立於', '獲得募資', 'AP
 for (const expected of [
   'Joey Lee',
   '台灣｜獨立顧問服務',
+  '以商業與服務診斷、AI 工作流共研為主；從真實材料找決策缺口，定一個最小驗證',
   '2025 年 2 月設立並開始營運',
   '經營者確認月份；未提供確切核准日',
   '自行營運，未接受外部募資',
@@ -166,13 +182,14 @@ for (const expected of [
   '## 營運事實',
   '- 經營者: Joey Lee',
   '- 營運地與型態: 台灣｜獨立顧問服務',
+  '- 目前營運: 以商業與服務診斷、AI 工作流共研為主；從真實材料找決策缺口，定一個最小驗證。',
   '- 設立與開始營運: 2025 年 2 月設立並開始營運（經營者確認月份；未提供確切核准日）',
   '- 資金狀態: 自行營運，未接受外部募資',
   '- 聯絡: catsoc@joeycatai.com',
   '## Claude 使用範圍',
-  '- Claude 協助: 去識別化材料整理、研究、事實／假設／未知區分、流程與文件原型。',
+  '- Claude 協助: 去識別化材料的來源比對、事實／假設／未知整理、反證方向、決策紀錄與測試文件。',
   '- 人工責任: 重要商業決策、來源判讀、個資處理與對外內容均由人檢查與決定。',
-  '- 產品階段: 目前是固定範圍顧問服務，不是成熟 SaaS 或全自動產品。',
+  '- 目前階段: 現有營運是顧問服務與 AI 工作流共研；完整移交、長期獨立重跑與跨客戶產品化仍需驗證。',
 ]) {
   assert.ok(llms.includes(expected), `llms.txt: review fact ${expected}`);
 }

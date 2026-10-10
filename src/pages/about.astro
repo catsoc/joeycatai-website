@@ -27,22 +27,6 @@ const primarySocial = SITE.socials.at(0);
     </header>
 
     <section class="brand-section">
-      <div class="container-base about-story">
-        <div>
-          <p class="mono-label">{ABOUT.story.kicker}</p>
-        </div>
-        <div class="reading-prose">
-          <p class="story-lede">{ABOUT.story.lede}</p>
-          {ABOUT.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
-          <blockquote class="brand-quote">
-            <span class="mono-label">{ABOUT.story.quoteLabel}</span>
-            <p>{ABOUT.story.quote}</p>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <section class="brand-section">
       <div class="container-base principle-layout">
         <SectionIntro
           kicker={ABOUT.building.kicker}
@@ -64,6 +48,22 @@ const primarySocial = SITE.socials.at(0);
             <strong>{ABOUT.building.contactLabel}：</strong>{' '}
             <a href={`mailto:${SITE.contact.email}`} class="text-link">{SITE.contact.email}</a>
           </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="brand-section">
+      <div class="container-base about-story">
+        <div>
+          <p class="mono-label">{ABOUT.story.kicker}</p>
+        </div>
+        <div class="reading-prose">
+          <p class="story-lede">{ABOUT.story.lede}</p>
+          {ABOUT.story.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          <blockquote class="brand-quote">
+            <span class="mono-label">{ABOUT.story.quoteLabel}</span>
+            <p>{ABOUT.story.quote}</p>
+          </blockquote>
         </div>
       </div>
     </section>

@@ -86,3 +86,21 @@ The website SHALL expose the same business facts and bounded Claude usage summar
 - **THEN** `/llms.txt` identifies the operator, operating status, funding status, domain email, Claude-assisted tasks, and human-review boundary
 - **AND** `/robots.txt` contains explicit groups for all three documented Anthropic crawlers
 - **AND** each crawler group allows `/` and disallows `/contact`
+
+### Requirement: The public site leads with the current advisory work
+
+The website SHALL explain the current paid advisory work before describing future product ambitions. It SHALL identify real service materials as inputs, decision-gap diagnosis and one bounded real-world test as the current work unit, business and service diagnosis plus AI workflow co-research as current operating modes, and Claude as a bounded analysis aid under human judgment. It MUST NOT present an API prototype, complete workflow transfer, long-term independent reruns, or a cross-client software product as a proven current capability.
+
+#### Scenario: A visitor evaluates the operating business
+
+- **WHEN** a visitor opens the homepage or the first substantive section of `/about`
+- **THEN** the visitor can identify the real materials reviewed, the diagnostic work performed, and the bounded next experiment produced
+- **AND** the visitor can distinguish current business and service diagnosis from AI workflow co-research
+- **AND** Claude is described as supporting de-identified evidence review, source tracing, hypothesis comparison, and decision-record preparation under human review
+- **AND** unproven API product and workflow-transfer claims are absent
+
+#### Scenario: A reviewer enters at the verification anchor
+
+- **WHEN** a reviewer opens `/about#business-verification`
+- **THEN** the verification fact sheet includes a concise current-operations statement
+- **AND** the reviewer does not need to scroll backward to understand what the business currently does

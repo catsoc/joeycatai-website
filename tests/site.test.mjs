@@ -91,7 +91,7 @@ try {
           assert.ok(cta && cta.y + cta.height <= viewport.height, `${viewport.width}: primary CTA below first viewport`);
         }
         if (route === '/about' && viewport.width === 1440 && theme === 'light') {
-          const buildingTitle = await page.getByRole('heading', { name: '把顧問現場反覆發生的判斷，做成能重跑、能移交的 AI 協作工作流。' }).boundingBox();
+          const buildingTitle = await page.getByRole('heading', { name: '從真實材料找出決策缺口，再定一個最小驗證。' }).boundingBox();
           assert.ok(buildingTitle && buildingTitle.width >= 240 && buildingTitle.height <= 320, 'about: startup review heading stays readable on desktop');
         }
         assert.ok(state.headings.every((level, index, list) => index === 0 || level <= list[index - 1] + 1), `${route}: skipped heading level`);

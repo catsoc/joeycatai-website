@@ -39,3 +39,9 @@
 - [x] 7.1 `The about page exposes a truthful business fact sheet`：先新增失敗測試，要求 `/about` 與 `/llms.txt` 將事業身分改為「2025 年 2 月設立並開始營運」，移除「2025 年 2 月不是登記日期」與 2026-10-10 暫定確認文案，且不得輸出未提供的確切核准日；以 `npm run test:seo` 驗證更正前版本先失敗。
 - [x] 7.2 `The about page exposes a truthful business fact sheet`：依經營者最新確認更新 active content pack、`/about` 與 `/llms.txt`，使人可讀與機器可讀內容一致顯示 2025 年 2 月設立並開始營運、不聲稱確切核准日；以 `npm run test:seo`、靜態建置內容與人工語意檢查驗證。
 - [x] 7.3 設立年月更正後的正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以公開 URL probe 確認 2025 年 2 月設立文案與本次 build 一致。
+
+## 8. 目前營運內容更正與可見性
+
+- [x] 8.1 `The public site leads with the current advisory work`：先新增失敗測試，要求首頁、`/about` 第一個實質區塊、`/about#business-verification` 與 `/llms.txt` 直接說明真實材料、決策缺口、最小驗證、商業／服務診斷、AI 工作流共研及 Claude 的人工作業邊界，並禁止把 API 原型、完整移交或長期獨立重跑寫成已證明能力；以 `npm run test:seo` 驗證現況先失敗。
+- [x] 8.2 `The public site leads with the current advisory work`：以 active content pack 更新首頁、關於頁與機器可讀摘要，並將現況工作區塊移到 `/about` 品牌故事之前、在營運 fact sheet 加入目前營運摘要；以 `npm run test:seo`、`npm run test:site`、建置後 HTML 與人工語意檢查驗證。
+- [ ] 8.3 更正後正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以無快取公開頁面與瀏覽器畫面確認現況文案可見。
