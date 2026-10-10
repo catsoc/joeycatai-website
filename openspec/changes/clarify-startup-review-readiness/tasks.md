@@ -26,4 +26,4 @@
 
 - [x] 5.1 `Public evidence links remain bounded and externally verifiable`：先新增失敗測試，要求 `/about` 顯示十個不同第三方帳號的已驗證 Threads 主文、直接連結與來源限定摘要，且不把自帳號轉述、同串延伸或推薦回覆重複計入；以 `npm run test:seo` 確認既有四則版本先失敗。
 - [x] 5.2 `Public evidence links remain bounded and externally verifiable`：更新 active content pack 與 claim register，使十則主證據只陳述原文可支持的服務活動，保留不代表量化成效、目前客戶關係或完整移交的邊界；以 `npm run test:seo`、十個原始網址的 Threads 官方 oEmbed 回應與人工語意檢查驗證。
-- [ ] 5.3 擴充佐證後的正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以公開 URL probe 確認十則連結與本次 build 一致。
+- [x] 5.3 擴充佐證後的正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以公開 URL probe 確認十則連結與本次 build 一致。
