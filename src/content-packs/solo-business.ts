@@ -14,9 +14,8 @@ const applicationFormUrl = resolveApplicationFormUrl(
 const BUSINESS = {
   operator: 'Joey Lee',
   locationAndType: '台灣｜獨立顧問服務',
-  operatingSince: '2025 年 2 月',
-  operatingSinceNote: '這不是公司登記或法人設立日期。',
-  registrationStatus: '設立登記已完成（經營者於 2026-10-10 確認）',
+  establishedAndOperatingSince: '2025 年 2 月設立並開始營運',
+  establishmentBoundary: '經營者確認月份；未提供確切核准日',
   fundingStatus: '自行營運，未接受外部募資',
 } as const;
 
@@ -169,8 +168,7 @@ const ABOUT = {
       ['營運品牌', '文科橘貓（Joey Cat AI）'],
       ['經營者', BUSINESS.operator],
       ['營運地與型態', BUSINESS.locationAndType],
-      ['開始營運', `${BUSINESS.operatingSince}；${BUSINESS.operatingSinceNote}`],
-      ['登記狀態', BUSINESS.registrationStatus],
+      ['設立與開始營運', `${BUSINESS.establishedAndOperatingSince}（${BUSINESS.establishmentBoundary}）`],
       ['資金狀態', BUSINESS.fundingStatus],
     ],
     updatedLabel: '資料更新：2026-10-10',
@@ -706,8 +704,7 @@ export const soloBusinessContentPack = defineCommercialContentPack({
       facts: [
         ['經營者', BUSINESS.operator],
         ['營運地與型態', BUSINESS.locationAndType],
-        ['開始營運', `${BUSINESS.operatingSince}（非公司登記或法人設立日期）`],
-        ['登記狀態', BUSINESS.registrationStatus],
+        ['設立與開始營運', `${BUSINESS.establishedAndOperatingSince}（${BUSINESS.establishmentBoundary}）`],
         ['資金狀態', BUSINESS.fundingStatus],
         ['聯絡', SITE.contact.email],
       ],
@@ -728,8 +725,8 @@ export const soloBusinessContentPack = defineCommercialContentPack({
   faq: FAQ,
   claims: [
     {
-      id: 'business-status-2026-10-10',
-      text: 'Joey Lee operates the Taiwan-based independent advisory practice, which began service operations in February 2025; the operator confirmed completion of establishment registration on October 10, 2026, and the practice has not raised outside funding.',
+      id: 'business-status-2025-02',
+      text: 'Joey Lee operates the Taiwan-based independent advisory practice, which was established and began service operations in February 2025; the practice has not raised outside funding.',
       status: 'verified',
       source: 'operator confirmation, 2026-10-10',
     },

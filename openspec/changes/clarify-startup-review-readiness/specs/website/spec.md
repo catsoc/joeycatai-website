@@ -32,17 +32,22 @@ The website MUST NOT claim an unverified legal entity, incorporation date, fundi
 - **THEN** every business-status and product-stage statement is limited to facts confirmed by the user or existing public service behavior
 - **AND** the page does not present the advisory workflow as a released SaaS product
 
+##### Example: Confirmed establishment month without an invented day
+
+- **GIVEN** the operator confirms establishment in February 2025 but provides no exact approval day
+- **WHEN** startup review information is rendered
+- **THEN** the site states establishment in February 2025 and does not claim a specific day
+
 ### Requirement: The about page exposes a truthful business fact sheet
 
-The website SHALL identify Joey Lee as the operator of 文科橘貓, identify Taiwan as the operating location, state that service operations began in February 2025, state that the operator confirmed completion of establishment registration on October 10, 2026, and state that the practice is bootstrapped with no outside funding. The website MUST distinguish the operating start from the unprovided legal registration date and MUST NOT invent a legal entity name, registration number, or approval date.
+The website SHALL identify Joey Lee as the operator of 文科橘貓, identify Taiwan as the operating location, state that the practice was established and began service operations in February 2025, and state that the practice is bootstrapped with no outside funding. The website MUST NOT invent a legal entity name, registration number, or exact approval day.
 
 #### Scenario: Reviewer checks the business identity
 
 - **WHEN** a reviewer opens `/about`
-- **THEN** the page exposes the operator, location, operating start, registration status, funding status, and company-domain email
-- **AND** the February 2025 operating start is explicitly identified as not being an incorporation date
-- **AND** completed establishment registration is attributed to the operator confirmation dated October 10, 2026
-- **AND** no unprovided legal entity name, registration number, or approval date is claimed
+- **THEN** the page exposes the operator, location, February 2025 establishment and operating start, funding status, and company-domain email
+- **AND** the February 2025 establishment month and year are attributed to operator confirmation without claiming an exact approval day
+- **AND** no unprovided legal entity name, registration number, or exact approval day is claimed
 
 ### Requirement: The about page exposes bounded public operating records
 

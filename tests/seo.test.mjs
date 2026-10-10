@@ -83,8 +83,8 @@ for (const unsupportedClaim of ['有限公司', '成立於', '獲得募資', 'AP
 for (const expected of [
   'Joey Lee',
   '台灣｜獨立顧問服務',
-  '2025 年 2 月；這不是公司登記或法人設立日期',
-  '設立登記已完成（經營者於 2026-10-10 確認）',
+  '2025 年 2 月設立並開始營運',
+  '經營者確認月份；未提供確切核准日',
   '自行營運，未接受外部募資',
   '原文公開描述：曾接受 Claude Design、Google Sheets 與 Codex 等 AI 工具的手把手導入指導；完整內容與語境以原文為準',
   '原文公開描述：文科橘貓會先梳理需求，再依個別情境共建工作流；完整內容與語境以原文為準',
@@ -136,6 +136,12 @@ for (const href of [
   assert.ok(about.includes(`href="${href}"`), `about.html: public operating record ${href}`);
 }
 assert.equal(about.includes('商業登記辦理中'), false, 'about.html: stale registration status is absent');
+for (const staleRegistrationCopy of [
+  '這不是公司登記或法人設立日期',
+  '設立登記已完成（經營者於 2026-10-10 確認）',
+]) {
+  assert.equal(about.includes(staleRegistrationCopy), false, `about.html: stale registration copy ${staleRegistrationCopy}`);
+}
 for (const unsupportedInference of ['24 位付費客戶', '510 位客戶', '12 位現行客戶', '已對帳營收為']) {
   assert.equal(about.includes(unsupportedInference), false, `about.html: unsupported operating inference ${unsupportedInference}`);
 }
@@ -160,8 +166,7 @@ for (const expected of [
   '## 營運事實',
   '- 經營者: Joey Lee',
   '- 營運地與型態: 台灣｜獨立顧問服務',
-  '- 開始營運: 2025 年 2 月（非公司登記或法人設立日期）',
-  '- 登記狀態: 設立登記已完成（經營者於 2026-10-10 確認）',
+  '- 設立與開始營運: 2025 年 2 月設立並開始營運（經營者確認月份；未提供確切核准日）',
   '- 資金狀態: 自行營運，未接受外部募資',
   '- 聯絡: catsoc@joeycatai.com',
   '## Claude 使用範圍',
@@ -172,6 +177,12 @@ for (const expected of [
   assert.ok(llms.includes(expected), `llms.txt: review fact ${expected}`);
 }
 assert.equal(llms.includes('商業登記辦理中'), false, 'llms.txt: stale registration status is absent');
+for (const staleRegistrationCopy of [
+  '非公司登記或法人設立日期',
+  '設立登記已完成（經營者於 2026-10-10 確認）',
+]) {
+  assert.equal(llms.includes(staleRegistrationCopy), false, `llms.txt: stale registration copy ${staleRegistrationCopy}`);
+}
 
 const robots = await readFile(resolve(dist, 'robots.txt'), 'utf8');
 for (const crawler of ['ClaudeBot', 'Claude-User', 'Claude-SearchBot']) {
