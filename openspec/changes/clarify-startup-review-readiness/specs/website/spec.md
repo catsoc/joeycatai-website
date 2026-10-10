@@ -34,14 +34,28 @@ The website MUST NOT claim an unverified legal entity, incorporation date, fundi
 
 ### Requirement: The about page exposes a truthful business fact sheet
 
-The website SHALL identify Joey Lee as the operator of 文科橘貓, identify Taiwan as the operating location, state that service operations began in February 2025, state that business registration is in progress, and state that the practice is bootstrapped with no outside funding. The website MUST distinguish the operating start from an incorporation or legal registration date.
+The website SHALL identify Joey Lee as the operator of 文科橘貓, identify Taiwan as the operating location, state that service operations began in February 2025, state that the operator confirmed completion of establishment registration on October 10, 2026, and state that the practice is bootstrapped with no outside funding. The website MUST distinguish the operating start from the unprovided legal registration date and MUST NOT invent a legal entity name, registration number, or approval date.
 
 #### Scenario: Reviewer checks the business identity
 
 - **WHEN** a reviewer opens `/about`
 - **THEN** the page exposes the operator, location, operating start, registration status, funding status, and company-domain email
 - **AND** the February 2025 operating start is explicitly identified as not being an incorporation date
-- **AND** no legal entity name or completed registration is claimed
+- **AND** completed establishment registration is attributed to the operator confirmation dated October 10, 2026
+- **AND** no unprovided legal entity name, registration number, or approval date is claimed
+
+### Requirement: The about page exposes bounded public operating records
+
+The website SHALL link to the public Buy Me a Coffee membership page, LINE OpenChat page, an external public workshop announcement, and a public podcast episode that identify 文科橘貓 or its operating activity. Each record SHALL state only the facts visible in its source and SHALL include a retrieval date or source-date boundary. The website MUST NOT convert public member counts, prices, purchase counts, audience counts, or appearances into revenue, active-client, conversion, or outcome claims.
+
+#### Scenario: Reviewer checks operating activity beyond testimonials
+
+- **WHEN** a reviewer opens `/about`
+- **THEN** four distinct public operating-record links are available
+- **AND** the Buy Me a Coffee record reports only the publicly displayed membership and content snapshot
+- **AND** the LINE record reports only the publicly displayed community snapshot
+- **AND** the workshop and podcast records establish only the named public activity or appearance
+- **AND** the section states that these records do not establish revenue, active clients, conversion, or service outcomes
 
 ### Requirement: Public evidence links remain bounded and externally verifiable
 

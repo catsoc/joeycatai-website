@@ -16,7 +16,7 @@ const BUSINESS = {
   locationAndType: '台灣｜獨立顧問服務',
   operatingSince: '2025 年 2 月',
   operatingSinceNote: '這不是公司登記或法人設立日期。',
-  registrationStatus: '商業登記辦理中',
+  registrationStatus: '設立登記已完成（經營者於 2026-10-10 確認）',
   fundingStatus: '自行營運，未接受外部募資',
 } as const;
 
@@ -229,6 +229,40 @@ const ABOUT = {
     ],
     referenceLinkLabel: '查看 Threads 原文',
     boundary: '這些連結只證明第三方曾公開描述上述服務互動或學習經驗；不代表量化成效、目前客戶關係或完整移交已經獲得驗證。',
+    operationsHeading: '公開營運紀錄',
+    operations: [
+      {
+        source: 'Buy Me a Coffee｜會員頁',
+        href: 'https://buymeacoffee.com/cat_soc',
+        note: '公開頁於 2026-10-10 查核時顯示 24 members、59 篇會員限定貼文與 US$20／月主要會員層；這是平台公開快照，不等於已對帳營收或顧問客戶數。',
+        linkLabel: '查看會員頁',
+      },
+      {
+        source: 'Buy Me a Coffee｜生存策略釐清初談',
+        href: 'https://buymeacoffee.com/cat_soc/e/451749',
+        note: '公開商品頁於 2026-10-10 查核時顯示 US$250、12 people bought this，另列會員價 US$100；只證明該商品頁與公開購買計數存在，不代表目前仍開放、每筆實收或續購。',
+        linkLabel: '查看商品頁',
+      },
+      {
+        source: 'LINE OpenChat｜文科橘貓的 AI 生活實驗室',
+        href: 'https://openchat.line.me/tw/cover/QjD8wevf2hQ4FgxQ9FAVkcAZyjlVMTM6_tyFqDP2EPPVyPV3L542exliF-8',
+        note: '公開頁於 2026-10-10 查核時顯示 510 名成員與 3 個記事本；這是免費公開社群快照，不是付費會員、客戶或轉換率。',
+        linkLabel: '查看公開社群',
+      },
+      {
+        source: 'Dcard｜Felo AI 應用與實戰公告',
+        href: 'https://www.dcard.tw/f/yzu/p/259113093',
+        note: '2025 年 6 月公開活動公告列「文科橘貓的 AI 工作室」主理人為 Felo AI 應用與實戰導讀老師；只證明曾有該公開講座安排。',
+        linkLabel: '查看活動公告',
+      },
+      {
+        source: 'Spotify｜不想上班實驗室訪談',
+        href: 'https://open.spotify.com/episode/1JHhwt9WL27tjPzPrPGdob',
+        note: '2026 年 1 月公開 Podcast 節目標題與說明以文科橘貓身分介紹 AI 應用、知識管理與商業模式；只證明公開受訪。',
+        linkLabel: '查看 Podcast',
+      },
+    ],
+    operationsBoundary: '這些紀錄只證明公開商品、社群、活動或受訪頁面存在；不等於已對帳營收、目前顧問客戶、轉換率或服務成效。',
   },
   method: [
     ['01', '穿透', '先分清事實、假設、建議與尚未驗證的地方，不讓漂亮說法代替判斷。'],
@@ -695,7 +729,7 @@ export const soloBusinessContentPack = defineCommercialContentPack({
   claims: [
     {
       id: 'business-status-2026-10-10',
-      text: 'Joey Lee operates the Taiwan-based independent advisory practice, which began service operations in February 2025; business registration remains in progress and the practice has not raised outside funding.',
+      text: 'Joey Lee operates the Taiwan-based independent advisory practice, which began service operations in February 2025; the operator confirmed completion of establishment registration on October 10, 2026, and the practice has not raised outside funding.',
       status: 'verified',
       source: 'operator confirmation, 2026-10-10',
     },

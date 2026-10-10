@@ -84,7 +84,7 @@ for (const expected of [
   'Joey Lee',
   '台灣｜獨立顧問服務',
   '2025 年 2 月；這不是公司登記或法人設立日期',
-  '商業登記辦理中',
+  '設立登記已完成（經營者於 2026-10-10 確認）',
   '自行營運，未接受外部募資',
   '原文公開描述：曾接受 Claude Design、Google Sheets 與 Codex 等 AI 工具的手把手導入指導；完整內容與語境以原文為準',
   '原文公開描述：文科橘貓會先梳理需求，再依個別情境共建工作流；完整內容與語境以原文為準',
@@ -97,6 +97,13 @@ for (const expected of [
   '原文公開感謝文科橘貓理解整體狀況、共同找出符合價值觀的專業服務改善與變現方向；完整內容與語境以原文為準',
   '原文描述：企業 AI 諮詢後，更清楚工作修整、分工與資料文件分類；完整內容與語境以原文為準，不代表全面導入完成',
   '這些連結只證明第三方曾公開描述上述服務互動或學習經驗；不代表量化成效、目前客戶關係或完整移交已經獲得驗證',
+  '公開營運紀錄',
+  '公開頁於 2026-10-10 查核時顯示 24 members、59 篇會員限定貼文與 US$20／月主要會員層；這是平台公開快照，不等於已對帳營收或顧問客戶數',
+  '公開商品頁於 2026-10-10 查核時顯示 US$250、12 people bought this，另列會員價 US$100；只證明該商品頁與公開購買計數存在，不代表目前仍開放、每筆實收或續購',
+  '公開頁於 2026-10-10 查核時顯示 510 名成員與 3 個記事本；這是免費公開社群快照，不是付費會員、客戶或轉換率',
+  '2025 年 6 月公開活動公告列「文科橘貓的 AI 工作室」主理人為 Felo AI 應用與實戰導讀老師；只證明曾有該公開講座安排',
+  '2026 年 1 月公開 Podcast 節目標題與說明以文科橘貓身分介紹 AI 應用、知識管理與商業模式；只證明公開受訪',
+  '這些紀錄只證明公開商品、社群、活動或受訪頁面存在；不等於已對帳營收、目前顧問客戶、轉換率或服務成效',
 ]) {
   assert.ok(about.includes(expected), `about.html: truthful review fact ${expected}`);
 }
@@ -119,7 +126,19 @@ assert.deepEqual(thirdPartyThreadsPosts, expectedThirdPartyThreadsPosts, 'about.
 const thirdPartyThreadsAccounts = thirdPartyThreadsPosts.map((href) => new URL(href).pathname.split('/')[1]);
 assert.equal(new Set(thirdPartyThreadsAccounts).size, 10, 'about.html: ten distinct third-party Threads publishing accounts');
 assert.equal(thirdPartyThreadsPosts.some((href) => href.includes('/@cat__soc/')), false, 'about.html: evidence posts are third-party publications');
-assert.equal(about.includes('已完成公司登記'), false, 'about.html: registration is not presented as complete');
+for (const href of [
+  'https://buymeacoffee.com/cat_soc',
+  'https://buymeacoffee.com/cat_soc/e/451749',
+  'https://openchat.line.me/tw/cover/QjD8wevf2hQ4FgxQ9FAVkcAZyjlVMTM6_tyFqDP2EPPVyPV3L542exliF-8',
+  'https://www.dcard.tw/f/yzu/p/259113093',
+  'https://open.spotify.com/episode/1JHhwt9WL27tjPzPrPGdob',
+]) {
+  assert.ok(about.includes(`href="${href}"`), `about.html: public operating record ${href}`);
+}
+assert.equal(about.includes('商業登記辦理中'), false, 'about.html: stale registration status is absent');
+for (const unsupportedInference of ['24 位付費客戶', '510 位客戶', '12 位現行客戶', '已對帳營收為']) {
+  assert.equal(about.includes(unsupportedInference), false, `about.html: unsupported operating inference ${unsupportedInference}`);
+}
 
 const sitemap = await readFile(resolve(dist, 'sitemap-0.xml'), 'utf8');
 assert.ok(sitemap.includes('https://www.joeycatai.com/resources/decision-before-tool'));
@@ -142,7 +161,7 @@ for (const expected of [
   '- 經營者: Joey Lee',
   '- 營運地與型態: 台灣｜獨立顧問服務',
   '- 開始營運: 2025 年 2 月（非公司登記或法人設立日期）',
-  '- 登記狀態: 商業登記辦理中',
+  '- 登記狀態: 設立登記已完成（經營者於 2026-10-10 確認）',
   '- 資金狀態: 自行營運，未接受外部募資',
   '- 聯絡: catsoc@joeycatai.com',
   '## Claude 使用範圍',
@@ -152,6 +171,7 @@ for (const expected of [
 ]) {
   assert.ok(llms.includes(expected), `llms.txt: review fact ${expected}`);
 }
+assert.equal(llms.includes('商業登記辦理中'), false, 'llms.txt: stale registration status is absent');
 
 const robots = await readFile(resolve(dist, 'robots.txt'), 'utf8');
 for (const crawler of ['ClaudeBot', 'Claude-User', 'Claude-SearchBot']) {

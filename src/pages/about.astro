@@ -103,6 +103,22 @@ const primarySocial = SITE.socials.at(0);
             ))}
           </div>
           <p class="lede">{ABOUT.verification.boundary}</p>
+          <p class="mono-label">{ABOUT.verification.operationsHeading}</p>
+          <div class="principle-grid">
+            {ABOUT.verification.operations.map((record, index) => (
+              <article>
+                <span class="step-number">O{index + 1}</span>
+                <h3>{record.source}</h3>
+                <p>
+                  {record.note}{' '}
+                  <a href={record.href} target="_blank" rel="noopener noreferrer" class="text-link">
+                    {record.linkLabel} <span aria-hidden="true">↗</span>
+                  </a>
+                </p>
+              </article>
+            ))}
+          </div>
+          <p class="lede">{ABOUT.verification.operationsBoundary}</p>
           <p>
             <strong>{ABOUT.building.contactLabel}：</strong>{' '}
             <a href={`mailto:${SITE.contact.email}`} class="text-link">{SITE.contact.email}</a>
