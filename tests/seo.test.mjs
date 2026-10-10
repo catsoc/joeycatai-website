@@ -86,14 +86,18 @@ for (const expected of [
   '2025 年 2 月；這不是公司登記或法人設立日期',
   '商業登記辦理中',
   '自行營運，未接受外部募資',
-  '這些連結只證明第三方曾公開提及文科橘貓；不代表量化成效、目前客戶關係或完整移交已經獲得驗證',
+  '原文公開描述：曾接受 Claude Design、Google Sheets 與 Codex 等 AI 工具的手把手導入指導；完整內容與語境以原文為準',
+  '原文公開描述：文科橘貓會先梳理需求，再依個別情境共建工作流；完整內容與語境以原文為準',
+  '原文公開推薦文科橘貓的 AI 使用方式，並描述其著重可實作、可延續的方法；完整內容與語境以原文為準',
+  '原文在分享以 Claude Code 輔助非程式工作的脈絡中，公開推薦文科橘貓的工作坊與入門指導；完整內容與語境以原文為準',
+  '這些連結只證明第三方曾公開描述上述服務互動或學習經驗；不代表量化成效、目前客戶關係或完整移交已經獲得驗證',
 ]) {
   assert.ok(about.includes(expected), `about.html: truthful review fact ${expected}`);
 }
 const thirdPartyThreadsPosts = [
   ...about.matchAll(/href="(https:\/\/www\.threads\.com\/@[^"/]+\/post\/[^"/?#]+)"/g),
 ].map((match) => match[1]);
-assert.ok(new Set(thirdPartyThreadsPosts).size >= 3, 'about.html: at least three distinct third-party Threads posts');
+assert.ok(new Set(thirdPartyThreadsPosts).size >= 4, 'about.html: at least four distinct third-party Threads posts');
 assert.equal(thirdPartyThreadsPosts.some((href) => href.includes('/@cat__soc/')), false, 'about.html: evidence posts are third-party publications');
 assert.equal(about.includes('已完成公司登記'), false, 'about.html: registration is not presented as complete');
 

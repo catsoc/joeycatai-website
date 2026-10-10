@@ -179,26 +179,26 @@ const ABOUT = {
       {
         account: '@avon_hsiao',
         href: 'https://www.threads.com/@avon_hsiao/post/DaQUYWaCUfU',
-        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+        note: '原文公開描述：曾接受 Claude Design、Google Sheets 與 Codex 等 AI 工具的手把手導入指導；完整內容與語境以原文為準。',
       },
       {
         account: '@mplus_brand',
         href: 'https://www.threads.com/@mplus_brand/post/Dcz6xnCESdt',
-        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+        note: '原文公開描述：文科橘貓會先梳理需求，再依個別情境共建工作流；完整內容與語境以原文為準。',
       },
       {
         account: '@janesbooknote',
         href: 'https://www.threads.com/@janesbooknote/post/DXMqoawkvNj',
-        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+        note: '原文公開推薦文科橘貓的 AI 使用方式，並描述其著重可實作、可延續的方法；完整內容與語境以原文為準。',
       },
       {
         account: '@murmuemail',
         href: 'https://www.threads.com/@murmuemail/post/DW8ilabD0lA',
-        note: '由第三方帳號公開發布；內容與上下文以原文為準。',
+        note: '原文在分享以 Claude Code 輔助非程式工作的脈絡中，公開推薦文科橘貓的工作坊與入門指導；完整內容與語境以原文為準。',
       },
     ],
     referenceLinkLabel: '查看 Threads 原文',
-    boundary: '這些連結只證明第三方曾公開提及文科橘貓；不代表量化成效、目前客戶關係或完整移交已經獲得驗證。',
+    boundary: '這些連結只證明第三方曾公開描述上述服務互動或學習經驗；不代表量化成效、目前客戶關係或完整移交已經獲得驗證。',
   },
   method: [
     ['01', '穿透', '先分清事實、假設、建議與尚未驗證的地方，不讓漂亮說法代替判斷。'],
@@ -671,21 +671,27 @@ export const soloBusinessContentPack = defineCommercialContentPack({
     },
     {
       id: 'public-reference-avon-hsiao',
-      text: 'A third-party public Threads post mentions the practice; the original post is the source of truth for its context.',
+      text: 'A third-party public Threads post describes hands-on guidance using Claude Design, Google Sheets, Codex, and other AI tools; the original post is the source of truth for its context.',
       status: 'verified',
       source: 'https://www.threads.com/@avon_hsiao/post/DaQUYWaCUfU',
     },
     {
       id: 'public-reference-mplus-brand',
-      text: 'A third-party public Threads post mentions the practice; the original post is the source of truth for its context.',
+      text: 'A third-party public Threads post describes the practice as organizing requirements before building an individualized workflow; the original post is the source of truth for its context.',
       status: 'verified',
       source: 'https://www.threads.com/@mplus_brand/post/Dcz6xnCESdt',
     },
     {
       id: 'public-reference-janesbooknote',
-      text: 'A third-party public Threads post mentions the practice; the original post is the source of truth for its context.',
+      text: 'A third-party public Threads post recommends the practice\'s practical and durable approach to AI use; the original post is the source of truth for its context.',
       status: 'verified',
       source: 'https://www.threads.com/@janesbooknote/post/DXMqoawkvNj',
+    },
+    {
+      id: 'public-reference-murmuemail',
+      text: 'A third-party public Threads post about Claude Code for non-coding work recommends the practice\'s workshop and introductory guidance; the original post is the source of truth for its context.',
+      status: 'verified',
+      source: 'https://www.threads.com/@murmuemail/post/DW8ilabD0lA',
     },
   ],
   modules: {

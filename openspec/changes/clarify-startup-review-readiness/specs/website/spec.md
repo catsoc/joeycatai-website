@@ -45,14 +45,15 @@ The website SHALL identify Joey Lee as the operator of 文科橘貓, identify Ta
 
 ### Requirement: Public evidence links remain bounded and externally verifiable
 
-The website SHALL link to at least three existing HTTPS Threads posts published by third-party accounts and SHALL explain that the links establish only public mentions, not quantified outcomes, current client status, or verified workflow transfer.
+The website SHALL link to at least four existing HTTPS Threads posts published by third-party accounts. Each reference SHALL include a source-bounded paraphrase of the service activity described in that original post, and the section SHALL explain that the records do not establish quantified outcomes, current client status, or verified workflow transfer.
 
 #### Scenario: Reviewer follows a public evidence link
 
 - **WHEN** a reviewer opens the verification section on `/about`
-- **THEN** at least three links lead directly to public posts on `www.threads.com`
-- **AND** each link identifies the publishing account and asks the reviewer to read the original context
-- **AND** the section contains no quotation or outcome claim not present in the source
+- **THEN** at least four links lead directly to public posts on `www.threads.com`
+- **AND** each link identifies the publishing account and summarizes only the service activity stated in the original post
+- **AND** each reference asks the reviewer to read the original context
+- **AND** the section contains no quotation, current-client claim, or outcome claim not present in the source
 
 ### Requirement: Review facts are machine readable and crawlable
 
