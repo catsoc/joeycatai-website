@@ -32,4 +32,4 @@
 
 - [x] 6.1 `The about page exposes a truthful business fact sheet`：先新增失敗測試，要求 `/about` 與 `/llms.txt` 將登記狀態改為「設立登記已完成（經營者於 2026-10-10 確認）」並保留 2025 年 2 月只是開始營運日期的邊界，同時禁止輸出未提供的法定名稱、統一編號或核准日期；以 `npm run test:seo` 驗證既有「辦理中」版本先失敗。
 - [x] 6.2 `The about page exposes bounded public operating records`：在 `/about` 新增 Buy Me a Coffee 會員頁、LINE 公開社群、外部公開講座公告與 Podcast 訪談四筆來源限定紀錄，標示查核／來源日期且不換算營收、客戶、轉換或成效；以 `npm run test:seo`、四個公開網址人工對照及禁用推論斷言驗證。
-- [ ] 6.3 登記與營運佐證更新後的正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以公開 URL probe 確認新內容與本次 build 一致。
+- [x] 6.3 登記與營運佐證更新後的正式站維持 SEO、架構、Worker、可及性與可回退部署契約；執行 `spectra analyze clarify-startup-review-readiness --json`、`spectra validate clarify-startup-review-readiness`、`npm run verify:stop`、既有 preview／production 發布流程及 `npm run verify:deployed`，並以公開 URL probe 確認新內容與本次 build 一致。
