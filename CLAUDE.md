@@ -41,7 +41,7 @@ Changes can be parked（暫存）— temporarily moved out of `openspec/changes/
 - 新頁面先沿用 `BaseLayout`、`SectionIntro`、`OfferCard` 與既有 brand tokens；只有真的跨兩頁重用時才新增共用元件或全域樣式。
 - 公開路由異動必須同步檢查 `astro.config.mjs` sitemap filter、`src/worker.ts` legacy map、`public/_redirects` Pages fallback、navigation、`tests/seo.test.mjs`、`tests/site.test.mjs` 與 `tests/worker.test.mjs`。
 - 代理停止與發布前唯一完整 gate 是 `npm run verify:stop`；`verify:release` 是其中的建置／瀏覽器子 gate。正式版本先用 Worker 或 Pages preview 驗證；production 使用 Pages Direct Upload，發布前後更新 `ops/deployments/production.json`，不得移除現有 Pages custom domain 或 rollback target。
-- `projects/yuanhong-tea` 是隔離子專案；官方站建置、測試與部署不得把它或其他未相關 Spectra change 混入。
+- `C:\joycatai-website20260222\yuanhong-tea` 是位於本 repo 同層的獨立專案；官方站建置、測試與部署不得跨入該目錄或混入其他未相關 Spectra change。
 - 本機 build、Worker preview 與正式 `www` 是三種不同狀態；只有公開 URL probes 通過後才能宣稱上線。
 
 <!-- BEGIN GENERATED MCP GUIDANCE - mcp-sync -->

@@ -120,4 +120,4 @@ npm run verify:deployed
 
 ## Git
 
-commit／push 必須另有明確要求；任何版本控制操作都不得把 `projects/yuanhong-tea` 或其他未相關的 Spectra change 混入。
+commit／push 必須另有明確要求；元鴻茶網站位於同層的 `C:\joycatai-website20260222\yuanhong-tea`，任何版本控制操作都不得跨入該獨立專案或混入其他未相關的 Spectra change。
